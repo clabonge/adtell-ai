@@ -29,6 +29,16 @@ export function documentTitle(topic: string, path: string): string {
   return `${topic} | ${site.name}`;
 }
 
+/** Dots inside names such as Adtell.ai or BespokeQuote.furniture are not sentence breaks. */
+function firstSentence(text: string): string {
+  const masked = text.replace(/\b[\w-]+\.(?:ai|com|furniture|net|org)\b/gi, (token) =>
+    token.replaceAll(".", "\u0000"),
+  );
+  const match = masked.match(/^[^.!?]+[.!?]/);
+  if (!match) return text;
+  return match[0].replaceAll("\u0000", ".");
+}
+
 /** One sentence. A short description still picks up the published region line. */
 export function metaDescription(description: string): string {
   const trimmed = description.trim();
@@ -36,10 +46,7 @@ export function metaDescription(description: string): string {
     const combined = `${trimmed} ${site.localPresence}`;
     if (combined.length <= 165) return combined;
   }
-  const masked = trimmed.replaceAll("Adtell.ai", "AdtellAI");
-  const match = masked.match(/^[^.!?]+[.!?]/);
-  if (!match) return trimmed;
-  return match[0].replaceAll("AdtellAI", "Adtell.ai");
+  return firstSentence(trimmed);
 }
 
 export function pageMetadata({

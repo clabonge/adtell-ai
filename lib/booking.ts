@@ -11,12 +11,13 @@ export function auditFormUrl(): string {
   return new URL(auditPath, site.url).toString();
 }
 
-/** Print, PDF, and signature line. No phone number. */
+/** Print, PDF, and signature line. No phone number. The scheduling line appears only when a booking URL is set. */
 export function publicContactLine(): string {
   const booking = bookingUrl();
   const audit = `Request a free AI audit: ${auditFormUrl()}`;
-  const pickTime = `${bookingLinkLabel}: ${booking ?? auditFormUrl()}`;
-  return `${site.name}. ${site.email}. ${audit}. ${pickTime}`;
+  const base = `${site.name}. ${site.email}. ${audit}`;
+  if (!booking) return `${base}.`;
+  return `${base}. ${bookingLinkLabel}: ${booking}`;
 }
 
 export function bookingUrl(): string | null {

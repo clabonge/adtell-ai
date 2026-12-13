@@ -5,8 +5,7 @@ import { Container, PageHero } from "@/components/ui";
 import { cfoBrief, cfoResults } from "@/content/cfo-brief";
 import { sampleBaseline } from "@/content/sample-baseline";
 import { auditCta, auditPath } from "@/content/nav";
-import { bookingLinkLabel, bookingUrl } from "@/lib/booking";
-import { publicContactLine } from "@/lib/booking";
+import { bookingLinkLabel, bookingUrl, publicContactLine } from "@/lib/booking";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -16,6 +15,7 @@ export const metadata = pageMetadata({
 });
 
 export default function CfoBriefPage() {
+  const schedule = bookingUrl();
   return (
     <>
       <div className="print:hidden">
@@ -37,12 +37,14 @@ export default function CfoBriefPage() {
             >
               Download the PDF
             </Link>
-            <a
-              href={bookingUrl() ?? auditPath}
-              className="text-sm font-semibold text-oxblood underline underline-offset-4"
-            >
-              {bookingLinkLabel}
-            </a>
+            {schedule ? (
+              <a
+                href={schedule}
+                className="text-sm font-semibold text-oxblood underline underline-offset-4"
+              >
+                {bookingLinkLabel}
+              </a>
+            ) : null}
           </div>
           <p className="mt-8 hidden text-sm text-quiet print:block">{publicContactLine()}</p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">Published prices</h2>

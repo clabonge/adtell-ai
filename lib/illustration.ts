@@ -22,10 +22,10 @@ export type PaybackRange = {
 export type TaskIllustration = {
   annualCost: number;
   fee: number;
-  /** Months to cover an implementation from the published start price. */
-  paybackMonths: number;
-  /** Months to cover the published starter range. Illustration only. */
-  starterPaybackMonths: PaybackRange;
+  /** Months to cover an implementation from the published start price. Null when the saving is zero. */
+  paybackMonths: number | null;
+  /** Months to cover the published starter range. Illustration only. Null when the saving is zero. */
+  starterPaybackMonths: PaybackRange | null;
 };
 
 function monthsToCover(price: number, annualCost: number): number {
@@ -43,13 +43,20 @@ export function illustrateTask(
 ): TaskIllustration | null {
   if (!Number.isFinite(hoursPerWeek) || !Number.isFinite(loadedHourlyCost)) return null;
   if (hoursPerWeek <= 0 || loadedHourlyCost <= 0) return null;
-  if (removedShare != null && (!Number.isFinite(removedShare) || removedShare <= 0 || removedShare > 1)) {
+  if (removedShare != null && (!Number.isFinite(removedShare) || removedShare < 0 || removedShare > 1)) {
     return null;
   }
   const annualCost = roundCents(hoursPerWeek * loadedHourlyCost * WEEKS_PER_YEAR);
   if (annualCost <= 0) return null;
   const saving = roundCents(annualCost * (removedShare == null ? 1 : removedShare));
-  if (saving <= 0) return null;
+  if (saving <= 0) {
+    return {
+      annualCost,
+      fee: 0,
+      paybackMonths: null,
+      starterPaybackMonths: null,
+    };
+  }
   return {
     annualCost,
     fee: roundCents(saving * FEE_SHARE),

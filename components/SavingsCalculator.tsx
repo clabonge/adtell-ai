@@ -28,11 +28,19 @@ export function SavingsCalculator() {
   const [removed, setRemoved] = useState("");
   const [result, setResult] = useState<TaskIllustration | null>(null);
   const [attempted, setAttempted] = useState(false);
+  const [shareInvalid, setShareInvalid] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted(true);
-    const share = removed.trim() === "" ? null : Number(removed) / 100;
+    const shareText = removed.trim();
+    const share = shareText === "" ? null : Number(shareText) / 100;
+    if (share !== null && (!Number.isFinite(share) || share < 0 || share > 1)) {
+      setShareInvalid(true);
+      setResult(null);
+      return;
+    }
+    setShareInvalid(false);
     setResult(illustrateTask(Number(hours), Number(cost), share));
   }
 
@@ -118,7 +126,9 @@ export function SavingsCalculator() {
           <div className="mt-4" aria-live="polite" aria-atomic="true">
           {showError ? (
             <p role="alert" className="text-sm text-oxblood-ink">
-              Enter hours per week and a loaded hourly cost greater than zero.
+              {shareInvalid
+                ? "Enter a share from 0 to 100, or leave it blank."
+                : "Enter hours per week and a loaded hourly cost greater than zero."}
             </p>
           ) : null}
           {result ? (
@@ -137,10 +147,12 @@ export function SavingsCalculator() {
                   {formatDollarRange(STARTER_LOW, STARTER_HIGH)}
                 </dt>
                 <dd className="mt-1 font-serif text-3xl tracking-tight">
-                  {formatPaybackRange(
-                    result.starterPaybackMonths.low,
-                    result.starterPaybackMonths.high,
-                  )}
+                  {result.starterPaybackMonths === null
+                    ? "No payback"
+                    : formatPaybackRange(
+                        result.starterPaybackMonths.low,
+                        result.starterPaybackMonths.high,
+                      )}
                 </dd>
               </div>
               <div>
@@ -148,7 +160,7 @@ export function SavingsCalculator() {
                   Illustrative months to pay back an implementation from $10,000
                 </dt>
                 <dd className="mt-1 font-serif text-3xl tracking-tight">
-                  {formatPayback(result.paybackMonths)}
+                  {result.paybackMonths === null ? "No payback" : formatPayback(result.paybackMonths)}
                 </dd>
               </div>
             </dl>

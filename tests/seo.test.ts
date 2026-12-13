@@ -5,7 +5,8 @@ import { describe, it } from "node:test";
 import robots from "../app/robots";
 import sitemap from "../app/sitemap";
 import { auditCta, auditPath } from "../content/nav";
-import { documentTitle, pageMetadata, shareImagePath } from "../lib/seo";
+import { getPost } from "../lib/posts";
+import { documentTitle, metaDescription, pageMetadata, shareImagePath } from "../lib/seo";
 
 const publicPaths = [
   "/",
@@ -74,6 +75,21 @@ describe("technical seo", () => {
     const rule = Array.isArray(rules.rules) ? rules.rules[0] : rules.rules;
     assert.deepEqual(rule?.disallow, ["/api/", "/admin"]);
     assert.equal(rules.sitemap, "https://adtell.ai/sitemap.xml");
+  });
+
+  it("keeps dotted product names in one-sentence descriptions", () => {
+    const bcle = getPost("case-studies", "bcle-furniture-bespokequote");
+    const fiber = getPost("case-studies", "fiberoptics-com-website-and-outreach");
+    assert.ok(bcle);
+    assert.ok(fiber);
+    assert.equal(
+      metaDescription(bcle.description),
+      "Adtell.ai delivered BespokeQuote.furniture to BCLE Furniture to automate quoting and inventory management.",
+    );
+    assert.equal(
+      metaDescription(fiber.description),
+      "Adtell.ai took over website content, social media, customer outreach, and product recommendations at FiberOptics.com.",
+    );
   });
 
   it("sends audit calls to action to the audit form", () => {

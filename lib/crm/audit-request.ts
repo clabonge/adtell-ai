@@ -81,17 +81,28 @@ export async function handleAuditRequest(request: Request): Promise<Response> {
         };
     const idempotencyKey = readIdempotencyKey(request, body) ?? randomUUID();
     try {
-      await captureInquiry(getCrmDatabase(), {
+      const saved = await captureInquiry(getCrmDatabase(), {
         submission,
         idempotencyKey,
         attribution: readAttribution(body),
         address: clientAddress(request),
         possibleSpam: true,
       });
+      if (!saved.ok) {
+        return json({ ok: false, retry: saved.retry, errors: { form: saved.error } }, saved.status);
+      }
+      return json({ ok: true, received: true });
     } catch (err) {
       if (!(err instanceof CrmUnavailableError)) logSafe("spam save failed", err);
+      return json(
+        {
+          ok: false,
+          retry: true,
+          errors: { form: "We could not save your request. Please try again." },
+        },
+        503,
+      );
     }
-    return json({ ok: true, received: true });
   }
 
   if (!result.ok) return json({ ok: false, errors: result.errors }, 400);
