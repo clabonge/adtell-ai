@@ -32,6 +32,9 @@ export function inquiryContentHash(value: AuditSubmission): string {
       drains: value.drains,
       weeklyTime: value.weeklyTime ?? "",
       auditPreview: value.auditPreview ?? "",
+      phone: value.phone ?? "",
+      interest: value.interest ?? "",
+      referral: value.referral ?? "",
     }),
   );
 }

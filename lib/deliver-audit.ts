@@ -1,7 +1,21 @@
 import { companySizes, writtenListTurnaround } from "@/content/audit";
 import { site } from "@/content/site";
 import type { AuditSubmission } from "@/lib/audit";
-import { auditFormUrl, bookingConfirmationLine } from "@/lib/booking";
+import { bookingConfirmationLine } from "@/lib/booking";
+
+export const beforeYourCall =
+  "Before your call: Bring the person who does the work and one real example, like a recent quote, booking email or report.";
+
+export function formatReceivedEt(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  const formatted = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+  return `${formatted} ET`;
+}
 
 const DEFAULT_FROM = "Adtell.ai <onboarding@resend.dev>";
 
@@ -34,10 +48,25 @@ function auditText(submission: AuditSubmission): string {
   ];
   if (submission.industry) lines.push(`Industry: ${submission.industry}`);
   if (submission.size) lines.push(`Company size: ${sizeLabel(submission.size)}`);
-  lines.push("", "The work that costs the most:", submission.drains);
+  if (submission.phone) lines.push(`Best phone number: ${submission.phone}`);
+  if (submission.interest) lines.push(`What are you interested in?: ${submission.interest}`);
+  if (submission.referral) lines.push(`How did you hear about us?: ${submission.referral}`);
+  lines.push("", "The work that costs the most time or money:", submission.drains);
   if (submission.weeklyTime) {
     lines.push("", "What eats the most time each week:", submission.weeklyTime);
   }
+  if (submission.receivedAt) lines.push("", `Received: ${formatReceivedEt(submission.receivedAt)}`);
+  lines.push("", `Reply to ${submission.name}: mailto:${submission.email}`);
+  const source = [
+    submission.pageUrl ? `Page: ${submission.pageUrl}` : "",
+    submission.referrer ? `Referrer: ${submission.referrer}` : "",
+    submission.utmSource ? `UTM source: ${submission.utmSource}` : "",
+    submission.utmMedium ? `UTM medium: ${submission.utmMedium}` : "",
+    submission.utmCampaign ? `UTM campaign: ${submission.utmCampaign}` : "",
+    submission.utmTerm ? `UTM term: ${submission.utmTerm}` : "",
+    submission.utmContent ? `UTM content: ${submission.utmContent}` : "",
+  ].filter(Boolean);
+  if (source.length > 0) lines.push("", ...source);
   if (submission.auditPreview) {
     lines.push("", "Example AI preview:", submission.auditPreview);
   }
@@ -142,6 +171,8 @@ export function prospectConfirmationText(submission: AuditSubmission): string {
     "",
     "We reply within one business day.",
     "",
+    beforeYourCall,
+    "",
     `What happens next: a free 30-minute conversation, on-site locally or by video. Afterward you get a written one-page ranked list of opportunities, ${writtenListTurnaround}. The recommendation can be a roadmap, a build, training, a retainer, or waiting.`,
     ...(booking ? ["", booking] : []),
     "",
@@ -149,7 +180,7 @@ export function prospectConfirmationText(submission: AuditSubmission): string {
     "",
     "Adtell.ai",
     site.email,
-    `Request a free AI audit: ${auditFormUrl()}`,
+    `Case studies: ${new URL("/case-studies", site.url).toString()}`,
   ].join("\n");
 }
 

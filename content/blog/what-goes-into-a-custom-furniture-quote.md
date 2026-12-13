@@ -44,4 +44,4 @@ The write-up is [BespokeQuote.furniture at BCLE Furniture](/case-studies/bcle-fu
 
 The [free AI savings audit](/contact) is a conversation about the tasks that eat the hours. Bring the steps your team already follows when a custom quote comes in. The recommendation may be a plan, a build, or nothing yet.
 
-[Book a free AI audit](/contact).
+[Request a free AI audit](/contact).

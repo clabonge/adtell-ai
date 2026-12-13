@@ -9,6 +9,7 @@ export type Post = {
   description: string;
   date: string;
   kind?: string;
+  draft?: boolean;
   body: string;
 };
 
@@ -92,6 +93,7 @@ function readCollection(collection: Collection): Post[] {
         description: data.description,
         date: data.date,
         kind: data.kind,
+        draft: data.draft === "true",
         body,
       };
     })
@@ -102,11 +104,11 @@ function readCollection(collection: Collection): Post[] {
 }
 
 export function getPosts(collection: Collection): Post[] {
-  return readCollection(collection);
+  return readCollection(collection).filter((post) => !post.draft);
 }
 
 export function getPost(collection: Collection, slug: string): Post | undefined {
-  return readCollection(collection).find((post) => post.slug === slug);
+  return getPosts(collection).find((post) => post.slug === slug);
 }
 
 export function kindLabel(kind: string | undefined): string | undefined {

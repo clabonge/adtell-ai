@@ -19,4 +19,4 @@ The automation drafts booking replies. It prepares tasting-room and event times.
 
 A person still confirms the booking reply, the times, the order follow-up, and the marketing notes before any of them go out. The automation does not send them on its own. If the approval step cannot be described, the workflow does not ship.
 
-If you want the same kind of look at a workflow in your own operation, [book a free AI audit](/contact).
+If you want the same kind of look at a workflow in your own operation, [Request a free AI audit](/contact).

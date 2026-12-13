@@ -32,7 +32,7 @@ describe("what happens next", () => {
     assert.ok(page.indexOf("<WhatHappensNext") > page.indexOf("<ContactForm"));
     assert.ok(page.indexOf("Write directly") > page.indexOf("<WhatHappensNext"));
     assert.match(component, /bookingUrl/);
-    assert.match(component, /if \(!url\)|index === 1 && url/);
+    assert.match(component, /step === auditNext\.conversation && url/);
     assert.equal(component.includes("\u2014"), false);
   });
 
@@ -40,7 +40,7 @@ describe("what happens next", () => {
     delete process.env.NEXT_PUBLIC_BOOKING_URL;
     const hidden = renderToStaticMarkup(createElement(WhatHappensNext));
     assert.match(hidden, /What happens next/);
-    assert.match(hidden, /We reply within one business day/);
+    assert.equal(hidden.includes("We reply within one business day"), false);
     assert.match(hidden, /A 30-minute conversation/);
     assert.match(hidden, /within 48 hours of your call/);
     assert.equal(hidden.includes("Prefer to pick a time?"), false);
@@ -49,7 +49,7 @@ describe("what happens next", () => {
     process.env.NEXT_PUBLIC_BOOKING_URL = "https://cal.example/audit";
     const shown = renderToStaticMarkup(createElement(WhatHappensNext));
     assert.match(shown, /href="https:\/\/cal\.example\/audit"/);
-    assert.match(shown, /Prefer to pick a time\?/);
+    assert.match(shown, /Pick a time/);
     assert.equal(shown.includes("\u2014"), false);
   });
 
@@ -72,11 +72,11 @@ describe("what happens next", () => {
 
     process.env.NEXT_PUBLIC_BOOKING_URL = "https://cal.example/audit";
     const shownForm = renderToStaticMarkup(createElement(ContactForm));
-    assert.equal((shownForm.match(/Prefer to pick a time\?/g) ?? []).length, 1);
+    assert.equal((shownForm.match(/Pick a time/g) ?? []).length, 1);
     assert.equal(shownForm.includes("Want to pick a time now?"), false);
     assert.equal(shownForm.includes("book a time"), false);
     assert.equal(shownForm.includes("calendly.com"), false);
     const shownNext = renderToStaticMarkup(createElement(WhatHappensNext));
-    assert.equal((shownNext.match(/Prefer to pick a time\?/g) ?? []).length, 1);
+    assert.equal((shownNext.match(/Pick a time/g) ?? []).length, 1);
   });
 });

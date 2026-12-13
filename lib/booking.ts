@@ -5,7 +5,7 @@ import { site } from "@/content/site";
  * Public scheduling link. Leave NEXT_PUBLIC_BOOKING_URL unset to hide it.
  * The value is inlined at build time. Do not commit a URL.
  */
-export const bookingLinkLabel = "Prefer to pick a time?";
+export const bookingLinkLabel = "Pick a time";
 
 export function auditFormUrl(): string {
   return new URL(auditPath, site.url).toString();
@@ -15,8 +15,8 @@ export function auditFormUrl(): string {
 export function publicContactLine(): string {
   const booking = bookingUrl();
   const audit = `Request a free AI audit: ${auditFormUrl()}`;
-  if (!booking) return `${site.name}. ${site.email}. ${audit}.`;
-  return `${site.name}. ${site.email}. ${audit}. ${bookingLinkLabel} ${booking}`;
+  const pickTime = `${bookingLinkLabel}: ${booking ?? auditFormUrl()}`;
+  return `${site.name}. ${site.email}. ${audit}. ${pickTime}`;
 }
 
 export function bookingUrl(): string | null {
@@ -35,5 +35,5 @@ export function bookingUrl(): string | null {
 export function bookingConfirmationLine(): string | null {
   const url = bookingUrl();
   if (!url) return null;
-  return `${bookingLinkLabel} ${url}`;
+  return `${bookingLinkLabel}: ${url}`;
 }

@@ -17,11 +17,29 @@ type PageMeta = {
 
 /** Browser and social title. Region stays on the homepage and Who we help pages. */
 export function documentTitle(topic: string, path: string): string {
-  if (path === "/" || path === "") return `${site.name} | ${site.serviceRegion}`;
+  if (path === "/" || path === "") {
+    return "AI consulting in Bucks, Montgomery and the Lehigh Valley | Adtell.ai";
+  }
+  if (path === "/demo/bespokequote" || path === "/who-we-help/manufacturing-and-furniture") {
+    return `${topic} | ${site.name}`;
+  }
   if (path === "/who-we-help" || path.startsWith("/who-we-help/")) {
     return `${topic} | ${site.serviceRegion} | ${site.name}`;
   }
   return `${topic} | ${site.name}`;
+}
+
+/** One sentence. A short description still picks up the published region line. */
+export function metaDescription(description: string): string {
+  const trimmed = description.trim();
+  if (!trimmed.includes("Bucks County")) {
+    const combined = `${trimmed} ${site.localPresence}`;
+    if (combined.length <= 165) return combined;
+  }
+  const masked = trimmed.replaceAll("Adtell.ai", "AdtellAI");
+  const match = masked.match(/^[^.!?]+[.!?]/);
+  if (!match) return trimmed;
+  return match[0].replaceAll("AdtellAI", "Adtell.ai");
 }
 
 export function pageMetadata({
@@ -33,9 +51,7 @@ export function pageMetadata({
 }: PageMeta): Metadata {
   const url = new URL(path, site.url).toString();
   const titled = documentTitle(title, path);
-  const described = description.includes("Bucks County")
-    ? description
-    : `${description} ${site.localPresence}`;
+  const described = metaDescription(description);
   const imageUrl = new URL(shareImagePath(titled), site.url).toString();
   const openGraphImage = {
     url: imageUrl,

@@ -1,11 +1,16 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { validateAudit } from "@/lib/audit";
+import { validateAudit, type AuditSubmission } from "@/lib/audit";
 import { captureInquiry, readAttribution, readIdempotencyKey } from "@/lib/crm/inquiry";
 import { clientAddress } from "@/lib/crm/rate-limit";
 import { CrmUnavailableError, getCrmDatabase } from "@/lib/crm/db";
 import { logSafe } from "@/lib/crm/text";
 
 const MAX_BODY = 100_000;
+
+function clipField(value: unknown, max: number): string {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
 
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, {
@@ -46,7 +51,6 @@ export async function handleAuditRequest(request: Request): Promise<Response> {
 
   const body = payload as Record<string, unknown>;
   const honeypot = typeof body.company_website === "string" ? body.company_website.trim() : "";
-  if (honeypot) return json({ ok: true, received: false });
 
   const result = validateAudit({
     name: body.name,
@@ -57,7 +61,39 @@ export async function handleAuditRequest(request: Request): Promise<Response> {
     drains: body.drains,
     weeklyTime: body.weekly_time,
     auditPreview: body.audit_preview,
+    phone: body.phone,
+    interest: body.interest,
+    referral: body.referral,
   });
+  if (honeypot) {
+    const submission: AuditSubmission = result.ok
+      ? result.value
+      : {
+          name: clipField(body.name, 120) || "(not given)",
+          email: clipField(body.email, 200) || "spam@invalid.example",
+          company: clipField(body.company, 200) || "(not given)",
+          industry: clipField(body.industry, 120),
+          size: "",
+          drains: clipField(body.drains, 4000) || "(not given)",
+          phone: clipField(body.phone, 40),
+          interest: clipField(body.interest, 200),
+          referral: clipField(body.referral, 80),
+        };
+    const idempotencyKey = readIdempotencyKey(request, body) ?? randomUUID();
+    try {
+      await captureInquiry(getCrmDatabase(), {
+        submission,
+        idempotencyKey,
+        attribution: readAttribution(body),
+        address: clientAddress(request),
+        possibleSpam: true,
+      });
+    } catch (err) {
+      if (!(err instanceof CrmUnavailableError)) logSafe("spam save failed", err);
+    }
+    return json({ ok: true, received: true });
+  }
+
   if (!result.ok) return json({ ok: false, errors: result.errors }, 400);
 
   const idempotencyKey = readIdempotencyKey(request, body);

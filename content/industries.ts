@@ -54,8 +54,8 @@ export const industries = [
     slug: "training-schools",
     name: "Training schools",
     description:
-      "Website content, social, outreach, and product recommendations at FiberOptics.com. Student communications about expiring certifications, class upsells, outreach, and social at The Fiber School.",
-    lede: "FiberOptics.com is the product and shop division of Adtell Inc. The Fiber School is the training division of Adtell Inc.",
+      "Student communications about expiring certifications, offers of additional classes, outreach, and social at The Fiber School. Website content, social, outreach, and product recommendations at FiberOptics.com.",
+    lede: "Certification-expiry reminders, schedules, and enrollment follow-up. The Fiber School is the training division of Adtell Inc. FiberOptics.com is the product and shop division of Adtell Inc.",
     paragraphs: [],
     businesses: ["The Fiber School", "FiberOptics.com"],
   },
@@ -94,7 +94,14 @@ export function industryLines(industry: Industry): string[] {
   return industryBusinesses(industry).map((business) => implementationLine(business));
 }
 
+const industryAsks: Record<Industry["slug"], string> = {
+  "hospitality-and-events": "Ask what we'd do for your hospitality business",
+  "property-management": "Ask what we'd do for your property business",
+  "manufacturing-and-furniture": "Ask what we'd do for your shop",
+  "training-schools": "Ask what we'd do for your training school",
+  "public-markets-and-retail": "Ask what we'd do for your market",
+};
+
 export function industryAsk(industry: Industry): string {
-  const name = `${industry.name.charAt(0).toLowerCase()}${industry.name.slice(1)}`;
-  return `Ask what we'd do for your ${name} business`;
+  return industryAsks[industry.slug];
 }

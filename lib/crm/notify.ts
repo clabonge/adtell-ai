@@ -294,6 +294,8 @@ export function parsePayload(value: unknown, inquiryId: string): ClaimedJob["pay
   if (!name || !email || !company || !drains) return null;
   if (industry.length > 120) return null;
   const weeklyTime = typeof record.weeklyTime === "string" ? record.weeklyTime.trim().slice(0, 500) : "";
+  const optional = (key: string, max: number) =>
+    typeof record[key] === "string" ? record[key].trim().slice(0, max) : "";
   return {
     inquiryId,
     name,
@@ -304,6 +306,17 @@ export function parsePayload(value: unknown, inquiryId: string): ClaimedJob["pay
     drains,
     weeklyTime,
     auditPreview: sanitizeStoredPreview(record.auditPreview),
+    phone: optional("phone", 40),
+    interest: optional("interest", 200),
+    referral: optional("referral", 80),
+    receivedAt: optional("receivedAt", 40),
+    pageUrl: optional("pageUrl", 2000),
+    referrer: optional("referrer", 2000),
+    utmSource: optional("utmSource", 200),
+    utmMedium: optional("utmMedium", 200),
+    utmCampaign: optional("utmCampaign", 200),
+    utmTerm: optional("utmTerm", 200),
+    utmContent: optional("utmContent", 200),
   };
 }
 

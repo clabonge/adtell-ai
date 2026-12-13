@@ -10,10 +10,9 @@ const furniture = getIndustry("manufacturing-and-furniture");
 
 export const bespokeQuoteDemo = {
   path: "/demo/bespokequote",
-  updated: "2026-10-27",
-  title: "BespokeQuote demo",
-  description:
-    "Screen recording of BespokeQuote.furniture, the quoting system Adtell.ai delivered for BCLE Furniture. Drawings come in, a person reviews the quote, and the job stays in one place until installation.",
+  updated: "2026-12-13",
+  title: "AI quoting for millwork shops, by video",
+  description: "We build systems like this for shops anywhere, working by video.",
   kicker: "Screen recording",
   heading: "See what a quoting system built for a custom shop looks like.",
   lede: "BespokeQuote.furniture is the quoting system Adtell.ai delivered for BCLE Furniture. Quotes that used to take up to three days now go out within 24 hours.",

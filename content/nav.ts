@@ -10,4 +10,4 @@ export const primaryNav = [
 
 export const auditPath = "/contact" as const;
 
-export const auditCta = "Book a free AI audit" as const;
+export const auditCta = "Request a free AI audit" as const;

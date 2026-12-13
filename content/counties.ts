@@ -36,11 +36,11 @@ export const counties: readonly CountyPage[] = [
     areaServed: "Montgomery County",
     title: "AI consulting in Montgomery County",
     description:
-      "On-site AI audits and workshops in Montgomery County. We drive over from Bucks County. There is no office to visit.",
-    lede: "Montgomery County is close enough that the free AI audit and a workshop can be at your office. We drive over from Bucks County. There is no Montgomery office and no street address to visit.",
+      "On-site AI audits and workshops in Montgomery County. We drive over from Bucks County. We come to your office.",
+    lede: "We come to your office. Montgomery County is close enough that the free AI audit and a workshop can be there. We drive over from Bucks County. There is no office in the county.",
     onSiteTitle: "We drive over for the session",
     onSite:
-      "The free AI audit can sit in a conference room in Montgomery County, or on video if that is simpler. When the audit says a workshop is earned, that workshop can be in the same room with the people who do the work. We do not keep a desk in the county.",
+      "The free AI audit can sit in a conference room in Montgomery County, or on video if that is simpler. When the audit says a workshop is earned, that workshop can be in the same room with the people who do the work.",
     workTitle: "Start from the task that still leaves the system",
     work: "Many teams here already have the system of record. The audit does not replace it. It asks which weekly task still leaves that system and lands in a person's inbox. That task is the candidate. If it should stay with a person, we say so.",
   },

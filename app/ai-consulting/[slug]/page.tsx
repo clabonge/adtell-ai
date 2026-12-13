@@ -1,9 +1,13 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WorkflowTry } from "@/components/WorkflowTry";
 import { AuditBand } from "@/components/AuditBand";
 import { Container, JsonLd, PageHero } from "@/components/ui";
+import { ImplementationHighlights } from "@/components/CompanyLists";
 import { counties, countyPath, getCounty } from "@/content/counties";
+import { cfoBrief } from "@/content/cfo-brief";
 import { auditCta, auditPath } from "@/content/nav";
+import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, countyServiceJsonLd } from "@/lib/structured-data";
 
@@ -45,6 +49,31 @@ export default async function CountyPage(props: PageProps<"/ai-consulting/[slug]
           <p className="mt-4 text-lg leading-relaxed text-quiet">{county.onSite}</p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">{county.workTitle}</h2>
           <p className="mt-4 text-lg leading-relaxed text-quiet">{county.work}</p>
+          <h2 className="mt-12 font-serif text-3xl tracking-tight">Businesses we have helped</h2>
+          <div className="mt-8">
+            <ImplementationHighlights />
+          </div>
+          <h2 className="mt-12 font-serif text-3xl tracking-tight">Published starting points</h2>
+          <table className="mt-6 w-full text-left">
+            <caption className="sr-only">Service starting prices</caption>
+            <tbody>
+              {services.map((service) => (
+                <tr key={service.slug} className="border-t border-line">
+                  <th scope="row" className="py-3 pr-3 text-sm font-medium">
+                    <Link href={`/services#${service.slug}`} className="hover:text-oxblood">
+                      {service.name}
+                    </Link>
+                  </th>
+                  <td className="py-3 text-right font-serif text-lg">{service.priceLabel}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-6 text-base leading-relaxed text-quiet">
+            <Link href={cfoBrief.path} className="font-semibold text-oxblood underline underline-offset-4">
+              Sending this to your CFO? Read the one-page brief.
+            </Link>
+          </p>
         </Container>
       </article>
       <AuditBand />

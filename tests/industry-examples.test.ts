@@ -44,7 +44,7 @@ describe("industry examples", () => {
     assert.match(furnitureShop.close, /same kind of system for your shop/);
 
     assert.match(page, /hospitality-and-events/);
-    assert.match(page, /<SampleAuditPreview \/>/);
+    assert.match(page, /<DoanWorkflow \/>/);
     assert.match(page, /<IndustryExample slug=\{industry\.slug\} \/>/);
     assert.match(page, /manufacturing-and-furniture/);
     assert.match(page, /<BcleDelivery \/>/);

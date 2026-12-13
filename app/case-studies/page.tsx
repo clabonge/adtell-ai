@@ -16,7 +16,15 @@ export const metadata = pageMetadata({
 });
 
 export default function CaseStudiesPage() {
-  const studies = getPosts("case-studies");
+  const studyOrder = [
+    "doan-distillery-event-booking",
+    "bcle-furniture-bespokequote",
+    "fiberoptics-com-website-and-outreach",
+    "the-fiber-school-student-communications",
+  ];
+  const studies = getPosts("case-studies").sort(
+    (a, b) => studyOrder.indexOf(a.slug) - studyOrder.indexOf(b.slug),
+  );
 
   return (
     <>

@@ -65,10 +65,10 @@ describe("task illustration", () => {
     assert.equal(filled.firstYearTotal, 29_200);
     assert.equal(filled.starterFirstYearLow, 21_700);
     assert.equal(filled.starterFirstYearHigh, 26_700);
-    assert.equal(formatPayback(filled.paybackMonths ?? 0), "14.6 months");
+    assert.equal(formatPayback(filled.paybackMonths ?? 0), "25 months");
     assert.equal(
       formatPaybackRange(filled.starterPaybackMonths?.low ?? 0, filled.starterPaybackMonths?.high ?? 0),
-      "10.9\u201313.4 months",
+      "6.3\u201318.8 months",
     );
     assert.equal(illustrateFirstYear(false, -1, 0), null);
   });

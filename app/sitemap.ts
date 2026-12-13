@@ -43,8 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: new URL(path || "/", site.url).toString(),
-    lastModified:
-      path === "/services" || path === "/cfo-brief" ? "2026-10-26" : lastModifiedFor(path),
+    lastModified: lastModifiedFor(path),
     changeFrequency: path === "" || path === "/blog" ? "weekly" : "monthly",
     priority: path === "" ? 1 : path === "/services" || path === "/contact" ? 0.8 : 0.7,
     ...(path === bespokeQuoteDemo.path
@@ -96,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const countyPages: MetadataRoute.Sitemap = countyPaths.map((path) => ({
     url: new URL(path, site.url).toString(),
-    lastModified: "2026-10-23",
+    lastModified: "2026-12-13",
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

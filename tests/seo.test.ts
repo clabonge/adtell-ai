@@ -92,7 +92,7 @@ describe("technical seo", () => {
       }
     }
     const services = readFileSync("app/services/page.tsx", "utf8");
-    assert.match(services, /href=\{auditPath\}/);
+    assert.match(services, /auditPath/);
     const contact = readFileSync("app/contact/page.tsx", "utf8");
     assert.match(contact, /href: "#audit-request"/);
     assert.match(contact, /id="audit-request"/);

@@ -22,15 +22,18 @@ const noteId = "savings-illustration-note";
 export function SavingsCalculator() {
   const hoursId = useId();
   const costId = useId();
+  const shareId = useId();
   const [hours, setHours] = useState("");
   const [cost, setCost] = useState("");
+  const [removed, setRemoved] = useState("");
   const [result, setResult] = useState<TaskIllustration | null>(null);
   const [attempted, setAttempted] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted(true);
-    setResult(illustrateTask(Number(hours), Number(cost)));
+    const share = removed.trim() === "" ? null : Number(removed) / 100;
+    setResult(illustrateTask(Number(hours), Number(cost), share));
   }
 
   const showError = attempted && result === null;
@@ -88,6 +91,24 @@ export function SavingsCalculator() {
               className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
             />
           </div>
+          <div className="mt-5">
+            <label htmlFor={shareId} className="text-sm font-semibold">
+              Share of task time removed <span className="font-normal">(optional)</span>
+            </label>
+            <input
+              id={shareId}
+              name="removed"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              max="100"
+              step="any"
+              value={removed}
+              placeholder="Blank"
+              onChange={(event) => setRemoved(event.target.value)}
+              className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
+            />
+          </div>
           <button
             type="submit"
             className="mt-6 inline-flex min-h-11 items-center justify-center bg-void px-5 text-sm font-semibold text-ivory hover:bg-raise"
@@ -137,7 +158,9 @@ export function SavingsCalculator() {
         <h3 className="mt-12 max-w-3xl font-serif text-3xl tracking-tight">First-year total</h3>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-quiet">
           Add the published build, the optional published retainer, and a tool subscription you
-          enter. Payback uses a monthly saving you enter.
+          enter. Payback is the build price divided by the monthly saving minus the monthly retainer
+          and the monthly tool cost. Leave the share of task time removed blank to illustrate the
+          whole task. Enter that share to use that portion as the saving.
         </p>
         <FirstYearCost />
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-quiet">

@@ -18,14 +18,14 @@ describe("sitemap dates", () => {
       return String(entry.lastModified);
     };
 
-    assert.equal(modified("/"), "2026-10-27");
-    assert.equal(modified("/how-it-works"), "2026-10-25");
-    assert.equal(modified("/about"), "2026-10-26");
-    assert.equal(modified("/services"), "2026-10-26");
-    assert.equal(modified("/cfo-brief"), "2026-10-26");
+    assert.equal(modified("/"), "2026-12-13");
+    assert.equal(modified("/how-it-works"), "2026-12-13");
+    assert.equal(modified("/about"), "2026-12-13");
+    assert.equal(modified("/services"), "2026-12-13");
+    assert.equal(modified("/cfo-brief"), "2026-12-13");
     assert.equal(modified("/contact"), site.pageUpdated["/contact"]);
     assert.equal(modified(sampleAudit.path), sampleAudit.updated);
-    assert.equal(bespokeQuoteDemo.updated, "2026-10-27");
+    assert.equal(bespokeQuoteDemo.updated, "2026-12-13");
     assert.equal(modified(bespokeQuoteDemo.path), bespokeQuoteDemo.updated);
     assert.equal(modified(whoWeHelp.path), whoWeHelp.updated);
     for (const industry of industries) {
@@ -38,8 +38,8 @@ describe("sitemap dates", () => {
     const doan = getPost("case-studies", "doan-distillery-event-booking");
     assert.ok(doan);
     assert.equal(doan.date, "2026-10-21");
-    assert.equal(modified(`/case-studies/${doan.slug}`), "2026-10-23");
-    assert.equal(modified("/case-studies"), "2026-10-26");
+    assert.equal(modified(`/case-studies/${doan.slug}`), "2026-12-13");
+    assert.equal(modified("/case-studies"), "2026-12-13");
     assert.equal(
       entries.some((item) => item.url.includes("running-our-companies-on-ai-agents")),
       false,

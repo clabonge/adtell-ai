@@ -1,4 +1,4 @@
-import { sampleBaseline } from "@/content/sample-baseline";
+import { sampleBaseline, savingsMeasurement } from "@/content/sample-baseline";
 
 export type Faq = {
   question: string;
@@ -34,6 +34,16 @@ export const faqs: Faq[] = [
     link: { href: sampleBaseline.path, label: sampleBaseline.linkLabel },
   },
   {
+    question: "How do you measure savings?",
+    answer: savingsMeasurement.body,
+    link: { href: sampleBaseline.path, label: sampleBaseline.linkLabel },
+  },
+  {
+    question: "What if the AI gets something wrong?",
+    answer:
+      "A person reviews drafts. Before the build, we agree in writing what the workflow must do. Those are the acceptance criteria. During the 30-day tuning period, we fix anything that falls short at no extra charge. If it still does not meet the agreed criteria at the end of tuning, you do not pay the final 25%, and you keep everything built so far.",
+  },
+  {
     question: "Will this replace our team?",
     answer:
       "The work we take on is the repetitive first pass: drafts, lookups, status, and handoffs. A person stays accountable for customers, money, and anything that carries risk. The aim is to remove hours, not to pretend a model is a manager.",
@@ -52,7 +62,7 @@ export const faqs: Faq[] = [
   {
     question: "What should we send before the audit?",
     answer:
-      "Your name, a work email, the company, and a description of the work that costs the most time or money. Industry and company size are optional. Specific workflows are more useful than a list of tools.",
+      "Your name, a work email, the company, and a description of the work that costs the most time or money. A phone number, what you are interested in, how you heard about us, industry, and company size are optional. Specific workflows are more useful than a list of tools.",
   },
   {
     question: "What should we keep out of the form?",

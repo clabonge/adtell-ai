@@ -1,20 +1,30 @@
+import { savingsMeasurement } from "@/content/sample-baseline";
 import { cfoTerms, services } from "@/content/services";
+import { bcleCaseStudy } from "@/content/bcle";
 
 /**
  * One-page brief for the person who signs. Prices and payment terms are
- * the published ones. Do not state how long the 25% fee runs, and do not
- * add a claim about who owns accounts or data.
+ * the published ones. Do not state how long the 25% fee runs.
  */
 const toolPoints = cfoTerms.items.find((item) => item.title === "Tool subscriptions")?.points ?? [];
+
+export const cfoResults = {
+  sentence:
+    "Measured result. Before, a quote could take up to three days for review and quoting. Now the maximum turnaround is 24 hours.",
+  studies: [
+    { name: "BCLE Furniture", path: bcleCaseStudy.path },
+    { name: "Doan Distillery", path: "/case-studies/doan-distillery-event-booking" },
+  ],
+} as const;
 
 export const cfoBrief = {
   path: "/cfo-brief",
   pdfPath: "/cfo-brief.pdf",
-  updated: "2026-10-26",
+  updated: "2026-12-13",
   title: "A one-page brief for the CFO",
   description:
-    "Published prices, the payment schedule, acceptance criteria, tool subscriptions you pay directly, and how savings are measured.",
-  lede: "Published prices on this page are unchanged. The final terms are set in each client's written agreement.",
+    "Published prices, the payment schedule, acceptance criteria, and how savings are measured.",
+  lede: "Prices and terms current as of December 2026. The final terms are set in each client's written agreement.",
   prices: services.map((service) => ({
     name: service.name,
     price: service.priceLabel,
@@ -30,14 +40,18 @@ export const cfoBrief = {
       points: [...(cfoTerms.items.find((item) => item.title === "If a workflow underperforms")?.points ?? [])],
     },
     {
+      title: "Ownership",
+      points: [
+        "You do. The client owns the accounts and anything we build. Tools are in your own name. We remove our access when the engagement ends.",
+      ],
+    },
+    {
       title: "Tool subscriptions",
-      points: toolPoints
-        .map((point) =>
-          point.startsWith("You pay for software")
-            ? "You pay for software and AI tool subscriptions directly."
-            : point,
-        )
-        .filter((point) => !point.includes("own the accounts") && !point.includes("in your own name")),
+      points: toolPoints.map((point) =>
+        point.startsWith("You pay for software")
+          ? "You pay for software and AI tool subscriptions directly."
+          : point,
+      ),
     },
     {
       title: "First-year cost illustration",
@@ -48,16 +62,16 @@ export const cfoBrief = {
         "An optional retainer uses the published retainer price, from $1,500 a month.",
         "The tool subscription is a line you enter. Leave it blank, or enter a hypothetical monthly amount.",
         "Each first-year total adds that build, twelve months of the retainer when you include it, and twelve months of that tool line.",
-        "Payback is that total divided by a monthly saving you enter.",
+        "Payback is the build price divided by the monthly saving minus the monthly retainer and the monthly tool cost.",
       ],
     },
     {
       title: "How savings are measured",
-      points: [
-        "The audit writes the baseline down.",
-        "Before any work starts, we agree a measured baseline with you in writing.",
-        "Savings are measured against that baseline and reviewed together.",
-      ],
+      points: ["The audit writes the baseline down.", savingsMeasurement.body],
+    },
+    {
+      title: "Results so far",
+      points: [cfoResults.sentence],
     },
   ],
 } as const;

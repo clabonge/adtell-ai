@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Newsreader, Outfit } from "next/font/google";
 import { Suspense } from "react";
 import { MobileAuditBar } from "@/components/MobileAuditBar";
@@ -64,6 +65,13 @@ function HeaderFallback() {
   );
 }
 
+async function OrganizationMarkup() {
+  const headerList = await headers();
+  const path = headerList.get("x-pathname") ?? "";
+  if (path.startsWith("/ai-consulting/")) return null;
+  return <JsonLd data={organizationJsonLd()} />;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -84,7 +92,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <MobileAuditBar />
         </Suspense>
-        <JsonLd data={organizationJsonLd()} />
+        <Suspense fallback={null}>
+          <OrganizationMarkup />
+        </Suspense>
       </body>
     </html>
   );

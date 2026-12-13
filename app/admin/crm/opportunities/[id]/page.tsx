@@ -169,7 +169,11 @@ async function Opportunity({
           <li key={inquiry.id} className="border border-line px-3 py-3">
             <p>
               {inquiry.submittedAt.toISOString()} · {inquiry.name} · {inquiry.email}
+              {inquiry.possibleSpam ? " · possible spam" : ""}
             </p>
+            {inquiry.phone ? <p className="mt-2">Best phone number: {inquiry.phone}</p> : null}
+            {inquiry.interest ? <p className="mt-2">What are you interested in?: {inquiry.interest}</p> : null}
+            {inquiry.referral ? <p className="mt-2">How did you hear about us?: {inquiry.referral}</p> : null}
             <p className="mt-2 whitespace-pre-wrap">{inquiry.drains}</p>
             {inquiry.weeklyTime ? (
               <p className="mt-2 whitespace-pre-wrap">{inquiry.weeklyTime}</p>

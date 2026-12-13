@@ -149,11 +149,11 @@ export const doanWorkflow: readonly WorkflowStep[] = [
 export const fiberSchoolWorkflow: readonly WorkflowStep[] = [
   {
     label: "Before",
-    text: "Student communications about expiring certifications, upselling additional classes, outreach, and social media were prepared by a person.",
+    text: "Student communications about expiring certifications, offers of additional classes, outreach, and social media were prepared by a person.",
   },
   {
     label: "AI draft",
-    text: "The workflows use Outlook, Teams, SharePoint, and QuickBooks.",
+    text: "The automation prepares the certification reminder, the schedule, or the enrollment follow-up from material the school already uses.",
   },
   {
     label: "Person approves",

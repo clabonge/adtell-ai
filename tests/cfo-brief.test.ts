@@ -32,8 +32,11 @@ describe("cfo brief", () => {
     assert.match(copy, /Illustration only, not a client result/);
     assert.match(copy, /from \$10,000/);
     assert.match(copy, /from \$1,500 a month/);
-    assert.equal(copy.includes("own the accounts"), false);
-    assert.equal(copy.includes("in your own name"), false);
+    assert.match(copy, /owns the accounts/);
+    assert.match(copy, /Tools are in your own name/);
+    assert.match(copy, /We remove our access when the engagement ends/);
+    assert.match(copy, /Prices and terms current as of December 2026/);
+    assert.equal(copy.includes("Published prices on this page are unchanged"), false);
     assert.equal(copy.toLowerCase().includes("cap"), false);
     assert.equal(/term length/i.test(copy), false);
     assert.equal(/\d+\s*(month|months|year|years)/i.test(copy), false);
@@ -73,7 +76,7 @@ describe("cfo brief", () => {
     assert.match(pdf, /50% at signing/);
     assert.match(pdf, /baseline/);
     assert.match(pdf, /Illustration only, not a client result/);
-    assert.equal(pdf.includes("own the accounts"), false);
+    assert.match(pdf, /owns the accounts/);
     assert.equal(pdf.toLowerCase().includes("cap of"), false);
   });
 });

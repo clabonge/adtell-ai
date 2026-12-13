@@ -14,7 +14,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { JsonLd } from "../components/ui";
 import { counties } from "../content/counties";
 import type { AuditSubmission } from "../lib/audit";
-import { auditFormUrl, publicContactLine } from "../lib/booking";
+import { publicContactLine } from "../lib/booking";
 import { cfoBriefPdf } from "../lib/cfo-brief-pdf";
 import {
   ownerAuditText,
@@ -227,12 +227,12 @@ describe("personal phone number", () => {
     rendered.set("cfo pdf with booking", pdfText(cfoBriefPdf()));
     rendered.set("baseline pdf with booking", pdfText(sampleBaselinePdf()));
     rendered.set("contact line with booking", publicContactLine());
-    assert.match(prospectConfirmationText(submission), /Prefer to pick a time\? https:\/\/cal\.example\/audit/);
-    assert.match(publicContactLine(), /Prefer to pick a time\? https:\/\/cal\.example\/audit/);
-    assert.match(prospectConfirmationText(submission), new RegExp(auditFormUrl().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(prospectConfirmationText(submission), /Pick a time: https:\/\/cal\.example\/audit/);
+    assert.match(publicContactLine(), /Pick a time: https:\/\/cal\.example\/audit/);
+    assert.match(prospectConfirmationText(submission), /Case studies: https:\/\/adtell\.ai\/case-studies/);
 
     delete process.env.NEXT_PUBLIC_BOOKING_URL;
-    assert.match(prospectConfirmationText(submission), /Request a free AI audit: https:\/\/adtell\.ai\/contact/);
+    assert.match(prospectConfirmationText(submission), /Case studies: https:\/\/adtell\.ai\/case-studies/);
     assert.equal(prospectConfirmationText(submission).includes("Prefer to pick a time?"), false);
     assert.match(publicContactLine(), /Request a free AI audit: https:\/\/adtell\.ai\/contact/);
 
@@ -260,10 +260,10 @@ describe("personal phone number", () => {
     assert.ok(contact);
     assert.match(contact[1], /audit form/);
     assert.match(contact[1], /clabonge@adtell\.ai/);
-    assert.match(contact[1], /Request my free audit/);
+    assert.match(contact[1], /Request a free AI audit/);
     const home = [...rendered.entries()].find(([label]) => label.startsWith("app/page.tsx"));
     assert.ok(home);
-    assert.match(home[1], /Book a free AI audit/);
+    assert.match(home[1], /Request a free AI audit/);
     assert.match(home[1], /clabonge@adtell\.ai/);
 
     const hits: string[] = [];

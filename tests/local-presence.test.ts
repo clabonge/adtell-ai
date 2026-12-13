@@ -40,8 +40,8 @@ describe("local presence", () => {
       path: "/",
     });
     assert.deepEqual(home.title, {
-      absolute: "Adtell.ai | Bucks, Montgomery and the Lehigh Valley",
+      absolute: "AI consulting in Bucks, Montgomery and the Lehigh Valley | Adtell.ai",
     });
-    assert.equal(String(home.description).split("Based in Bucks County").length, 2);
+    assert.equal(String(home.description), "Adtell.ai is the outsourced AI department.");
   });
 });

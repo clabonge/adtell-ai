@@ -44,7 +44,7 @@ describe("booking url", () => {
     assert.match(form, /<PickTimeLink \/>/);
     assert.match(prompt, /if \(!url\) return null/);
     assert.match(prompt, /\{bookingLinkLabel\}/);
-    assert.match(readFileSync("lib/booking.ts", "utf8"), /Prefer to pick a time\?/);
+    assert.match(readFileSync("lib/booking.ts", "utf8"), /Pick a time/);
 
     delete process.env.NEXT_PUBLIC_BOOKING_URL;
     const hidden = prospectConfirmationText(submission);
@@ -61,11 +61,11 @@ describe("booking url", () => {
 
     process.env.NEXT_PUBLIC_BOOKING_URL = "https://cal.example/audit";
     const shown = prospectConfirmationText(submission);
-    assert.equal(bookingConfirmationLine(), "Prefer to pick a time? https://cal.example/audit");
-    assert.match(shown, /Prefer to pick a time\? https:\/\/cal\.example\/audit/);
+    assert.equal(bookingConfirmationLine(), "Pick a time: https://cal.example/audit");
+    assert.match(shown, /Pick a time: https:\/\/cal\.example\/audit/);
 
     assert.match(readme, /NEXT_PUBLIC_BOOKING_URL/);
-    assert.match(readme, /Prefer to pick a time\?/);
+    assert.match(readme, /Pick a time/);
     assert.match(blueprint, /key: NEXT_PUBLIC_BOOKING_URL/);
     assert.equal(blueprint.includes("https://cal."), false);
     assert.equal(/NEXT_PUBLIC_BOOKING_URL[\s\S]{0,80}value:/.test(blueprint), false);

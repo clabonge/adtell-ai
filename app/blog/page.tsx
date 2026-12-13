@@ -7,9 +7,8 @@ import { getPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Blog",
-  description:
-    "Notes from Adtell.ai on where AI cuts operating cost, and why a savings audit comes before a software shortlist.",
+  title: "Notes on cutting operating cost",
+  description: "Notes from Adtell.ai on where AI cuts operating cost.",
   path: "/blog",
 });
 

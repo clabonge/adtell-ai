@@ -76,19 +76,29 @@ describe("crm", () => {
     assert.deepEqual(again, []);
   });
 
-  it("rejects a honeypot without writing", async () => {
+  it("saves a honeypot as possible spam and does not email it", async () => {
     const beforeCount = await savedCount(database);
     const response = await handleAuditRequest(
       new Request("http://127.0.0.1/api/audit", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...submission, company_website: "https://spam.example" }),
+        headers: { "content-type": "application/json", "idempotency-key": randomUUID() },
+        body: JSON.stringify({
+          ...submission,
+          email: "spam-bot@example.com",
+          company_website: "https://spam.example",
+        }),
       }),
     );
     const body = (await response.json()) as { ok: boolean; received?: boolean };
     assert.equal(response.status, 200);
-    assert.equal(body.received, false);
-    assert.equal(await savedCount(database), beforeCount);
+    assert.equal(body.ok, true);
+    assert.equal(body.received, true);
+    assert.equal(await savedCount(database), beforeCount + 1);
+    const rows = await database.crm.db.select().from(inquiries);
+    const spam = rows.find((row) => row.email === "spam-bot@example.com");
+    assert.equal(spam?.possibleSpam, true);
+    const jobs = await database.crm.db.select().from(notificationJobs);
+    assert.equal(jobs.filter((job) => job.inquiryId === spam?.id).length, 0);
   });
 
   it("returns 503 when the database is unset", async () => {

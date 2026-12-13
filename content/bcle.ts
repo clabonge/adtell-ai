@@ -73,7 +73,7 @@ export const bcleAbout = {
   } as const satisfies BcleShot,
   kicker: "Where the practice started",
   heading: "Inside BCLE Furniture",
-  lede: "Chris runs BCLE Furniture, a working casework and millwork shop. BespokeQuote.furniture is the quoting and inventory system delivered there.",
+  lede: "We delivered BespokeQuote.furniture for BCLE Furniture. That's where our practice started.",
   photos: [
     {
       name: "bcle-shop-floor",
@@ -81,14 +81,14 @@ export const bcleAbout = {
       caption: "The shop floor",
     },
     {
-      name: "bcle-thermwood-cnc",
-      alt: "Thermwood CNC router at BCLE Furniture",
-      caption: "Thermwood CNC router",
+      name: "bespokequote-how-it-works",
+      alt: "BespokeQuote.furniture steps from sending drawings to a reviewed quote, a purchase order, and delivery tracking",
+      caption: "From a drawing set to delivery",
     },
     {
-      name: "bcle-burkle-operator",
-      alt: "A person feeding panels into the Burkle finishing line at BCLE Furniture",
-      caption: "Feeding panels into the Burkle",
+      name: "bespokequote-home",
+      alt: "BespokeQuote.furniture home page with steps from uploading drawings to a reviewed quote and delivery tracking",
+      caption: "The public BespokeQuote.furniture page",
     },
   ] as const satisfies readonly BcleShot[],
 };

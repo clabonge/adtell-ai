@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AuditBand } from "@/components/AuditBand";
 import { BusinessFacts } from "@/components/BusinessFacts";
 import { BcleDelivery } from "@/components/BcleSections";
-import { AuditOffer, AuditRequest, SampleAuditPreview } from "@/components/AuditConversion";
+import { AuditOffer, AuditRequest, DoanWorkflow } from "@/components/AuditConversion";
 import { IndustryExample } from "@/components/IndustryExample";
 import { WorkflowTry } from "@/components/WorkflowTry";
 import { Container, JsonLd, PageHero } from "@/components/ui";
@@ -34,9 +34,12 @@ export async function generateMetadata(props: PageProps<"/who-we-help/[slug]">) 
   const { slug } = await props.params;
   const industry = getIndustry(slug);
   if (!industry) return { title: whoWeHelp.title };
+  const furniture = industry.slug === "manufacturing-and-furniture";
   return pageMetadata({
-    title: industry.name,
-    description: industry.description,
+    title: furniture ? "AI quoting for millwork shops, by video" : industry.name,
+    description: furniture
+      ? "We build systems like this for shops anywhere, working by video."
+      : industry.description,
     path: industryPath(industry),
   });
 }
@@ -66,7 +69,7 @@ export default async function IndustryPage(props: PageProps<"/who-we-help/[slug]
       {industry.slug === "manufacturing-and-furniture" ? <BcleDelivery /> : null}
       <AuditOffer />
       {industry.slug === "hospitality-and-events" ? (
-        <SampleAuditPreview />
+        <DoanWorkflow />
       ) : (
         <IndustryExample slug={industry.slug} />
       )}
