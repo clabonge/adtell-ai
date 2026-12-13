@@ -1,5 +1,6 @@
-import { cfoBrief } from "@/content/cfo-brief";
+import { cfoBrief, cfoResults } from "@/content/cfo-brief";
 import { publicContactLine } from "@/lib/booking";
+import { site } from "@/content/site";
 import { type PdfBlock, renderPdf } from "@/lib/simple-pdf";
 
 export function cfoBriefBlocks(): PdfBlock[] {
@@ -22,7 +23,22 @@ export function cfoBriefBlocks(): PdfBlock[] {
     for (const point of section.points) {
       blocks.push({ kind: "bullet", text: point });
     }
+    if (section.title === "Results so far") {
+      for (const study of cfoResults.studies) {
+        blocks.push({
+          kind: "bullet",
+          text: `${study.name}: ${new URL(study.path, site.url).toString()}`,
+        });
+      }
+    }
   }
+  blocks.push(
+    { kind: "gap" },
+    {
+      kind: "body",
+      text: `How we handle access and client data: ${new URL("/security", site.url).toString()}`,
+    },
+  );
   blocks.push(
     { kind: "gap" },
     { kind: "body", text: "The final terms are set in each client's written agreement." },

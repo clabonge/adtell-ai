@@ -22,10 +22,10 @@ export type PaybackRange = {
 export type TaskIllustration = {
   annualCost: number;
   fee: number;
-  /** Months to cover an implementation from the published start price. */
-  paybackMonths: number;
-  /** Months to cover the published starter range. Illustration only. */
-  starterPaybackMonths: PaybackRange;
+  /** Months to cover an implementation from the published start price. Null when the saving is zero. */
+  paybackMonths: number | null;
+  /** Months to cover the published starter range. Illustration only. Null when the saving is zero. */
+  starterPaybackMonths: PaybackRange | null;
 };
 
 function monthsToCover(price: number, annualCost: number): number {
@@ -39,18 +39,31 @@ function roundCents(value: number): number {
 export function illustrateTask(
   hoursPerWeek: number,
   loadedHourlyCost: number,
+  removedShare?: number | null,
 ): TaskIllustration | null {
   if (!Number.isFinite(hoursPerWeek) || !Number.isFinite(loadedHourlyCost)) return null;
   if (hoursPerWeek <= 0 || loadedHourlyCost <= 0) return null;
+  if (removedShare != null && (!Number.isFinite(removedShare) || removedShare < 0 || removedShare > 1)) {
+    return null;
+  }
   const annualCost = roundCents(hoursPerWeek * loadedHourlyCost * WEEKS_PER_YEAR);
   if (annualCost <= 0) return null;
+  const saving = roundCents(annualCost * (removedShare == null ? 1 : removedShare));
+  if (saving <= 0) {
+    return {
+      annualCost,
+      fee: 0,
+      paybackMonths: null,
+      starterPaybackMonths: null,
+    };
+  }
   return {
     annualCost,
-    fee: roundCents(annualCost * FEE_SHARE),
-    paybackMonths: monthsToCover(IMPLEMENTATION_FROM, annualCost),
+    fee: roundCents(saving * FEE_SHARE),
+    paybackMonths: monthsToCover(IMPLEMENTATION_FROM, saving),
     starterPaybackMonths: {
-      low: monthsToCover(STARTER_LOW, annualCost),
-      high: monthsToCover(STARTER_HIGH, annualCost),
+      low: monthsToCover(STARTER_LOW, saving),
+      high: monthsToCover(STARTER_HIGH, saving),
     },
   };
 }
@@ -94,6 +107,8 @@ export function illustrateFirstYear(
   const firstYearTotal = roundCents(build + retainerYear + toolsYear);
   const starterFirstYearLow = roundCents(STARTER_LOW + retainerYear + toolsYear);
   const starterFirstYearHigh = roundCents(STARTER_HIGH + retainerYear + toolsYear);
+  const monthlyRetainer = includeRetainer ? RETAINER_MONTHLY : 0;
+  const netMonthly = monthlySaving - monthlyRetainer - monthlyTools;
   return {
     build,
     starterBuildLow: STARTER_LOW,
@@ -103,12 +118,12 @@ export function illustrateFirstYear(
     firstYearTotal,
     starterFirstYearLow,
     starterFirstYearHigh,
-    paybackMonths: monthlySaving > 0 ? firstYearTotal / monthlySaving : null,
+    paybackMonths: netMonthly > 0 ? build / netMonthly : null,
     starterPaybackMonths:
-      monthlySaving > 0
+      netMonthly > 0
         ? {
-            low: starterFirstYearLow / monthlySaving,
-            high: starterFirstYearHigh / monthlySaving,
+            low: STARTER_LOW / netMonthly,
+            high: STARTER_HIGH / netMonthly,
           }
         : null,
   };

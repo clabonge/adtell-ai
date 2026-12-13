@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { CopyrightYear } from "@/components/CopyrightYear";
 import { bespokeQuoteDemo } from "@/content/bespokequote-demo";
+import { cfoBrief } from "@/content/cfo-brief";
 import { counties, countyPath } from "@/content/counties";
 import { auditCta, auditPath, primaryNav } from "@/content/nav";
 import { footerIntro, site } from "@/content/site";
@@ -47,6 +49,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href={cfoBrief.path} className="text-ivory hover:text-oxblood">
+                Sending this to your CFO? Read the one-page brief.
+              </Link>
+            </li>
+            <li>
               <Link href={auditPath} className="text-ivory hover:text-oxblood">
                 {auditCta}
               </Link>
@@ -87,7 +94,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-4 gap-y-2 px-5 py-4 text-xs text-quiet sm:px-8">
-          <span>© {site.updated.slice(0, 4)} {site.name}</span>
+          <span>© <CopyrightYear /> {site.name}</span>
           <Link href="/privacy" className="underline underline-offset-4 hover:text-ivory">
             Privacy
           </Link>

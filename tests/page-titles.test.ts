@@ -44,7 +44,9 @@ describe("page titles", () => {
         description: "A page.",
         path: page.path,
       });
-      const regional = page.path === "/" || page.path.startsWith("/who-we-help");
+      const regional =
+        (page.path === "/" || page.path.startsWith("/who-we-help")) &&
+        page.path !== "/who-we-help/manufacturing-and-furniture";
       assert.equal(title.includes("\u2014"), false, title);
       assert.deepEqual(meta.title, { absolute: title });
       assert.equal(meta.openGraph?.title, title);
@@ -58,8 +60,12 @@ describe("page titles", () => {
     }
 
     const home = documentTitle(site.name, "/");
-    assert.equal(home, "Adtell.ai | Bucks, Montgomery and the Lehigh Valley");
-    assert.ok(home.length <= 60);
+    assert.equal(home, "AI consulting in Bucks, Montgomery and the Lehigh Valley | Adtell.ai");
+    assert.ok(home.length <= 70);
+    assert.equal(
+      documentTitle("AI quoting for millwork shops, by video", "/who-we-help/manufacturing-and-furniture"),
+      "AI quoting for millwork shops, by video | Adtell.ai",
+    );
     assert.equal(documentTitle("Services and pricing", "/services"), "Services and pricing | Adtell.ai");
     assert.equal(
       documentTitle(whoWeHelp.title, whoWeHelp.path),

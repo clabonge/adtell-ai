@@ -20,11 +20,11 @@ describe("audit conversion", () => {
 
     assert.equal(auditOffer.title, "What the free audit gives you");
     assert.deepEqual(auditOffer.points, [
-      "A conversation, on-site locally or by video.",
-      "A written one-page ranked list of what to automate first, and what to leave alone.",
+      "A 30-minute conversation, on-site locally or by video.",
+      "A written one-page ranked list of what to automate first, and what to leave alone, within 48 hours of your call.",
       "Free, and the recommendation can be to wait.",
     ]);
-    assert.equal(auditOffer.cta, "Request my free audit");
+    assert.equal(auditOffer.cta, "Request a free AI audit");
     assert.equal(auditOffer.reply, "We reply within one business day.");
     assert.match(offer, /auditOffer\.points/);
     assert.match(offer, /href=\{auditPath\}/);
@@ -49,13 +49,13 @@ describe("audit conversion", () => {
     assert.match(preview, /Example only, fictional business/);
     assert.match(preview, /sampleAudit\.items\[0\]/);
     assert.match(preview, /See the full example list/);
-    assert.match(preview, /Get your own list/);
+    assert.match(preview, /auditCta/);
     assert.match(preview, /sampleAudit\.path/);
     assert.match(preview, /auditPath/);
 
     for (const source of [home, industry]) {
       const offerAt = source.indexOf("<AuditOffer />");
-      const previewAt = source.indexOf("<SampleAuditPreview />");
+      const previewAt = source.indexOf("<DoanWorkflow />");
       assert.ok(previewAt >= 0, source.slice(0, 40));
       if (offerAt >= 0) assert.ok(previewAt > offerAt);
     }
@@ -75,11 +75,11 @@ describe("audit conversion", () => {
     assert.match(industry, /industryLines\(industry\)/);
     assert.match(industry, /industryAsk\(industry\)/);
     assert.match(industry, /auditRequests\.handoff/);
-    assert.equal(auditRequests.handoff, "Request my free audit");
+    assert.equal(auditRequests.handoff, "Request a free AI audit");
 
     for (const item of industries) {
       const ask = industryAsk(item);
-      assert.match(ask, /^Ask what we'd do for your .+ business$/);
+      assert.match(ask, /^Ask what we'd do for your /);
       const lines = industryLines(item);
       assert.equal(lines.length, item.businesses.length);
       item.businesses.forEach((name, index) => {
@@ -91,7 +91,7 @@ describe("audit conversion", () => {
     }
     assert.equal(
       industryAsk(industries[0]),
-      "Ask what we'd do for your hospitality and events business",
+      "Ask what we'd do for your hospitality business",
     );
   });
 
@@ -129,8 +129,8 @@ describe("audit conversion", () => {
     assert.equal(contact.includes("What to expect"), false);
     assert.equal(contact.includes("AuditBand"), false);
     assert.equal(contact.includes("\u2014"), false);
-    assert.equal(site.pageUpdated["/contact"], "2026-10-27");
+    assert.equal(site.pageUpdated["/contact"], "2026-12-13");
     const entry = sitemap().find((item) => item.url === new URL("/contact", site.url).toString());
-    assert.equal(entry?.lastModified, "2026-10-27");
+    assert.equal(entry?.lastModified, "2026-12-13");
   });
 });

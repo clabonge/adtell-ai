@@ -1,7 +1,17 @@
 import { companySizes, type CompanySize } from "@/content/audit";
 import { sanitizeStoredPreview } from "@/lib/audit-preview";
 
-export type AuditField = "name" | "email" | "company" | "industry" | "size" | "drains" | "weeklyTime";
+export type AuditField =
+  | "name"
+  | "email"
+  | "company"
+  | "industry"
+  | "size"
+  | "drains"
+  | "weeklyTime"
+  | "phone"
+  | "interest"
+  | "referral";
 
 export type AuditErrors = Partial<Record<AuditField | "form", string>>;
 
@@ -14,6 +24,17 @@ export type AuditSubmission = {
   drains: string;
   weeklyTime?: string;
   auditPreview?: string;
+  phone?: string;
+  interest?: string;
+  referral?: string;
+  receivedAt?: string;
+  pageUrl?: string;
+  referrer?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmTerm?: string;
+  utmContent?: string;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,6 +52,9 @@ export function validateAudit(input: {
   drains: unknown;
   weeklyTime?: unknown;
   auditPreview?: unknown;
+  phone?: unknown;
+  interest?: unknown;
+  referral?: unknown;
 }): { ok: true; value: AuditSubmission } | { ok: false; errors: AuditErrors } {
   const name = clean(input.name);
   const email = clean(input.email);
@@ -40,6 +64,9 @@ export function validateAudit(input: {
   const drains = clean(input.drains);
   const weeklyTime = clean(input.weeklyTime);
   const auditPreview = sanitizeStoredPreview(input.auditPreview);
+  const phone = clean(input.phone);
+  const interest = clean(input.interest);
+  const referral = clean(input.referral);
   const errors: AuditErrors = {};
 
   if (!name) errors.name = "Enter your name.";
@@ -65,6 +92,9 @@ export function validateAudit(input: {
   }
 
   if (weeklyTime.length > 500) errors.weeklyTime = "Use 500 characters or fewer.";
+  if (phone.length > 40) errors.phone = "Use 40 characters or fewer.";
+  if (interest.length > 200) errors.interest = "Use 200 characters or fewer.";
+  if (referral.length > 80) errors.referral = "Use 80 characters or fewer.";
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
@@ -79,6 +109,9 @@ export function validateAudit(input: {
       drains,
       weeklyTime,
       auditPreview,
+      phone,
+      interest,
+      referral,
     },
   };
 }

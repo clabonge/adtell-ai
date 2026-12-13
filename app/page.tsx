@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AuditBand } from "@/components/AuditBand";
-import { AuditOffer, AuditRequest, SampleAuditPreview } from "@/components/AuditConversion";
+import { AuditOffer, AuditRequest, DoanWorkflow } from "@/components/AuditConversion";
 import { BclePhoto } from "@/components/BclePhoto";
 import { BcleShopStrip } from "@/components/BcleSections";
 import { ImplementationHighlights } from "@/components/CompanyLists";
@@ -9,26 +9,27 @@ import { SavingsShare } from "@/components/SavingsShare";
 import { WorkflowTry } from "@/components/WorkflowTry";
 import { ButtonLink, Container, JsonLd, Kicker } from "@/components/ui";
 import { auditRequests } from "@/content/audit";
-import { bcleHero } from "@/content/bcle";
+import { bcleCaseStudy, bcleHero } from "@/content/bcle";
 import { faqs } from "@/content/faqs";
 import { costPatterns, departmentPitch, homeServicesIntro } from "@/content/home";
 import { auditCta, auditPath } from "@/content/nav";
 import { processSteps } from "@/content/process";
+import { cfoBrief } from "@/content/cfo-brief";
 import { services, starterImplementationSplit } from "@/content/services";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
-import { getPosts, kindLabel } from "@/lib/posts";
+import { getPosts } from "@/lib/posts";
 import { faqJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: site.name,
-  description: site.description,
+  description:
+    "Adtell.ai is the outsourced AI department, based in Bucks County, serving Bucks, Montgomery and the Lehigh Valley.",
   path: "/",
 });
 
 export default function HomePage() {
-  const study = getPosts("case-studies")[0];
   const notes = getPosts("blog").slice(0, 2);
 
   return (
@@ -69,6 +70,9 @@ export default function HomePage() {
                 See how it works
               </ButtonLink>
             </div>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-quiet">
+              An audit now can be scoped into your 2027 budget.
+            </p>
           </div>
           <aside className="sheet bg-ivory p-6 text-ink">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-quiet-ink">
@@ -104,8 +108,16 @@ export default function HomePage() {
             </table>
             <p className="mt-4 text-sm leading-relaxed text-quiet-ink">{starterImplementationSplit}</p>
             <p className="mt-4 text-sm leading-relaxed text-quiet-ink">
+              If a fixed-price build doesn&apos;t meet the criteria we agreed in writing after 30 days of tuning, you don&apos;t pay the final 25%, and you keep what was built.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-quiet-ink">
               <Link href="/services#savings-share" className="font-semibold text-oxblood-ink underline underline-offset-4">
-                Savings share
+                Or pay 25% of measured savings instead of a fixed price.
+              </Link>
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-quiet-ink">
+              <Link href={cfoBrief.path} className="font-semibold text-oxblood-ink underline underline-offset-4">
+                Sending this to your CFO? Read the one-page brief.
               </Link>
             </p>
           </aside>
@@ -115,7 +127,7 @@ export default function HomePage() {
 
       <BcleShopStrip />
       <AuditOffer />
-      <SampleAuditPreview />
+      <DoanWorkflow />
 
       <section>
         <Container className="py-16 sm:py-24">
@@ -165,7 +177,7 @@ export default function HomePage() {
             Businesses we have helped
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-quiet">
-            Five businesses we have helped, and why that task was the place to start.
+            The task we took on, and why it was the place to start.
           </p>
           <div className="mt-10">
             <ImplementationHighlights />
@@ -270,27 +282,19 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {study ? (
-        <section className="border-t border-line">
-          <Container className="py-16 sm:py-24">
-            <Kicker>Case study</Kicker>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-quiet">
-              {kindLabel(study.kind)}
-            </p>
-            <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
-              <Link href={`/case-studies/${study.slug}`} className="hover:text-oxblood">
-                {study.title}
-              </Link>
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
-              {study.description}
-            </p>
-            <p className="mt-6 text-sm text-quiet">
-              <time dateTime={study.date}>{formatDate(study.date)}</time>
-            </p>
-          </Container>
-        </section>
-      ) : null}
+      <section className="border-t border-line">
+        <Container className="py-16 sm:py-24">
+          <Kicker>BespokeQuote.furniture</Kicker>
+          <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
+            <Link href={bcleCaseStudy.path} className="hover:text-oxblood">
+              BespokeQuote.furniture at BCLE Furniture
+            </Link>
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
+            In use since September 2026. Measured result. Before, a quote could take up to three days for review and quoting. Now the maximum turnaround is 24 hours.
+          </p>
+        </Container>
+      </section>
 
       {notes.length > 0 ? (
         <section className="border-t border-line">

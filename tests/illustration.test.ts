@@ -28,12 +28,12 @@ describe("task illustration", () => {
     assert.equal(result.fee, 6_500);
     assert.equal(formatDollars(result.annualCost), "$26,000");
     assert.equal(formatDollars(result.fee), "$6,500");
-    assert.equal(formatPayback(result.paybackMonths), "4.6 months");
+    assert.equal(formatPayback(result.paybackMonths ?? 0), "4.6 months");
     assert.equal(STARTER_LOW, 2_500);
     assert.equal(STARTER_HIGH, 7_500);
     assert.equal(formatDollarRange(STARTER_LOW, STARTER_HIGH), "$2,500\u2013$7,500");
     assert.equal(
-      formatPaybackRange(result.starterPaybackMonths.low, result.starterPaybackMonths.high),
+      formatPaybackRange(result.starterPaybackMonths?.low ?? 0, result.starterPaybackMonths?.high ?? 0),
       "1.2\u20133.5 months",
     );
   });
@@ -42,6 +42,16 @@ describe("task illustration", () => {
     assert.equal(illustrateTask(0, 50), null);
     assert.equal(illustrateTask(10, 0), null);
     assert.equal(illustrateTask(Number.NaN, 50), null);
+    assert.equal(illustrateTask(10, 50, 1.5), null);
+  });
+
+  it("treats a zero share as no saving and no payback", () => {
+    const result = illustrateTask(10, 50, 0);
+    assert.ok(result);
+    assert.equal(result.annualCost, 26_000);
+    assert.equal(result.fee, 0);
+    assert.equal(result.paybackMonths, null);
+    assert.equal(result.starterPaybackMonths, null);
   });
 
   it("adds the published build, an optional retainer, and a tool line the reader enters", () => {
@@ -65,10 +75,10 @@ describe("task illustration", () => {
     assert.equal(filled.firstYearTotal, 29_200);
     assert.equal(filled.starterFirstYearLow, 21_700);
     assert.equal(filled.starterFirstYearHigh, 26_700);
-    assert.equal(formatPayback(filled.paybackMonths ?? 0), "14.6 months");
+    assert.equal(formatPayback(filled.paybackMonths ?? 0), "25 months");
     assert.equal(
       formatPaybackRange(filled.starterPaybackMonths?.low ?? 0, filled.starterPaybackMonths?.high ?? 0),
-      "10.9\u201313.4 months",
+      "6.3\u201318.8 months",
     );
     assert.equal(illustrateFirstYear(false, -1, 0), null);
   });
@@ -76,9 +86,9 @@ describe("task illustration", () => {
   it("labels a payback under one month without a zero", () => {
     const result = illustrateTask(40, 200);
     assert.ok(result);
-    assert.equal(formatPayback(result.paybackMonths), "Under 1 month");
+    assert.equal(formatPayback(result.paybackMonths ?? 0), "Under 1 month");
     assert.equal(
-      formatPaybackRange(result.starterPaybackMonths.low, result.starterPaybackMonths.high),
+      formatPaybackRange(result.starterPaybackMonths?.low ?? 0, result.starterPaybackMonths?.high ?? 0),
       "Under 1 month",
     );
   });
@@ -87,7 +97,7 @@ describe("task illustration", () => {
     const result = illustrateTask(20, 50);
     assert.ok(result);
     assert.equal(
-      formatPaybackRange(result.starterPaybackMonths.low, result.starterPaybackMonths.high),
+      formatPaybackRange(result.starterPaybackMonths?.low ?? 0, result.starterPaybackMonths?.high ?? 0),
       "Under 1 month to 1.7 months",
     );
   });

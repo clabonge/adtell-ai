@@ -1,11 +1,11 @@
 ---
 title: "Website and outreach at FiberOptics.com"
-description: "FiberOptics.com is the product and shop division of Adtell Inc. Adtell.ai took over website content, social media, customer outreach, and product recommendations. A person reviews and approves what goes out."
+description: "Adtell.ai took over website content, social media, customer outreach, and product recommendations at FiberOptics.com."
 date: "2026-10-25"
 kind: implementation
 ---
 
-We built FiberOptics.com an automation that updates website content, social media, customer outreach, and product recommendations for a person to approve. FiberOptics.com is the product and shop division of Adtell Inc. The public shop is [fiberoptics.com](https://fiberoptics.com).
+Adtell.ai took over website content, social media, customer outreach, and product recommendations. A person reviews and approves what goes out. FiberOptics.com is the product and shop division of Adtell Inc. The public shop is [fiberoptics.com](https://fiberoptics.com).
 
 ## Before
 
@@ -23,4 +23,4 @@ A person reviews and approves what goes out. The automation does not send it on 
 
 The measured productivity gain is 2.5 times previous efficiency across the combined work of FiberOptics.com and The Fiber School. That gain also relates to direct cost savings.
 
-If you want the same kind of look at a workflow in your own operation, [book a free AI audit](/contact).
+If you want the same kind of look at a workflow in your own operation, [Request a free AI audit](/contact).

@@ -38,12 +38,12 @@ describe("audit form", () => {
 
   it("asks for the free audit and keeps the website field as the honeypot", () => {
     const form = readFileSync("components/ContactForm.tsx", "utf8");
-    assert.match(form, /Request my free audit/);
+    assert.match(form, /Request a free AI audit/);
     assert.match(form, /e\.g\. booking replies we write from scratch every day/);
-    assert.match(
-      form,
-      /Free\. No obligation\. We reply within one business day with a time to talk\./,
-    );
+    assert.match(form, /The work that costs the most time or money/);
+    assert.match(form, /Free\. No obligation\./);
+    assert.match(form, /We reply within one business day\./);
+    assert.equal((form.match(/We reply within one business day/g) ?? []).length, 1);
     assert.match(form, /Name, email, company, and the work that costs the most are required/);
     assert.match(form, /\(optional\)/);
     assert.match(form, /company_website/);

@@ -22,7 +22,7 @@ export function IndustryExample({ slug }: { slug: string }) {
           </ol>
           <p className="mt-6 text-sm leading-relaxed text-quiet">{example.note}</p>
           <div className="mt-6">
-            <ButtonLink href={auditPath}>Get your own list</ButtonLink>
+            <ButtonLink href={auditPath}>Request a free AI audit</ButtonLink>
           </div>
         </article>
       </Container>

@@ -67,10 +67,17 @@ export default function ContactPage(props: {
 async function PrefilledContactForm({
   searchParams,
 }: {
-  searchParams: Promise<{ industry?: string | string[]; weekly_time?: string | string[] }>;
+  searchParams: Promise<{
+    industry?: string | string[];
+    weekly_time?: string | string[];
+    interest?: string | string[];
+  }>;
 }) {
   const query = await searchParams;
   const industry = clipParam(query.industry, 120);
   const weeklyTime = clipParam(query.weekly_time, 500);
-  return <ContactForm initialIndustry={industry} initialWeeklyTime={weeklyTime} />;
+  const interest = clipParam(query.interest, 200);
+  return (
+    <ContactForm initialIndustry={industry} initialWeeklyTime={weeklyTime} initialInterest={interest} />
+  );
 }

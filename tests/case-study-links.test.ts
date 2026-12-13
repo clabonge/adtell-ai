@@ -28,7 +28,7 @@ describe("case study links on business cards", () => {
 
     assert.deepEqual(
       [...highlightNames],
-      ["Doan Distillery", "CapoVino", "BCLE Furniture", "FiberOptics.com", "The Fiber School"],
+      ["Doan Distillery", "BCLE Furniture", "CapoVino", "FiberOptics.com", "The Fiber School"],
     );
 
     const index = renderToStaticMarkup(createElement(CompanyLists));
@@ -52,8 +52,10 @@ describe("case study links on business cards", () => {
     assert.match(home, /ImplementationHighlights/);
     assert.match(about, /ImplementationHighlights/);
     assert.match(studies, /CompanyLists/);
-    assert.match(home, /Five businesses we have helped/);
-    assert.match(about, /Five of the businesses we have helped/);
+    assert.match(home, /Businesses we have helped/);
+    assert.equal(home.includes("Five businesses we have helped"), false);
+    assert.match(about, /Doan Distillery and BCLE Furniture first/);
+    assert.equal(about.includes("Five of the businesses"), false);
     assert.equal(home.includes("Three businesses"), false);
     assert.equal(about.includes("Three of the businesses"), false);
   });

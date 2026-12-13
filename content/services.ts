@@ -36,7 +36,7 @@ export const quotedInWriting =
 export const servicesIntro = {
   kicker: "Services",
   title: "How you pay the department.",
-  lede: "The free audit scopes the work. A starter is $2,500–$7,500. A roadmap writes the plan at the same range. They are different offers. An implementation is from $10,000, for a fixed price or 25% of the measured savings. A retainer is the ongoing team, from $1,500 a month. Training is for the people inside the company who will work with that team. A quote follows the work.",
+  lede: "The free audit scopes the work. A starter is $2,500–$7,500. A roadmap writes the plan at the same range. They are different offers. Pick a Starter if you already know the task. Pick a Roadmap if you need to decide which tasks come first. An implementation is from $10,000. On any work where the cost can be counted, you can pay 25% of the measured savings and keep the other 75%. A retainer is the ongoing team, from $1,500 a month. Training is for the people inside the company who will work with that team. A quote follows the work.",
 };
 
 /**
@@ -86,7 +86,7 @@ export const services: Service[] = [
       "A fixed price, a 25% share of measured savings, or both, when the work should proceed",
       "A plain recommendation, including “do nothing yet” when that is the right answer",
     ],
-    cta: "Book a free AI audit",
+    cta: "Request a free AI audit",
   },
   {
     slug: "starter-workflow",
@@ -111,7 +111,7 @@ export const services: Service[] = [
       ],
       timeline: "Set in the written quote after the audit. No long-term commitment.",
     },
-    cta: "Book a free AI audit",
+    cta: "Request a free AI audit",
   },
   {
     slug: "ai-assessment-roadmap",
@@ -220,14 +220,13 @@ export const cfoTerms = {
   id: "costs-terms-risk",
   kicker: "Costs, terms, and risk",
   title: "What a CFO should see before a yes.",
-  lede: "Published prices on this page are unchanged. The final terms are set in each client's written agreement.",
+  lede: "The final terms are set in each client's written agreement.",
   items: [
     {
       title: "Payment schedule",
       points: [
         "An AI roadmap is 50% at kickoff and 50% when the roadmap is delivered.",
-        "A fixed-price implementation is 50% at signing, 25% when the workflow goes live, and 25% at the end of the 30-day tuning period.",
-        starterPaymentTerms,
+        "A fixed-price build, including a starter workflow, is 50% at signing, 25% when the workflow goes live, and 25% at the end of the 30-day tuning period.",
         "Invoices are due within 15 days.",
         "Monthly retainers are billed at the start of each month. You can cancel with 30 days' notice. There is no long-term lock-in.",
       ],

@@ -14,7 +14,7 @@ export const processSteps: ProcessStep[] = [
   {
     number: "01",
     title: "Tell us where time goes",
-    body: "Book a free AI audit. Say who you are, what the company does, and which tasks eat hours or create rework. We read that before the conversation so the session is about your work.",
+    body: "Request a free AI audit. Say who you are, what the company does, and which tasks eat hours or create rework. We read that before the conversation so the session is about your work.",
   },
   {
     number: "02",

@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AuditPreview } from "@/components/AuditPreview";
 import { PickTimeLink } from "@/components/BookingPrompt";
-import { companySizes } from "@/content/audit";
+import { companySizes, hearAboutOptions } from "@/content/audit";
+import { cfoBrief } from "@/content/cfo-brief";
+import { beforeYourCall } from "@/lib/deliver-audit";
 import { site } from "@/content/site";
 import { bookingUrl } from "@/lib/booking";
 import { validateAudit, type AuditErrors, type AuditSubmission } from "@/lib/audit";
@@ -17,6 +19,9 @@ type FormState = {
   size: string;
   drains: string;
   weeklyTime: string;
+  phone: string;
+  interest: string;
+  referral: string;
   auditPreview: string;
   companyWebsite: string;
 };
@@ -29,6 +34,9 @@ const emptyForm: FormState = {
   size: "",
   drains: "",
   weeklyTime: "",
+  phone: "",
+  interest: "",
+  referral: "",
   auditPreview: "",
   companyWebsite: "",
 };
@@ -39,7 +47,10 @@ function mailtoHref(value: AuditSubmission) {
   const lines = [`Name: ${value.name}`, `Email: ${value.email}`, `Company: ${value.company}`];
   if (value.industry) lines.push(`Industry: ${value.industry}`);
   if (value.size) lines.push(`Company size: ${sizeLabel}`);
-  lines.push("", "The work that costs the most:", value.drains);
+  if (value.phone) lines.push(`Best phone number: ${value.phone}`);
+  if (value.interest) lines.push(`What are you interested in?: ${value.interest}`);
+  if (value.referral) lines.push(`How did you hear about us?: ${value.referral}`);
+  lines.push("", "The work that costs the most time or money:", value.drains);
   if (value.weeklyTime) lines.push("", "What eats the most time each week:", value.weeklyTime);
   if (value.auditPreview) lines.push("", "Example AI preview:", value.auditPreview);
   const subject = encodeURIComponent("AI savings audit");
@@ -50,15 +61,18 @@ function mailtoHref(value: AuditSubmission) {
 export function ContactForm({
   initialIndustry = "",
   initialWeeklyTime = "",
+  initialInterest = "",
 }: {
   initialIndustry?: string;
   initialWeeklyTime?: string;
+  initialInterest?: string;
 }) {
   const baseId = useId();
   const [form, setForm] = useState<FormState>({
     ...emptyForm,
     industry: initialIndustry,
-    weeklyTime: initialWeeklyTime,
+    drains: initialWeeklyTime,
+    interest: initialInterest,
   });
   const [errors, setErrors] = useState<AuditErrors>({});
   const [pending, setPending] = useState(false);
@@ -123,6 +137,9 @@ export function ContactForm({
           size: form.size,
           drains: form.drains,
           weekly_time: form.weeklyTime,
+          phone: form.phone,
+          interest: form.interest,
+          referral: form.referral,
           audit_preview: form.auditPreview,
           company_website: form.companyWebsite,
           page_url: window.location.href,
@@ -311,7 +328,7 @@ export function ContactForm({
         </div>
         <div>
           <label htmlFor={fieldId("drains")} className="text-sm font-semibold text-ink">
-            The work that costs the most
+            The work that costs the most time or money
           </label>
           <textarea
             id={fieldId("drains")}
@@ -332,28 +349,42 @@ export function ContactForm({
             </p>
           ) : null}
         </div>
+        <Field
+          id={fieldId("phone")}
+          label="Best phone number"
+          value={form.phone}
+          onChange={(value) => update("phone", value)}
+          error={errors.phone}
+          type="tel"
+          autoComplete="tel"
+          optional
+        />
+        <Field
+          id={fieldId("interest")}
+          label="What are you interested in?"
+          value={form.interest}
+          onChange={(value) => update("interest", value)}
+          error={errors.interest}
+          optional
+        />
         <div>
-          <label htmlFor={fieldId("weeklyTime")} className="text-sm font-semibold text-ink">
-            What eats the most time each week?{" "}
-            <span className="font-normal text-quiet-ink">(optional)</span>
+          <label htmlFor={fieldId("referral")} className="text-sm font-semibold text-ink">
+            How did you hear about us? <span className="font-normal text-quiet-ink">(optional)</span>
           </label>
-          <textarea
-            id={fieldId("weeklyTime")}
-            name="weekly_time"
-            rows={3}
-            maxLength={500}
-            value={form.weeklyTime}
-            onChange={(event) => update("weeklyTime", event.target.value)}
-            aria-invalid={errors.weeklyTime ? true : undefined}
-            aria-describedby={errors.weeklyTime ? `${fieldId("weeklyTime")}-error` : undefined}
-            placeholder="e.g. writing the same follow-up after every visit"
-            className="mt-2 w-full border border-line bg-ivory-deep px-3 py-3 text-base leading-relaxed text-ink"
-          />
-          {errors.weeklyTime ? (
-            <p id={`${fieldId("weeklyTime")}-error`} className="mt-2 text-sm text-oxblood-ink">
-              {errors.weeklyTime}
-            </p>
-          ) : null}
+          <select
+            id={fieldId("referral")}
+            name="referral"
+            value={form.referral}
+            onChange={(event) => update("referral", event.target.value)}
+            className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
+          >
+            <option value="">Select if you want</option>
+            {hearAboutOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </div>
         <AuditPreview
           enabled={previewEnabled}
@@ -385,20 +416,24 @@ export function ContactForm({
         </label>
       </div>
 
-      <p className="mt-6 text-sm leading-relaxed text-quiet-ink">
-        Free. No obligation. We reply within one business day with a time to talk.
-      </p>
+      <p className="mt-6 text-sm leading-relaxed text-quiet-ink">Free. No obligation.</p>
       <button
         type="submit"
         disabled={pending}
         aria-busy={pending}
         className="mt-4 inline-flex min-h-11 items-center justify-center bg-void px-5 text-sm font-semibold text-ivory hover:bg-raise disabled:cursor-wait disabled:opacity-70"
       >
-        {pending ? "Saving" : "Request my free audit"}
+        {pending ? "Saving" : "Request a free AI audit"}
       </button>
-      <p className="mt-4 text-sm leading-relaxed text-quiet-ink">
-        We save your request and email you a confirmation. We reply within one business day. You
-        can also email {site.email}.
+      <p className="mt-4 text-sm leading-relaxed text-quiet-ink">We reply within one business day.</p>
+      <p className="mt-3 text-sm leading-relaxed text-quiet-ink">{beforeYourCall}</p>
+      <p className="mt-3 text-sm leading-relaxed text-quiet-ink">
+        <Link href={cfoBrief.path} className="font-semibold text-oxblood-ink underline underline-offset-4">
+          Sending this to your CFO? Read the one-page brief.
+        </Link>
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-quiet-ink">
+        We save your request and email you a confirmation. You can also email {site.email}.
       </p>
       <p className="mt-3 text-sm leading-relaxed text-quiet-ink">
         We store this request so we can reply, and we do not sell it.{" "}

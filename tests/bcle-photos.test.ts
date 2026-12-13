@@ -80,7 +80,7 @@ describe("BCLE Furniture photographs", () => {
     );
     assert.deepEqual(
       bcleAbout.photos.map((item) => item.name),
-      ["bcle-shop-floor", "bcle-thermwood-cnc", "bcle-burkle-operator"],
+      ["bcle-shop-floor", "bespokequote-how-it-works", "bespokequote-home"],
     );
     assert.equal(bcleAbout.photo.name, "bespokequote-dashboard");
     assert.equal(bcleAbout.heading, "Inside BCLE Furniture");
@@ -124,7 +124,7 @@ describe("BCLE Furniture photographs", () => {
 
     assert.match(sections, /furnitureShop\.href/);
     assert.match(sections, /furnitureShop\.points/);
-    assert.match(sections, /Request my free audit/);
+    assert.match(sections, /auditCta/);
     assert.match(sections, /bespokequote/);
     const shop = sections.indexOf("export function BcleShopStrip");
     const aboutSection = sections.indexOf("export function BcleAboutPractice");

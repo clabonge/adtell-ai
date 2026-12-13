@@ -4,7 +4,7 @@ import { bookingLinkLabel, bookingUrl } from "@/lib/booking";
 /** Timeline beside the audit form. The booking link appears only when the URL is set. */
 export function WhatHappensNext() {
   const url = bookingUrl();
-  const steps = [auditNext.reply, auditNext.conversation, writtenListStep()];
+  const steps = [auditNext.conversation, writtenListStep()];
 
   return (
     <section aria-labelledby="what-happens-next">
@@ -17,7 +17,7 @@ export function WhatHappensNext() {
             <p className="text-sm font-semibold text-oxblood">{index + 1}</p>
             <p className="mt-1 text-base leading-relaxed text-quiet">
               {step}
-              {index === 1 && url ? (
+              {step === auditNext.conversation && url ? (
                 <>
                   {" "}
                   <a

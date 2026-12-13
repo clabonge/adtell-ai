@@ -30,6 +30,6 @@ describe("Doan Distillery case study", () => {
       entry?.lastModified,
       site.pageUpdated["/case-studies/doan-distillery-event-booking"],
     );
-    assert.equal(entry?.lastModified, "2026-10-23");
+    assert.equal(entry?.lastModified, "2026-12-13");
   });
 });

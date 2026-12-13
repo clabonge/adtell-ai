@@ -6,7 +6,7 @@ import { bcleAbout, bcleCaseStudy, bcleCaseStudyShots, bcleDelivery, bcleShop } 
 import { bespokeQuoteDemo } from "@/content/bespokequote-demo";
 import { bcleTurnaround } from "@/content/furniture-offer";
 import { furnitureShop } from "@/content/industry-examples";
-import { auditPath } from "@/content/nav";
+import { auditCta, auditPath } from "@/content/nav";
 
 function FramedPhoto({
   name,
@@ -203,7 +203,7 @@ export function BcleDelivery() {
         <p className="mt-6 text-lg leading-relaxed text-quiet">{furnitureShop.close}</p>
         <FurnitureOffer />
         <div className="mt-8">
-          <ButtonLink href={auditPath}>Request my free audit</ButtonLink>
+          <ButtonLink href={auditPath}>{auditCta}</ButtonLink>
         </div>
         <CaseStudyLink />
       </Container>

@@ -1,6 +1,6 @@
 ---
 title: "BespokeQuote.furniture at BCLE Furniture"
-description: "Adtell.ai delivered BespokeQuote.furniture to BCLE Furniture to automate quoting and inventory management. Clients upload drawings, a person reviews the quote, and the job is tracked in a dashboard."
+description: "Adtell.ai delivered BespokeQuote.furniture to BCLE Furniture to automate quoting and inventory management."
 date: "2026-10-25"
 kind: implementation
 ---
@@ -19,4 +19,4 @@ A person reviews the quote. The job is tracked in the dashboard after that revie
 
 Measured result. Before, a quote could take up to three days for review and quoting. Now the maximum turnaround is 24 hours.
 
-We can build the same kind of system for your shop. The furniture page is [Manufacturing and furniture](/who-we-help/manufacturing-and-furniture). A screen recording of the software is on the [BespokeQuote demo](/demo/bespokequote). [Book a free AI audit](/contact).
+We can build the same kind of system for your shop. The furniture page is [Manufacturing and furniture](/who-we-help/manufacturing-and-furniture). A screen recording of the software is on the [BespokeQuote demo](/demo/bespokequote). [Request a free AI audit](/contact).

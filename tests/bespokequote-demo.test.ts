@@ -106,7 +106,7 @@ describe("BespokeQuote demo", () => {
     assert.match(html, /From \$10,000/);
     assert.match(html, /Scope and price are quoted in writing after the free audit/);
     assert.match(html, /href="\/contact"/);
-    assert.match(html, /Book a free AI audit/);
+    assert.match(html, /Request a free AI audit/);
     assert.equal(html.includes("Book a free 30-minute audit call"), false);
     assert.match(html, /href="https:\/\/bespokequote\.furniture"/);
     assert.match(html, new RegExp(`href="${bespokeQuoteDemo.caseStudyPath}"`));
@@ -132,7 +132,7 @@ describe("BespokeQuote demo", () => {
       (item) => item.url === new URL(bespokeQuoteDemo.path, site.url).toString(),
     );
     assert.ok(entry);
-    assert.equal(entry.lastModified, "2026-10-27");
+    assert.equal(entry.lastModified, "2026-12-13");
     assert.equal(entry.videos?.[0]?.content_loc, data.contentUrl);
     assert.equal(entry.videos?.[0]?.thumbnail_loc, data.thumbnailUrl);
     assert.equal(entry.videos?.[0]?.publication_date, "2026-10-26");
@@ -149,7 +149,7 @@ describe("BespokeQuote demo", () => {
     process.env.NEXT_PUBLIC_BOOKING_URL = "https://cal.example/audit";
     const html = renderToStaticMarkup(createElement(BespokeQuoteDemoPage));
     assert.match(html, /href="https:\/\/cal\.example\/audit"/);
-    assert.match(html, /Book a free 30-minute audit call/);
+    assert.match(html, /Pick a time/);
     assert.equal(html.includes("calendly.com"), false);
   });
 });

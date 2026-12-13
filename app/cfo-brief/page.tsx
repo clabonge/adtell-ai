@@ -2,10 +2,10 @@ import Link from "next/link";
 import { FirstYearCost } from "@/components/FirstYearCost";
 import { PrintBrief } from "@/components/PrintBrief";
 import { Container, PageHero } from "@/components/ui";
-import { cfoBrief } from "@/content/cfo-brief";
+import { cfoBrief, cfoResults } from "@/content/cfo-brief";
 import { sampleBaseline } from "@/content/sample-baseline";
-import { auditPath } from "@/content/nav";
-import { publicContactLine } from "@/lib/booking";
+import { auditCta, auditPath } from "@/content/nav";
+import { bookingLinkLabel, bookingUrl, publicContactLine } from "@/lib/booking";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -15,6 +15,7 @@ export const metadata = pageMetadata({
 });
 
 export default function CfoBriefPage() {
+  const schedule = bookingUrl();
   return (
     <>
       <div className="print:hidden">
@@ -23,7 +24,7 @@ export default function CfoBriefPage() {
           title={cfoBrief.title}
           lede={cfoBrief.lede}
           crumbs={[{ name: "Services", path: "/services" }, { name: "CFO brief", path: cfoBrief.path }]}
-          cta={{ href: auditPath, label: "Book a free AI audit" }}
+          cta={{ href: auditPath, label: auditCta }}
         />
       </div>
       <article>
@@ -36,6 +37,14 @@ export default function CfoBriefPage() {
             >
               Download the PDF
             </Link>
+            {schedule ? (
+              <a
+                href={schedule}
+                className="text-sm font-semibold text-oxblood underline underline-offset-4"
+              >
+                {bookingLinkLabel}
+              </a>
+            ) : null}
           </div>
           <p className="mt-8 hidden text-sm text-quiet print:block">{publicContactLine()}</p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">Published prices</h2>
@@ -63,6 +72,17 @@ export default function CfoBriefPage() {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
+              {section.title === "Results so far" ? (
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
+                  {cfoResults.studies.map((study) => (
+                    <li key={study.path}>
+                      <Link href={study.path} className="font-semibold text-oxblood underline underline-offset-4">
+                        {study.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {section.title === "How savings are measured" ? (
                 <p className="mt-4 text-base leading-relaxed text-quiet">
                   <Link

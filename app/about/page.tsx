@@ -9,9 +9,9 @@ import { auditCta, auditPath } from "@/content/nav";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "The firm behind the work",
   description:
-    "Adtell.ai is the outsourced AI department, led by Chris LaBonge, Founder and President. Companies pay us as their AI implementation team.",
+    "Adtell.ai is the outsourced AI department, led by Chris LaBonge, Founder and President.",
   path: "/about",
 });
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
         <Container className="py-14 sm:py-20">
           <h2 className="font-serif text-3xl tracking-tight">Businesses we have helped</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
-            Five of the businesses we have helped. The full list is on the case studies page.
+            Doan Distillery and BCLE Furniture first, then CapoVino, FiberOptics.com, and The Fiber School.
           </p>
           <div className="mt-8">
             <ImplementationHighlights />

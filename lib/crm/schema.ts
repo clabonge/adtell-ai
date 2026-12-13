@@ -82,6 +82,10 @@ export const inquiries = pgTable("inquiries", {
   utmCampaign: text("utm_campaign"),
   utmTerm: text("utm_term"),
   utmContent: text("utm_content"),
+  phone: text("phone"),
+  interest: text("interest"),
+  referral: text("referral"),
+  possibleSpam: boolean("possible_spam").notNull().default(false),
 });
 
 export const activities = pgTable("activities", {

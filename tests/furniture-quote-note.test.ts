@@ -35,7 +35,7 @@ describe("custom furniture quote note", () => {
     assert.equal(bcleCaseStudy.path, "/case-studies/bcle-furniture-bespokequote");
     assert.match(post.body, /https:\/\/bespokequote\.furniture/);
     assert.match(post.body, /\[free AI savings audit\]\(\/contact\)/);
-    assert.match(post.body, /\[Book a free AI audit\]\(\/contact\)/);
+    assert.match(post.body, /\[Request a free AI audit\]\(\/contact\)/);
     assert.match(post.body, /BCLE Furniture/);
     assert.match(post.body, /Clients upload drawings: DWG, DXF, PDF, and sketches/);
     assert.match(post.body, /priced from real materials and labor/);

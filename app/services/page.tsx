@@ -17,7 +17,7 @@ import { faqJsonLd, servicesOfferJsonLd } from "@/lib/structured-data";
 export const metadata = pageMetadata({
   title: "Services and pricing",
   description:
-    "Free AI savings audit, a starter workflow on tools the client already uses at $2,500–$7,500, a written roadmap at the same range, an implementation that connects several systems from $10,000 or 25% of measured savings, retainers from $1,500 a month, and quoted team workshops.",
+    "Published prices for a starter, a roadmap, an implementation, a retainer, and team workshops.",
   path: "/services",
 });
 
@@ -107,7 +107,11 @@ export default function ServicesPage() {
                 ) : null}
                 <p className="mt-3 text-sm leading-relaxed text-quiet">{service.priceDetail}</p>
                 <Link
-                  href={auditPath}
+                  href={
+                    service.cta.startsWith("Discuss")
+                      ? `${auditPath}?interest=${encodeURIComponent(service.name)}`
+                      : auditPath
+                  }
                   className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
                 >
                   {service.cta}

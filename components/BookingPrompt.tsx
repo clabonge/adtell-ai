@@ -22,7 +22,7 @@ export function BookingPrompt({
     <p className={`${textClass} ${className}`.trim()}>
       Want to pick a time now?{" "}
       <a className={linkClass} href={url}>
-        Book a free 30-minute audit call
+        Pick a time
       </a>
       .
     </p>

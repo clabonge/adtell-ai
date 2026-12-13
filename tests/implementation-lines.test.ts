@@ -12,7 +12,7 @@ describe("implementation lines", () => {
       "BCLE Furniture": "In use since September 2026. Tools: HubSpot, QuickBooks, OneDrive, Mozaik Software.",
       "Doan Distillery": "In use since May 2026.",
       "The Fiber School": "In use since August 2026.",
-      CapoVino: "Launched November 2026.",
+      CapoVino: "In use since November 2026.",
     } as const;
     for (const business of site.implementations) {
       const line = implementationLine(business);

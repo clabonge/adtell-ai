@@ -126,9 +126,10 @@ describe("audit preview", { concurrency: 1 }, () => {
     assert.match(form, /Preview my audit/);
     assert.match(form, /AI is drafting/);
     assert.match(form, /PREVIEW_LABEL/);
-    assert.match(contact, /What eats the most time each week\?/);
+    assert.match(contact, /The work that costs the most time or money/);
+    assert.match(contact, /<AuditPreview/);
     assert.match(contact, /Name, email, company, and the work that costs the most are required/);
-    assert.match(contact, /Request my free audit/);
+    assert.match(contact, /Request a free AI audit/);
     const readme = readFileSync("README.md", "utf8");
     const blueprint = readFileSync("render.yaml", "utf8");
     assert.match(readme, /OPENAI_API_KEY/);

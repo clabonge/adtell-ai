@@ -19,11 +19,37 @@ function resolveSiteUrl(): string {
  * `detail` adds only facts already published, such as which division
  * the business is. Adtell Integration is not on this list.
  *
- * `runningSince` is a phrase such as "In use since May 2026" or
- * "Launched November 2026". `tools` is omitted from the page when empty.
+ * `runningSince` is a phrase such as "In use since May 2026".
+ * `tools` is omitted from the page when empty.
  * HubSpot belongs on BCLE Furniture only, not on Adtell or The Fiber School.
  */
 const implementations = [
+  {
+    name: "Doan Distillery",
+    summary:
+      "We built Doan Distillery an automation that drafts booking replies, prepares tasting-room and event times, and writes order follow-up and marketing notes for a person to confirm.",
+    detail: "",
+    runningSince: "In use since May 2026",
+    tools: [] as readonly string[],
+    study: "/case-studies/doan-distillery-event-booking",
+  },
+  {
+    name: "BCLE Furniture",
+    summary:
+      "We built BCLE Furniture BespokeQuote.furniture, which prices a quote from real materials and labor after clients upload drawings. A person reviews the quote, and the job is tracked in a dashboard.",
+    detail: "",
+    runningSince: "In use since September 2026",
+    tools: ["HubSpot", "QuickBooks", "OneDrive", "Mozaik Software"] as readonly string[],
+    study: bcleCaseStudy.path,
+  },
+  {
+    name: "CapoVino",
+    summary:
+      "We built CapoVino an automation that drafts tasting follow-up, prepares bottle-order notes, and drafts marketing for a person to send.",
+    detail: "",
+    runningSince: "In use since November 2026",
+    tools: [] as readonly string[],
+  },
   {
     name: "FiberOptics.com",
     summary:
@@ -37,38 +63,12 @@ const implementations = [
   {
     name: "The Fiber School",
     summary:
-      "We built The Fiber School an automation that prepares student communications about expiring certifications, upselling additional classes, outreach, and social media for a person to approve.",
+      "We built The Fiber School an automation that prepares student communications about expiring certifications, offers of additional classes, outreach, and social media for a person to approve.",
     detail:
       "The Fiber School is the training division of Adtell Inc. The public site is thefiberschool.com. The workflows use Outlook, Teams, SharePoint, and QuickBooks.",
     runningSince: "In use since August 2026",
     tools: [] as readonly string[],
     study: "/case-studies/the-fiber-school-student-communications",
-  },
-  {
-    name: "BCLE Furniture",
-    summary:
-      "We built BCLE Furniture BespokeQuote.furniture, which prices a quote from real materials and labor after clients upload drawings. A person reviews the quote, and the job is tracked in a dashboard.",
-    detail: "",
-    runningSince: "In use since September 2026",
-    tools: ["HubSpot", "QuickBooks", "OneDrive", "Mozaik Software"] as readonly string[],
-    study: bcleCaseStudy.path,
-  },
-  {
-    name: "Doan Distillery",
-    summary:
-      "We built Doan Distillery an automation that drafts booking replies, prepares tasting-room and event times, and writes order follow-up and marketing notes for a person to confirm.",
-    detail: "",
-    runningSince: "In use since May 2026",
-    tools: [] as readonly string[],
-    study: "/case-studies/doan-distillery-event-booking",
-  },
-  {
-    name: "CapoVino",
-    summary:
-      "We built CapoVino an automation that drafts tasting follow-up, prepares bottle-order notes, and drafts marketing for a person to send.",
-    detail: "",
-    runningSince: "Launched November 2026",
-    tools: [] as readonly string[],
   },
   {
     name: "Trolley Barn Public Market",
@@ -90,8 +90,8 @@ const implementations = [
 
 export const highlightNames = [
   "Doan Distillery",
-  "CapoVino",
   "BCLE Furniture",
+  "CapoVino",
   "FiberOptics.com",
   "The Fiber School",
 ] as const;
@@ -149,16 +149,23 @@ export const site = {
   updated: "2026-10-21",
   /** Pages revised after `updated`. */
   pageUpdated: {
-    "/": "2026-10-27",
-    "/how-it-works": "2026-10-25",
-    "/about": "2026-10-26",
-    "/case-studies": "2026-10-26",
-    "/who-we-help/manufacturing-and-furniture": "2026-10-25",
-    "/case-studies/bcle-furniture-bespokequote": "2026-10-25",
-    "/services": "2026-10-26",
-    "/contact": "2026-10-27",
-    "/cfo-brief": "2026-10-26",
-    "/case-studies/doan-distillery-event-booking": "2026-10-23",
+    "/": "2026-12-13",
+    "/how-it-works": "2026-12-13",
+    "/about": "2026-12-13",
+    "/case-studies": "2026-12-13",
+    "/blog": "2026-12-13",
+    "/privacy": "2026-12-13",
+    "/terms": "2026-12-13",
+    "/who-we-help/manufacturing-and-furniture": "2026-12-13",
+    "/who-we-help/training-schools": "2026-12-13",
+    "/who-we-help/hospitality-and-events": "2026-12-13",
+    "/case-studies/bcle-furniture-bespokequote": "2026-12-13",
+    "/case-studies/fiberoptics-com-website-and-outreach": "2026-12-13",
+    "/case-studies/the-fiber-school-student-communications": "2026-12-13",
+    "/services": "2026-12-13",
+    "/contact": "2026-12-13",
+    "/cfo-brief": "2026-12-13",
+    "/case-studies/doan-distillery-event-booking": "2026-12-13",
   },
   tagline: "Cut the cost of work that should not still be done by hand.",
   serviceRegion: "Bucks, Montgomery and the Lehigh Valley",

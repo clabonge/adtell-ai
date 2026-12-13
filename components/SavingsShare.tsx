@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container, Kicker } from "@/components/ui";
 import { auditCta, auditPath } from "@/content/nav";
-import { sampleBaseline } from "@/content/sample-baseline";
+import { sampleBaseline, savingsMeasurement } from "@/content/sample-baseline";
 import { savingsShare } from "@/content/services";
 
 export function SavingsShare({ bordered = true }: { bordered?: boolean }) {
@@ -16,6 +16,8 @@ export function SavingsShare({ bordered = true }: { bordered?: boolean }) {
           {savingsShare.title}
         </h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-quiet">{savingsShare.lede}</p>
+        <h3 className="mt-8 font-serif text-2xl tracking-tight">{savingsMeasurement.title}</h3>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-quiet">{savingsMeasurement.body}</p>
         <ul className="mt-10 grid gap-8 md:grid-cols-3">
           {savingsShare.points.map((point) => (
             <li key={point.title} className="border-t-2 border-oxblood pt-5">

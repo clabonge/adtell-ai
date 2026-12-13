@@ -85,6 +85,17 @@ export function notificationPayload(inquiryId: string, submission: AuditSubmissi
     drains: submission.drains,
     weeklyTime: submission.weeklyTime ?? "",
     auditPreview: submission.auditPreview ?? "",
+    phone: submission.phone ?? "",
+    interest: submission.interest ?? "",
+    referral: submission.referral ?? "",
+    receivedAt: submission.receivedAt ?? "",
+    pageUrl: submission.pageUrl ?? "",
+    referrer: submission.referrer ?? "",
+    utmSource: submission.utmSource ?? "",
+    utmMedium: submission.utmMedium ?? "",
+    utmCampaign: submission.utmCampaign ?? "",
+    utmTerm: submission.utmTerm ?? "",
+    utmContent: submission.utmContent ?? "",
   };
 }
 
@@ -97,6 +108,7 @@ export async function captureInquiry(
     address: string;
     channels?: DeliveryChannel[];
     windows?: RateWindow[];
+    possibleSpam?: boolean;
   },
 ): Promise<CaptureResult> {
   if (!KEY_PATTERN.test(input.idempotencyKey)) {
@@ -198,10 +210,23 @@ async function insertInquiry(
     idempotencyKey: string;
     attribution: InquiryAttribution;
     channels?: DeliveryChannel[];
+    possibleSpam?: boolean;
   },
   contentHash: string,
 ): Promise<{ inquiryId: string; duplicate: boolean }> {
-  const channels = input.channels ?? configuredNotificationChannels();
+  const channels = input.possibleSpam ? [] : (input.channels ?? configuredNotificationChannels());
+  const receivedAt = input.submission.receivedAt || new Date().toISOString();
+  const submissionForNotice = {
+    ...input.submission,
+    receivedAt,
+    pageUrl: input.submission.pageUrl || input.attribution.pageUrl || "",
+    referrer: input.submission.referrer || input.attribution.referrer || "",
+    utmSource: input.submission.utmSource || input.attribution.utmSource || "",
+    utmMedium: input.submission.utmMedium || input.attribution.utmMedium || "",
+    utmCampaign: input.submission.utmCampaign || input.attribution.utmCampaign || "",
+    utmTerm: input.submission.utmTerm || input.attribution.utmTerm || "",
+    utmContent: input.submission.utmContent || input.attribution.utmContent || "",
+  };
   return database.db.transaction(async (tx) => {
     const existing = await tx
       .select({ id: inquiries.id, contentHash: inquiries.contentHash })
@@ -219,6 +244,7 @@ async function insertInquiry(
       companyId: company.id,
       name: submission.name,
       email: submission.email,
+      phone: submission.phone,
     });
     const now = new Date();
     const opportunityId = randomUUID();
@@ -230,7 +256,9 @@ async function insertInquiry(
       stage: "contacted",
       priority: "normal",
       estimatedValueCents: null,
-      nextAction: "Review the audit request",
+      nextAction: input.possibleSpam
+        ? "Possible spam. No owner notice was sent."
+        : "Review the audit request",
       nextActionOn: ownerDate(now),
       ownerNotes: null,
       sourceUrl: input.attribution.pageUrl,
@@ -264,6 +292,10 @@ async function insertInquiry(
       utmCampaign: input.attribution.utmCampaign,
       utmTerm: input.attribution.utmTerm,
       utmContent: input.attribution.utmContent,
+      phone: blankToNull(submission.phone),
+      interest: blankToNull(submission.interest),
+      referral: blankToNull(submission.referral),
+      possibleSpam: input.possibleSpam === true,
     });
     await tx.insert(activities).values({
       id: randomUUID(),
@@ -271,7 +303,9 @@ async function insertInquiry(
       companyId: company.id,
       contactId: contact.id,
       kind: "inquiry",
-      body: "Inbound audit request saved. The audit is not booked. This request is not marketing consent.",
+      body: input.possibleSpam
+        ? "Saved as possible spam. No owner notice was sent."
+        : "Inbound audit request saved. The audit is not booked. This request is not marketing consent.",
       metadata: { stage: "contacted" },
       createdAt: now,
     });
@@ -289,7 +323,7 @@ async function insertInquiry(
           leasedUntil: null,
           nextAttemptAt: now,
           lastError: null,
-          payload: notificationPayload(inquiryId, submission),
+          payload: notificationPayload(inquiryId, submissionForNotice),
           createdAt: now,
           updatedAt: now,
         })),
@@ -344,7 +378,7 @@ async function insertCompany(tx: CrmTx, companyName: string, industry: string) {
 
 async function attachContact(
   tx: CrmTx,
-  input: { companyId: string; name: string; email: string },
+  input: { companyId: string; name: string; email: string; phone?: string },
 ): Promise<{ id: string }> {
   const key = emailKey(input.email);
   if (!key) throw new Error("email required");
@@ -367,7 +401,7 @@ async function attachContact(
     role: null,
     email: key,
     emailKey: key,
-    phone: null,
+    phone: blankToNull(input.phone),
     origin: "inbound",
     verificationStatus: "unverified",
     sourceUrl: null,

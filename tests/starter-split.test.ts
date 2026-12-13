@@ -47,7 +47,9 @@ describe("starter and implementation split", () => {
     const schedule = cfoTerms.items.find((item) => item.title === "Payment schedule")?.points.join(" ") ?? "";
     assert.match(schedule, /50% at signing, 25% when the workflow goes live/);
     assert.match(schedule, /Invoices are due within 15 days/);
-    assert.match(schedule, new RegExp(starterPaymentTerms.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.equal(schedule.includes(starterPaymentTerms), false);
+    assert.equal((schedule.match(/15 days/g) ?? []).length, 1);
+    assert.equal((schedule.match(/50% at signing/g) ?? []).length, 1);
     const starter = services.find((service) => service.slug === "starter-workflow");
     assert.match(starter?.priceDetail ?? "", /net 15/);
     const cancel = servicesFaqs.find((item) => item.question === "Can we cancel?")?.answer ?? "";

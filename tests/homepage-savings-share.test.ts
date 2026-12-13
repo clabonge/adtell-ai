@@ -10,7 +10,8 @@ describe("homepage savings share", () => {
     const home = readFileSync("content/home.ts", "utf8");
     const steps = readFileSync("content/process.ts", "utf8");
     const how = readFileSync("app/how-it-works/page.tsx", "utf8");
-    assert.equal(page.includes("25%"), false);
+    assert.match(page, /Or pay 25% of measured savings instead of a fixed price/);
+    assert.match(page, /final 25%/);
     assert.equal(home.includes("25%"), false);
     assert.equal(steps.includes("25%"), false);
     assert.match(page, /<SavingsShare \/>/);

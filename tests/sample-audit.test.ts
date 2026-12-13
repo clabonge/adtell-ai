@@ -35,7 +35,7 @@ describe("sample audit", () => {
     const preview = readFileSync("components/AuditConversion.tsx", "utf8");
     assert.equal(contact.includes("SampleAuditPreview"), false);
     assert.equal(services.includes("<SampleAuditPreview />"), false);
-    assert.match(hospitality, /<SampleAuditPreview \/>/);
+    assert.match(hospitality, /<DoanWorkflow \/>/);
     assert.match(preview, /sampleAudit\.path/);
     assert.match(services, /sampleAudit\.path/);
     const entry = sitemap().find(
