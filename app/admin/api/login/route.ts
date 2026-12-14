@@ -1,7 +1,12 @@
 import { loginOwner, crmAuthConfig, sameOrigin, sessionCookie } from "@/lib/crm/auth";
 import { CrmUnavailableError, getCrmDatabase } from "@/lib/crm/db";
 import { formValue, privateJson, privateRedirect } from "@/lib/crm/http";
-import { clientAddress, enforceRateLimit, loginRateWindows } from "@/lib/crm/rate-limit";
+import {
+  clientAddress,
+  enforceRateLimit,
+  loginAccountRateWindows,
+  loginRateWindows,
+} from "@/lib/crm/rate-limit";
 import { logSafe } from "@/lib/crm/text";
 
 export async function POST(request: Request) {
@@ -25,11 +30,18 @@ export async function POST(request: Request) {
     return privateJson({ ok: false, error: "The CRM database is unavailable." }, 503);
   }
   try {
-    const limited = await enforceRateLimit(database, {
+    let limited = await enforceRateLimit(database, {
       route: "crm-login",
       address: clientAddress(request),
       windows: loginRateWindows(),
     });
+    if (limited.allowed) {
+      limited = await enforceRateLimit(database, {
+        route: "crm-login-account",
+        address: "owner",
+        windows: loginAccountRateWindows(),
+      });
+    }
     if (!limited.allowed) {
       return wantsJson
         ? privateJson({ ok: false, error: "Too many sign-in attempts. Wait and try again." }, 429)

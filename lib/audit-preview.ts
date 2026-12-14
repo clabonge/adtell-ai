@@ -1,5 +1,6 @@
 import { sampleAudit } from "@/content/sample-audit";
 import { site } from "@/content/site";
+import { clientAddress } from "@/lib/client-address";
 
 /** Small, fast model. Keep the preview cheap. */
 export const PREVIEW_MODEL = "gpt-4o-mini";
@@ -108,6 +109,11 @@ export function resetPreviewRateLimit(): void {
 /** Five previews an hour for one address, in this server process. */
 export function allowPreview(address: string, now = Date.now()): boolean {
   const key = address.trim().slice(0, 200) || "unknown";
+  if (hits.size > 5000) {
+    for (const [stale, times] of hits) {
+      if (!times.some((time) => now - time < HOUR_MS)) hits.delete(stale);
+    }
+  }
   const recent = (hits.get(key) ?? []).filter((time) => now - time < HOUR_MS);
   if (recent.length >= PREVIEW_LIMIT) {
     hits.set(key, recent);
@@ -338,13 +344,6 @@ export async function draftAuditPreview(
   }
 }
 
-function requestAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  if (first) return first.slice(0, 200);
-  return "unknown";
-}
-
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -390,7 +389,7 @@ export async function handleAuditPreview(
   const apiKey = env.OPENAI_API_KEY?.trim() ?? "";
   if (!apiKey) return json({ ok: false, message: PREVIEW_FALLBACK });
 
-  if (!allowPreview(requestAddress(request))) {
+  if (!allowPreview(clientAddress(request))) {
     return json({ ok: false, message: PREVIEW_FALLBACK }, 429);
   }
 
