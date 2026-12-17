@@ -1,5 +1,6 @@
 import { sampleAudit } from "@/content/sample-audit";
 import { site } from "@/content/site";
+import { readTextCapped } from "@/lib/read-body";
 
 /** Small, fast model. Keep the preview cheap. */
 export const PREVIEW_MODEL = "gpt-4o-mini";
@@ -363,13 +364,11 @@ export async function handleAuditPreview(
   if (!contentType.includes("application/json")) {
     return json({ ok: false, message: PREVIEW_FALLBACK }, 415);
   }
-  let text = "";
-  try {
-    text = await request.text();
-  } catch {
-    return json({ ok: false, message: PREVIEW_FALLBACK }, 400);
+  const read = await readTextCapped(request, MAX_BODY);
+  if (!read.ok) {
+    return json({ ok: false, message: PREVIEW_FALLBACK }, read.reason === "too_large" ? 413 : 400);
   }
-  if (text.length > MAX_BODY) return json({ ok: false, message: PREVIEW_FALLBACK }, 413);
+  const text = read.text;
 
   let payload: unknown;
   try {
