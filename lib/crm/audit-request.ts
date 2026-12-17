@@ -5,6 +5,7 @@ import { captureInquiry, readAttribution, readIdempotencyKey } from "@/lib/crm/i
 import { clientAddress } from "@/lib/crm/rate-limit";
 import { CrmUnavailableError, getCrmDatabase } from "@/lib/crm/db";
 import { logSafe } from "@/lib/crm/text";
+import { readTextCapped } from "@/lib/read-body";
 
 const MAX_BODY = 100_000;
 
@@ -24,20 +25,13 @@ export async function handleAuditRequest(request: Request): Promise<Response> {
   if (!contentType.includes("application/json")) {
     return json({ ok: false, errors: { form: "Send the form as JSON." } }, 415);
   }
-  const declared = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declared) && declared > MAX_BODY) {
-    return json({ ok: false, errors: { form: "The form is too large." } }, 413);
+  const read = await readTextCapped(request, MAX_BODY);
+  if (!read.ok) {
+    return read.reason === "too_large"
+      ? json({ ok: false, errors: { form: "The form is too large." } }, 413)
+      : json({ ok: false, errors: { form: "The form could not be read. Try again." } }, 400);
   }
-
-  let text = "";
-  try {
-    text = await request.text();
-  } catch {
-    return json({ ok: false, errors: { form: "The form could not be read. Try again." } }, 400);
-  }
-  if (text.length > MAX_BODY) {
-    return json({ ok: false, errors: { form: "The form is too large." } }, 413);
-  }
+  const text = read.text;
 
   let payload: unknown;
   try {
