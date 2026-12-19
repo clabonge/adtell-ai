@@ -65,7 +65,7 @@ export default function AboutPage() {
         <Container className="py-14 sm:py-20">
           <h2 className="font-serif text-3xl tracking-tight">Businesses we have helped</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
-            Doan Distillery and BCLE Furniture first, then CapoVino, FiberOptics.com, and The Fiber School.
+            The businesses we have helped, and the work we implemented for each.
           </p>
           <div className="mt-8">
             <ImplementationHighlights />

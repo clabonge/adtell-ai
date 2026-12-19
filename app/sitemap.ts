@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const countyPages: MetadataRoute.Sitemap = countyPaths.map((path) => ({
     url: new URL(path, site.url).toString(),
-    lastModified: "2026-12-13",
+    lastModified: "2026-12-19",
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

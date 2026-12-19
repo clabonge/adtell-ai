@@ -8,7 +8,7 @@ export const sampleAudit = {
   title: "Example of the one-page audit list",
   description:
     "An example of the written one-page ranked list from the free AI savings audit. Linden Events is a fictional business. Example only. Not a client result.",
-  updated: "2026-10-21",
+  updated: "2026-12-19",
   kicker: "Example only",
   heading: "What the one-page list looks like.",
   lede: "This is an example of the written list a prospect gets after the free audit. Linden Events is fictional. This is not a client, not a quote, and not a result.",
@@ -16,6 +16,7 @@ export const sampleAudit = {
   items: [
     {
       rank: "First",
+      tier: "Starter workflow",
       title: "Booking replies",
       observation:
         "A booking request still gets a reply written from scratch. The details are already in the request.",
@@ -24,6 +25,7 @@ export const sampleAudit = {
     },
     {
       rank: "Second",
+      tier: "After the starter",
       title: "Follow-up after an event",
       observation:
         "The note after an event is written again each time, from the event record the business already keeps.",
@@ -32,6 +34,7 @@ export const sampleAudit = {
     },
     {
       rank: "Third",
+      tier: "Wait",
       title: "A standing marketing draft",
       observation:
         "Marketing notes would help, and the source material and the approval step are not named yet.",

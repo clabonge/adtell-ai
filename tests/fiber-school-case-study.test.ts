@@ -32,7 +32,7 @@ describe("The Fiber School case study", () => {
       post.body,
       /2\.5 times previous efficiency across the combined work of FiberOptics\.com and The Fiber School/,
     );
-    assert.match(post.body, /direct cost savings/);
+    assert.equal(post.body.includes("direct cost savings"), false);
     assert.match(post.body, /\[Request a free AI audit\]\(\/contact\)/);
     assert.equal(post.body.includes("\u2014"), false);
     assert.equal(post.body.includes("$"), false);
@@ -65,7 +65,7 @@ describe("The Fiber School case study", () => {
     const entry = sitemap().find(
       (item) => item.url === new URL(`/case-studies/${slug}`, site.url).toString(),
     );
-    assert.equal(String(entry?.lastModified), "2026-12-13");
+    assert.equal(String(entry?.lastModified), "2026-12-19");
     assert.equal(getPosts("case-studies")[0]?.slug, "bcle-furniture-bespokequote");
   });
 });

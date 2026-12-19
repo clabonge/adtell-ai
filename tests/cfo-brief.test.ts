@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { cfoBrief } from "../content/cfo-brief";
+import { cfoBrief, cfoBriefLede } from "../content/cfo-brief";
 import { services } from "../content/services";
 import { cfoBriefPdf } from "../lib/cfo-brief-pdf";
 import { pdfText } from "../lib/simple-pdf";
 
 function briefCopy(): string {
-  return [cfoBrief.title, cfoBrief.lede, ...cfoBrief.sections.flatMap((section) => [section.title, ...section.points])].join(
+  return [cfoBrief.title, cfoBriefLede(new Date()), ...cfoBrief.sections.flatMap((section) => [section.title, ...section.points])].join(
     " ",
   );
 }
@@ -35,7 +35,10 @@ describe("cfo brief", () => {
     assert.match(copy, /owns the accounts/);
     assert.match(copy, /Tools are in your own name/);
     assert.match(copy, /We remove our access when the engagement ends/);
-    assert.match(copy, /Prices and terms current as of December 2026/);
+    const now = new Date();
+    const month = now.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+    assert.match(copy, new RegExp(`Prices and terms current as of ${month} ${now.getUTCFullYear()}`));
+    assert.equal(cfoBriefLede(new Date("2027-01-15T00:00:00Z")).includes("January 2027"), true);
     assert.equal(copy.includes("Published prices on this page are unchanged"), false);
     assert.equal(copy.toLowerCase().includes("cap"), false);
     assert.equal(/term length/i.test(copy), false);

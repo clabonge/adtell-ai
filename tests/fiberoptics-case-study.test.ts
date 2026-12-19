@@ -28,7 +28,7 @@ describe("FiberOptics.com case study", () => {
       post.body,
       /2\.5 times previous efficiency across the combined work of FiberOptics\.com and The Fiber School/,
     );
-    assert.match(post.body, /direct cost savings/);
+    assert.equal(post.body.includes("direct cost savings"), false);
     assert.match(post.body, /\[Request a free AI audit\]\(\/contact\)/);
     assert.equal(post.body.includes("\u2014"), false);
     assert.equal(post.body.includes("$"), false);
@@ -43,7 +43,7 @@ describe("FiberOptics.com case study", () => {
     assert.equal("study" in business ? business.study : "", `/case-studies/${slug}`);
     assert.equal(/hubspot/i.test(`${business?.summary} ${business?.detail}`), false);
     assert.equal(business?.summary.includes("with the goal of"), false);
-    assert.equal(business?.runningSince, "");
+    assert.equal(business?.runningSince, "In use since November 2025");
     assert.deepEqual(business?.tools, []);
 
     assert.deepEqual(
@@ -61,7 +61,7 @@ describe("FiberOptics.com case study", () => {
     const entry = sitemap().find(
       (item) => item.url === new URL(`/case-studies/${slug}`, site.url).toString(),
     );
-    assert.equal(String(entry?.lastModified), "2026-12-13");
+    assert.equal(String(entry?.lastModified), "2026-12-19");
     assert.equal(getPosts("case-studies")[0]?.slug, "bcle-furniture-bespokequote");
   });
 });

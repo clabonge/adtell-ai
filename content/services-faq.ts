@@ -19,7 +19,7 @@ export const servicesFaqs: Faq[] = [
   {
     question: "What does the retainer cover?",
     answer:
-      "The retainer is the ongoing team after a workflow is live. It covers continued implementation, tuning, and oversight, and a set number of improvement cycles each month, agreed up front. It starts at $1,500 a month. The monthly scope is set from the systems already in play.",
+      "The retainer is the ongoing team after a workflow is live. It covers continued implementation, tuning, and oversight, and it includes weekly improvement cycles. It starts at $1,500 a month. The monthly scope is set from the systems already in play.",
   },
   {
     question: "Can we cancel?",

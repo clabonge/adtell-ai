@@ -55,6 +55,12 @@ export const faqs: Faq[] = [
     link: { href: "https://bespokequote.furniture", label: "BespokeQuote.furniture" },
   },
   {
+    question: "Who owns what you build, and are we locked in?",
+    answer:
+      "You own the accounts and anything we build. We remove our access when the engagement ends. There is no long-term lock-in.",
+    link: { href: "/cfo-brief", label: "CFO brief" },
+  },
+  {
     question: "Which businesses have you helped?",
     answer:
       "We helped FiberOptics.com, The Fiber School, BCLE Furniture, Doan Distillery, CapoVino, Trolley Barn Public Market, and Ivers Property Management implement AI automation. Each note says what that automation does.",

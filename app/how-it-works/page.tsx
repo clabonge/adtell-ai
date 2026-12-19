@@ -9,6 +9,7 @@ import {
   processSteps,
 } from "@/content/process";
 import { auditCta, auditPath } from "@/content/nav";
+import { sampleAudit } from "@/content/sample-audit";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -27,6 +28,16 @@ export default function HowItWorksPage() {
         lede={processIntro.lede}
         crumbs={[{ name: "How it works", path: "/how-it-works" }]}
         cta={{ href: auditPath, label: auditCta }}
+        after={
+          <p className="mt-4">
+            <Link
+              href={sampleAudit.path}
+              className="text-sm font-semibold text-oxblood underline underline-offset-4"
+            >
+              See an example one-page audit
+            </Link>
+          </p>
+        }
       />
       <section>
         <Container className="py-14 sm:py-20">

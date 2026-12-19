@@ -20,7 +20,7 @@ describe("audit conversion", () => {
 
     assert.equal(auditOffer.title, "What the free audit gives you");
     assert.deepEqual(auditOffer.points, [
-      "A 30-minute conversation, on-site locally or by video.",
+      "A conversation, on-site locally or by video.",
       "A written one-page ranked list of what to automate first, and what to leave alone, within 48 hours of your call.",
       "Free, and the recommendation can be to wait.",
     ]);
@@ -129,8 +129,8 @@ describe("audit conversion", () => {
     assert.equal(contact.includes("What to expect"), false);
     assert.equal(contact.includes("AuditBand"), false);
     assert.equal(contact.includes("\u2014"), false);
-    assert.equal(site.pageUpdated["/contact"], "2026-12-13");
+    assert.equal(site.pageUpdated["/contact"], "2026-12-19");
     const entry = sitemap().find((item) => item.url === new URL("/contact", site.url).toString());
-    assert.equal(entry?.lastModified, "2026-12-13");
+    assert.equal(entry?.lastModified, "2026-12-19");
   });
 });

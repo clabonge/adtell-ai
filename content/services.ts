@@ -25,6 +25,14 @@ export type Service = {
 export const starterImplementationSplit =
   "A Starter is one workflow built on tools the client already uses; an Implementation project connects several systems.";
 
+/** When to pick a Starter and when to pick a Roadmap. Prices stay on the service cards. */
+export const starterOrRoadmap =
+  "Choose a Starter when you already know the one task to fix, and a Roadmap when several teams are involved and you need a plan first.";
+
+/** Typical timelines shown with the published offers. */
+export const typicalTimelines =
+  "Typical timeline: a Starter workflow is 30 days, a Roadmap is 2 to 4 weeks, and an Implementation is 30 days.";
+
 /** Same schedule as other fixed-price builds. Net 15 is the existing invoice term. */
 export const starterPaymentTerms =
   "A starter workflow uses the same payment terms as other fixed-price builds: 50% at signing, 25% at go-live, and 25% after 30 days of tuning, net 15.";
@@ -109,7 +117,7 @@ export const services: Service[] = [
         "One workflow automated",
         "Scope and price quoted in writing after the audit",
       ],
-      timeline: "Set in the written quote after the audit. No long-term commitment.",
+      timeline: "30 days.",
     },
     cta: "Request a free AI audit",
   },
@@ -156,30 +164,30 @@ export const services: Service[] = [
     ],
     delivery: {
       deliverables: ["One live workflow", "A staff handoff", "30 days of tuning"],
-      timeline: "30 days of tuning after the workflow is live.",
+      timeline: "30 days.",
     },
     cta: "Discuss an implementation",
   },
   {
     slug: "monthly-retainer",
     name: "Monthly AI Retainer",
-    brief: "The AI implementation team, month to month, after a workflow is live.",
+    brief: "The AI implementation team, month to month, after a workflow is live, with weekly improvement cycles.",
     priceLabel: "From $1,500/mo",
     priceDetail:
-      "The starting point for the ongoing team. The monthly scope is set from the systems already in play.",
+      "The starting point for the ongoing team, including weekly improvement cycles. The monthly scope is set from the systems already in play.",
     summary:
-      "The ongoing AI implementation team after a workflow is live. The monthly fee covers continued implementation, tuning, and oversight.",
+      "The ongoing AI implementation team after a workflow is live. The monthly fee covers continued implementation, tuning, oversight, and weekly improvement cycles.",
     audience:
       "Companies with an agent or workflow already live, who want it watched and extended as the work changes.",
     includes: [
-      "A set number of improvement cycles each month, agreed up front",
+      "Weekly improvement cycles",
       "Attention on the workflows we share with you",
       "Room to pick up a new savings target when one becomes obvious",
     ],
     delivery: {
       deliverables: [
         "Continued implementation, tuning, and oversight",
-        "A set number of improvement cycles each month, agreed up front",
+        "Weekly improvement cycles",
       ],
       timeline: "Month to month, after a workflow is live.",
     },
