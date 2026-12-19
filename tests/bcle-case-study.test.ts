@@ -2,13 +2,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import sitemap from "../app/sitemap";
-import { bcleCaseStudy, bcleCaseStudyShots } from "../content/bcle";
+import {
+  bcleCaseStudy,
+  bcleCaseStudyProcess,
+  bcleFinishedWork,
+  bcleInstallWork,
+  bcleQuoteInset,
+} from "../content/bcle";
 import { getIndustry } from "../content/industries";
 import { site } from "../content/site";
 import { getPost, getPosts } from "../lib/posts";
 
 describe("BCLE Furniture case study", () => {
-  it("uses published BespokeQuote facts, software screenshots, and links from the BCLE cards", () => {
+  it("uses published BespokeQuote facts, shop and product photos, and links from the BCLE cards", () => {
     const post = getPost("case-studies", bcleCaseStudy.slug);
     assert.ok(post);
     assert.equal(post.kind, "implementation");
@@ -29,13 +35,29 @@ describe("BCLE Furniture case study", () => {
     assert.equal(/our own|my shop|CNC|family/i.test(post.body), false);
 
     assert.deepEqual(
-      bcleCaseStudyShots.map((shot) => shot.name),
-      ["bespokequote-how-it-works", "bespokequote-dashboard", "bespokequote-home"],
+      bcleCaseStudyProcess.map((shot) => shot.name),
+      [
+        "bcle-selexx-cnc",
+        "bcle-burkle-finishing-line",
+        "bcle-inventory-project-conference-room-03",
+      ],
     );
-    for (const shot of bcleCaseStudyShots) {
-      assert.equal(shot.name.startsWith("bespokequote-"), true, shot.name);
-      assert.equal(/cnc|shop-floor|burkle|thermwood/i.test(shot.name), false);
-    }
+    assert.equal(bcleQuoteInset.name, "bespokequote-dashboard");
+    assert.equal(
+      [...bcleCaseStudyProcess, ...bcleFinishedWork, ...bcleInstallWork].filter((shot) =>
+        shot.name.startsWith("bespokequote-"),
+      ).length,
+      0,
+    );
+    assert.ok(bcleFinishedWork.length >= 8);
+    assert.ok(bcleInstallWork.every((shot) => shot.name.startsWith("bcle-inventory-project-")));
+    const studyCopy = JSON.stringify({
+      bcleCaseStudyProcess,
+      bcleFinishedWork,
+      bcleInstallWork,
+      bcleQuoteInset,
+    });
+    assert.equal(/\bduane\b|\btha\b/i.test(studyCopy), false);
 
     const bcle = site.implementations.find((item) => item.name === "BCLE Furniture");
     assert.ok(bcle);

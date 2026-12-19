@@ -37,52 +37,47 @@ export default function HomePage() {
     <>
       <section className="border-b border-line">
         <Container className="py-12 sm:py-16">
-          <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
             <div>
               <Kicker>Your outsourced AI department</Kicker>
               <h1 className="mt-4 max-w-3xl font-serif text-[2.7rem] leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
                 {site.tagline}
               </h1>
+              <figure className="mt-8">
+                <BclePhoto
+                  name={bcleHero.name}
+                  alt={bcleHero.alt}
+                  sizes="(min-width: 1024px) 52vw, 100vw"
+                  priority
+                  className="h-auto w-full"
+                />
+                <figcaption className="mt-2 text-sm leading-relaxed text-quiet">{bcleHero.caption}</figcaption>
+              </figure>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-quiet">
+                Hire {site.name} as your AI implementation team. We find the repetitive
+                work that still sits on payroll and implement the workflows that remove
+                it. The first step is a free AI savings audit. {site.localPresence}
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href={auditPath}>
+                  {auditCta}
+                </ButtonLink>
+                <ButtonLink href="/how-it-works" variant="ghost">
+                  See how it works
+                </ButtonLink>
+              </div>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-quiet">
+                An audit now can be scoped into your 2027 budget.
+              </p>
+              <p className="mt-3">
+                <Link
+                  href={sampleAudit.path}
+                  className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
+                >
+                  See an example one-page audit
+                </Link>
+              </p>
             </div>
-            <figure>
-              <BclePhoto
-                name={bcleHero.name}
-                alt={bcleHero.alt}
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                priority
-                className="h-auto w-full"
-              />
-              <figcaption className="mt-2 text-sm leading-relaxed text-quiet">{bcleHero.caption}</figcaption>
-            </figure>
-          </div>
-          <WorkflowTry />
-          <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
-          <div>
-            <p className="max-w-xl text-lg leading-relaxed text-quiet">
-              Hire {site.name} as your AI implementation team. We find the repetitive
-              work that still sits on payroll and implement the workflows that remove
-              it. The first step is a free AI savings audit. {site.localPresence}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={auditPath}>
-                {auditCta}
-              </ButtonLink>
-              <ButtonLink href="/how-it-works" variant="ghost">
-                See how it works
-              </ButtonLink>
-            </div>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-quiet">
-              An audit now can be scoped into your 2027 budget.
-            </p>
-            <p className="mt-3">
-              <Link
-                href={sampleAudit.path}
-                className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
-              >
-                See an example one-page audit
-              </Link>
-            </p>
-          </div>
           <aside className="sheet bg-ivory p-6 text-ink">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-quiet-ink">
               Published starting points
@@ -137,6 +132,7 @@ export default function HomePage() {
             </p>
           </aside>
           </div>
+          <WorkflowTry />
         </Container>
       </section>
 

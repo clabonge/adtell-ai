@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AuditBand } from "@/components/AuditBand";
+import { BclePhoto } from "@/components/BclePhoto";
 import { CompanyLists } from "@/components/CompanyLists";
 import { Container, PageHero } from "@/components/ui";
+import { bcleCaseStudy, bcleIndexPhoto } from "@/content/bcle";
 import { caseStudiesOverview } from "@/content/case-studies-overview";
 import { auditCta, auditPath } from "@/content/nav";
 import { formatDate } from "@/lib/format";
@@ -65,6 +67,21 @@ export default function CaseStudiesPage() {
                       {study.title}
                     </Link>
                   </h2>
+                  {study.slug === bcleCaseStudy.slug ? (
+                    <figure className="mt-6 max-w-xl">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-raise">
+                        <BclePhoto
+                          name={bcleIndexPhoto.name}
+                          alt={bcleIndexPhoto.alt}
+                          sizes="(min-width: 640px) 36rem, 100vw"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </div>
+                      <figcaption className="mt-3 text-sm leading-relaxed text-quiet">
+                        {bcleIndexPhoto.caption}
+                      </figcaption>
+                    </figure>
+                  ) : null}
                   <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
                     {study.description}
                   </p>
