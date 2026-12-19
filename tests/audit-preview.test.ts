@@ -13,7 +13,9 @@ import {
   previewHealth,
   previewSystemPrompt,
   previewTextAllowed,
+  previewTrackedAddressCount,
   resetPreviewRateLimit,
+  resetPreviewServiceWindow,
   workflowsFromModel,
 } from "../lib/audit-preview";
 import { ownerAuditText, prospectConfirmationText } from "../lib/deliver-audit";
@@ -108,6 +110,81 @@ describe("audit preview", { concurrency: 1 }, () => {
     assert.equal(allowPreview("203.0.113.50", 1_000), false);
     assert.equal(allowPreview("203.0.113.51", 1_000), true);
     assert.equal(allowPreview("203.0.113.50", 1_000 + 60 * 60 * 1000), true);
+  });
+
+  it("limits spoofed X-Forwarded-For preview calls to the real last hop", async () => {
+    resetPreviewRateLimit();
+    let calls = 0;
+    const fetchImpl: typeof fetch = async () => {
+      calls += 1;
+      return modelResponse(cleanWorkflows);
+    };
+    const env = { ...process.env, OPENAI_API_KEY: "sk-test-preview-key-ok" };
+    for (let index = 0; index < 5; index += 1) {
+      const response = await handleAuditPreview(
+        previewRequest(readyBody, `198.51.100.${index}, 203.0.113.80`),
+        { env, fetchImpl },
+      );
+      const body = (await response.json()) as { ok?: boolean };
+      assert.equal(body.ok, true);
+    }
+    const blocked = await handleAuditPreview(
+      previewRequest(readyBody, "198.51.100.200, 203.0.113.80"),
+      { env, fetchImpl },
+    );
+    assert.equal(blocked.status, 429);
+    const blockedBody = (await blocked.json()) as { ok?: boolean; message?: string };
+    assert.equal(blockedBody.ok, false);
+    assert.equal(blockedBody.message, PREVIEW_FALLBACK);
+    assert.equal(calls, 5);
+  });
+
+  it("keys preview limits on CF-Connecting-IP even when X-Forwarded-For is spoofed", async () => {
+    resetPreviewRateLimit();
+    let calls = 0;
+    const fetchImpl: typeof fetch = async () => {
+      calls += 1;
+      return modelResponse(cleanWorkflows);
+    };
+    const env = { ...process.env, OPENAI_API_KEY: "sk-test-preview-key-ok" };
+    for (let index = 0; index < 5; index += 1) {
+      const request = previewRequest(readyBody, `198.51.100.${index}, 192.0.2.81`);
+      request.headers.set("cf-connecting-ip", "203.0.113.81");
+      const response = await handleAuditPreview(request, { env, fetchImpl });
+      assert.equal(((await response.json()) as { ok?: boolean }).ok, true);
+    }
+    const blockedRequest = previewRequest(readyBody, "198.51.100.250, 192.0.2.99");
+    blockedRequest.headers.set("cf-connecting-ip", "203.0.113.81");
+    const blocked = await handleAuditPreview(blockedRequest, { env, fetchImpl });
+    assert.equal(blocked.status, 429);
+    const otherRequest = previewRequest(readyBody, "198.51.100.250, 192.0.2.99");
+    otherRequest.headers.set("cf-connecting-ip", "203.0.113.82");
+    const other = await handleAuditPreview(otherRequest, { env, fetchImpl });
+    assert.equal(((await other.json()) as { ok?: boolean }).ok, true);
+    assert.equal(calls, 6);
+  });
+
+  it("caps paid previews at 30 per minute across addresses", () => {
+    resetPreviewRateLimit();
+    for (let index = 0; index < 30; index += 1) {
+      assert.equal(allowPreview(`198.51.100.${index}`, 5_000), true);
+    }
+    assert.equal(allowPreview("198.51.100.200", 5_000), false);
+    assert.equal(allowPreview("198.51.100.200", 5_000 + 60_000), true);
+  });
+
+  it("keeps at most 5,000 tracked preview addresses", () => {
+    resetPreviewRateLimit();
+    const now = 10_000;
+    for (let index = 0; index < 5_001; index += 1) {
+      if (index > 0 && index % 30 === 0) resetPreviewServiceWindow();
+      assert.equal(allowPreview(`tracked-${index}`, now), true);
+      assert.equal(previewTrackedAddressCount() <= 5_000, true);
+    }
+    assert.equal(previewTrackedAddressCount(), 5_000);
+    resetPreviewServiceWindow();
+    assert.equal(allowPreview("tracked-0", now), true);
+    assert.equal(previewTrackedAddressCount() <= 5_000, true);
   });
 
   it("hides the preview when the key is missing and still accepts the form", () => {
