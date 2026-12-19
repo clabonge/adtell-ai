@@ -68,7 +68,6 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           <div className="mt-10">
             <MarkdownBody source={post.body} />
           </div>
-          {post.slug === bcleCaseStudy.slug ? <BcleCaseStudyShots /> : null}
           {post.slug === "fiberoptics-com-website-and-outreach" ? (
             <>
               <HomepageShot
@@ -108,6 +107,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
           ) : null}
         </Container>
       </article>
+      {post.slug === bcleCaseStudy.slug ? <BcleCaseStudyShots /> : null}
       <AuditBand />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd

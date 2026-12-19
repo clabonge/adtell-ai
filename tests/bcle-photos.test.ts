@@ -3,11 +3,28 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { founderSection } from "../content/about";
-import { bcleAbout, bcleDelivery, bcleHero, bcleShop, deliveredLead } from "../content/bcle";
+import {
+  bcleAbout,
+  bcleCaseStudyProcess,
+  bcleDemoPhotos,
+  bcleFinishedWork,
+  bcleFurnitureGallery,
+  bcleHero,
+  bcleHomeGallery,
+  bcleInstallWork,
+  bcleProcess,
+  bcleQuoteInset,
+  bcleShop,
+  deliveredLead,
+} from "../content/bcle";
 import { furnitureShop } from "../content/industry-examples";
 
 function read(file: string) {
   return readFileSync(file, "utf8");
+}
+
+function softwareCount(names: readonly string[]) {
+  return names.filter((name) => name.startsWith("bespokequote-")).length;
 }
 
 describe("BCLE Furniture photographs", () => {
@@ -20,7 +37,6 @@ describe("BCLE Furniture photographs", () => {
       "our own companies",
       "own operating businesses",
     ];
-    const retired = ["bcle-selexx-cnc", "bcle-cnc-vacuum-lift", "bcle-cnc-cut-cabinet"];
     function walk(dir: string) {
       for (const entry of readdirSync(dir)) {
         const full = path.join(dir, entry);
@@ -31,9 +47,8 @@ describe("BCLE Furniture photographs", () => {
           for (const phrase of banned) {
             if (lower.includes(phrase)) found.push(`${full}: ${phrase}`);
           }
-          for (const name of retired) {
-            if (text.includes(name)) found.push(`${full}: ${name}`);
-          }
+          if (/\btha\b/i.test(text)) found.push(`${full}: THA`);
+          if (/duane\s*morris/i.test(text)) found.push(`${full}: client name`);
         }
       }
     }
@@ -47,17 +62,26 @@ describe("BCLE Furniture photographs", () => {
     assert.match(deliveredLead, /automate their quoting and inventory management/);
   });
 
-  it("places the BespokeQuote screenshots, webp picture, and lazy loading below the fold", () => {
+  it("leads BCLE sections with shop and product photos and keeps one software inset", () => {
     const home = read("app/page.tsx");
     const about = read("app/about/page.tsx");
     const industry = read("app/who-we-help/[slug]/page.tsx");
+    const index = read("app/case-studies/page.tsx");
+    const demo = read("app/demo/bespokequote/page.tsx");
     const photo = read("components/BclePhoto.tsx");
     const sections = read("components/BcleSections.tsx");
     const copy = JSON.stringify({
       bcleHero,
       bcleShop,
       bcleAbout,
-      bcleDelivery,
+      bcleProcess,
+      bcleQuoteInset,
+      bcleHomeGallery,
+      bcleFinishedWork,
+      bcleFurnitureGallery,
+      bcleInstallWork,
+      bcleCaseStudyProcess,
+      bcleDemoPhotos,
       deliveredLead,
       furnitureShop,
     });
@@ -66,45 +90,59 @@ describe("BCLE Furniture photographs", () => {
     assert.equal(copy.includes("$"), false);
     assert.equal(copy.includes("%"), false);
     assert.equal(/proven|result/i.test(copy), false);
+    assert.equal(/\bduane\b|\btha\b/i.test(copy), false);
 
-    assert.equal(
-      bcleHero.caption,
-      "BespokeQuote.furniture, the quoting and inventory system Adtell.ai delivered for BCLE Furniture",
-    );
-    assert.equal(bcleHero.name, "bespokequote-dashboard");
+    assert.equal(bcleHero.name, "bcle-reception-desk-walnut-white-01");
+    assert.equal(bcleHero.name.startsWith("bespokequote-"), false);
     assert.equal(bcleShop.heading, "Delivered for BCLE Furniture");
     assert.equal(bcleShop.lede, deliveredLead);
     assert.deepEqual(
-      bcleShop.photos.map((item) => item.name),
-      ["bespokequote-dashboard", "bespokequote-how-it-works", "bcle-ai-cut-sheet-receiving-tag"],
+      bcleProcess.map((item) => item.name),
+      ["bcle-selexx-cnc", "bcle-burkle-finishing-line", "bcle-reception-desk-curved-05"],
     );
+    assert.equal(bcleQuoteInset.name, "bespokequote-dashboard");
+    assert.equal(softwareCount(bcleProcess.map((item) => item.name)), 0);
+    assert.equal(softwareCount([bcleQuoteInset.name]), 1);
     assert.deepEqual(
       bcleAbout.photos.map((item) => item.name),
-      ["bcle-shop-floor", "bespokequote-how-it-works", "bespokequote-home"],
+      ["bcle-thermwood-cnc", "bcle-burkle-finishing-line", "bcle-reception-desk-curved-05"],
     );
-    assert.equal(bcleAbout.photo.name, "bespokequote-dashboard");
+    assert.equal(bcleAbout.photo.name, "bcle-shop-floor");
     assert.equal(bcleAbout.heading, "Inside BCLE Furniture");
-    assert.ok(bcleAbout.photos.length <= 3);
+    assert.ok(bcleAbout.photos.every((item) => !item.name.startsWith("bespokequote-")));
     assert.equal(furnitureShop.heading, "What we delivered for BCLE Furniture: BespokeQuote.furniture");
-    assert.deepEqual(
-      bcleDelivery.screenshots.map((item) => item.name),
-      ["bespokequote-dashboard", "bespokequote-how-it-works"],
-    );
-    assert.equal(bcleDelivery.inventory, "AI-prepared cut sheets and receiving tags.");
-    assert.deepEqual(
-      bcleDelivery.sheets.map((item) => item.name),
-      ["bcle-ai-cut-sheet-nesting", "bcle-ai-cut-sheet-receiving-tag"],
-    );
-    assert.equal(bcleDelivery.blurNote, "Client and job names are blurred.");
+    assert.ok(bcleFurnitureGallery.length >= 6);
+    assert.ok(bcleFurnitureGallery.every((item) => !item.name.startsWith("bespokequote-")));
+    assert.ok(bcleHomeGallery.every((item) => item.name.startsWith("bcle-")));
+    assert.ok(bcleInstallWork.every((item) => item.name.startsWith("bcle-inventory-project-")));
+    assert.equal(bcleCaseStudyProcess.at(-1)?.name, "bcle-inventory-project-conference-room-03");
+    assert.ok(bcleDemoPhotos.every((item) => !item.name.startsWith("bespokequote-")));
+
+    const published = [
+      home,
+      about,
+      industry,
+      index,
+      demo,
+      sections,
+      read("content/bcle.ts"),
+    ].join("\n");
+    assert.equal(published.includes("bcle-ai-cut-sheet"), false);
+    assert.equal(published.includes("chris-labonge"), false);
 
     const headline = home.indexOf("<h1");
     const heroPhoto = home.indexOf("<BclePhoto");
+    const hire = home.indexOf("Hire {site.name}");
+    const price = home.indexOf("Published starting points");
     const preview = home.indexOf("<WorkflowTry />");
     const strip = home.indexOf("<BcleShopStrip />");
     const offer = home.indexOf("<AuditOffer />");
-    assert.ok(headline > 0 && heroPhoto > headline && preview > heroPhoto);
-    assert.ok(strip > preview && offer > strip);
+    assert.ok(headline > 0 && heroPhoto > headline && hire > heroPhoto && price > hire);
+    assert.ok(preview > price && strip > preview && offer > strip);
     assert.match(home, /priority/);
+    const hero = home.slice(0, strip);
+    assert.match(hero, /items-start/);
+    assert.equal(hero.includes("items-end"), false);
 
     assert.match(about, /bcleAbout\.photo/);
     assert.match(about, /<BcleAboutPractice \/>/);
@@ -122,10 +160,16 @@ describe("BCLE Furniture photographs", () => {
     assert.ok(industry.indexOf("<BcleDelivery />") < industry.indexOf("<AuditOffer />"));
     assert.match(industry, /<WorkflowTry /);
 
+    assert.match(index, /bcleIndexPhoto/);
+    assert.match(demo, /<BcleDemoPhotos \/>/);
+
     assert.match(sections, /furnitureShop\.href/);
     assert.match(sections, /furnitureShop\.points/);
     assert.match(sections, /auditCta/);
     assert.match(sections, /bespokequote/);
+    assert.match(sections, /max-w-\[14rem\]/);
+    assert.equal((sections.match(/<QuoteInset \/>/g) ?? []).length, 2);
+    assert.equal((sections.match(/bcleQuoteInset/g) ?? []).length >= 1, true);
     const shop = sections.indexOf("export function BcleShopStrip");
     const aboutSection = sections.indexOf("export function BcleAboutPractice");
     const recording = sections.indexOf("<CaseStudyLink recording");
@@ -135,11 +179,14 @@ describe("BCLE Furniture photographs", () => {
     assert.match(sections, /Watch the \{bespokeQuoteDemo\.duration\}-second recording/);
     assert.match(sections, /bespokeQuoteDemo\.sampleNote/);
     assert.equal(/2[- ]minutes?/i.test(sections), false);
+    assert.equal(sections.includes("bcle-ai-cut-sheet"), false);
 
     assert.match(photo, /<picture>/);
     assert.match(photo, /image\/webp/);
     assert.match(photo, /loading: priority \? "eager" : "lazy"/);
     assert.match(photo, /images\/\$\{shot\.dir\}/);
+    assert.match(photo, /bcle\/products/);
     assert.match(photo, /bespokequote/);
+    assert.match(photo, /bcle-selexx-cnc/);
   });
 });
