@@ -12,11 +12,11 @@ const slug = "what-goes-into-a-custom-furniture-quote";
 describe("custom furniture quote note", () => {
   it("publishes the 25 October 2026 note on the blog index and in the sitemap", () => {
     const posts = getPosts("blog");
-    const post = posts[0];
-    assert.equal(post?.slug, slug);
-    assert.equal(post?.date, "2026-10-25");
-    assert.equal(posts[1]?.slug, "start-with-a-savings-audit");
-    assert.equal(posts[1]?.date, "2026-10-08");
+    const post = posts.find((item) => item.slug === slug);
+    assert.ok(post);
+    assert.equal(post.date, "2026-10-25");
+    assert.equal(posts[0]?.slug, "what-happens-in-a-free-ai-audit");
+    assert.equal(posts[0]?.date, "2026-12-19");
     assert.equal(post.title, "What goes into a custom furniture quote");
     assert.equal(documentTitle(post.title, `/blog/${slug}`).length <= 65, true);
 

@@ -19,10 +19,10 @@ describe("what happens next", () => {
     assert.equal(writtenListTurnaround, "within 48 hours of your call");
     assert.equal(
       writtenListStep(),
-      "A written one-page list of where AI would help, within 48 hours of your call.",
+      "A written one-page ranked list of what to automate first, and what to leave alone, within 48 hours of your call. The recommendation can be to wait.",
     );
     assert.equal(auditNext.reply, "We reply within one business day.");
-    assert.equal(auditNext.conversation, "A 30-minute conversation.");
+    assert.equal(auditNext.conversation, "A conversation, on-site locally or by video.");
     assert.equal(writtenListStep().includes("\u2014"), false);
     assert.equal(/\b\d+\s+business days\b/i.test(writtenListStep()), false);
 
@@ -41,7 +41,9 @@ describe("what happens next", () => {
     const hidden = renderToStaticMarkup(createElement(WhatHappensNext));
     assert.match(hidden, /What happens next/);
     assert.equal(hidden.includes("We reply within one business day"), false);
-    assert.match(hidden, /A 30-minute conversation/);
+    assert.match(hidden, /A conversation, on-site locally or by video/);
+    assert.match(hidden, /what to automate first, and what to leave alone/);
+    assert.match(hidden, /The recommendation can be to wait/);
     assert.match(hidden, /within 48 hours of your call/);
     assert.equal(hidden.includes("Prefer to pick a time?"), false);
     assert.equal(hidden.includes("cal.example"), false);

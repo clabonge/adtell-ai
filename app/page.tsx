@@ -9,13 +9,14 @@ import { SavingsShare } from "@/components/SavingsShare";
 import { WorkflowTry } from "@/components/WorkflowTry";
 import { ButtonLink, Container, JsonLd, Kicker } from "@/components/ui";
 import { auditRequests } from "@/content/audit";
+import { sampleAudit } from "@/content/sample-audit";
 import { bcleCaseStudy, bcleHero } from "@/content/bcle";
 import { faqs } from "@/content/faqs";
 import { costPatterns, departmentPitch, homeServicesIntro } from "@/content/home";
 import { auditCta, auditPath } from "@/content/nav";
 import { processSteps } from "@/content/process";
-import { cfoBrief } from "@/content/cfo-brief";
-import { services, starterImplementationSplit } from "@/content/services";
+import { cfoBrief, cfoResults } from "@/content/cfo-brief";
+import { services, starterImplementationSplit, starterOrRoadmap } from "@/content/services";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -73,6 +74,14 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-quiet">
               An audit now can be scoped into your 2027 budget.
             </p>
+            <p className="mt-3">
+              <Link
+                href={sampleAudit.path}
+                className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
+              >
+                See an example one-page audit
+              </Link>
+            </p>
           </div>
           <aside className="sheet bg-ivory p-6 text-ink">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-quiet-ink">
@@ -107,6 +116,7 @@ export default function HomePage() {
               </tbody>
             </table>
             <p className="mt-4 text-sm leading-relaxed text-quiet-ink">{starterImplementationSplit}</p>
+            <p className="mt-4 text-sm leading-relaxed text-quiet-ink">{starterOrRoadmap}</p>
             <p className="mt-4 text-sm leading-relaxed text-quiet-ink">
               If a fixed-price build doesn&apos;t meet the criteria we agreed in writing after 30 days of tuning, you don&apos;t pay the final 25%, and you keep what was built.
             </p>
@@ -118,6 +128,11 @@ export default function HomePage() {
             <p className="mt-4 text-sm leading-relaxed text-quiet-ink">
               <Link href={cfoBrief.path} className="font-semibold text-oxblood-ink underline underline-offset-4">
                 Sending this to your CFO? Read the one-page brief.
+              </Link>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-quiet-ink">
+              <Link href={cfoBrief.pdfPath} className="font-semibold text-oxblood-ink underline underline-offset-4">
+                Download the CFO brief (PDF)
               </Link>
             </p>
           </aside>
@@ -292,6 +307,23 @@ export default function HomePage() {
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
             In use since September 2026. Measured result. Before, a quote could take up to three days for review and quoting. Now the maximum turnaround is 24 hours.
+          </p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
+            {cfoResults.productivity}{" "}
+            <Link
+              href="/case-studies/fiberoptics-com-website-and-outreach"
+              className="font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
+            >
+              FiberOptics.com
+            </Link>
+            {" and "}
+            <Link
+              href="/case-studies/the-fiber-school-student-communications"
+              className="font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
+            >
+              The Fiber School
+            </Link>
+            .
           </p>
         </Container>
       </section>

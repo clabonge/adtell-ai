@@ -24,8 +24,8 @@ export const aboutStory: { heading: string; paragraphs: string[] }[] = [
 export const founderSection = {
   heading: "Chris LaBonge, Founder",
   paragraphs: [
-    "Chris LaBonge is Founder of Adtell.ai. He has more than 25 years in IT and operations, and an accounting degree.",
-    "We delivered BespokeQuote.furniture for BCLE Furniture. That's where our practice started. We offer that same practice to other companies: name the repetitive work, implement it, and leave a person in charge.",
+    "Chris LaBonge is Founder and President of Adtell.ai. He has more than 25 years in IT and operations, and an accounting degree.",
+    "We offer that same practice to other companies: name the repetitive work, implement it, and leave a person in charge.",
   ],
 };
 

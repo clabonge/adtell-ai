@@ -56,7 +56,7 @@ const implementations = [
       "We built FiberOptics.com an automation that updates website content, social media, customer outreach, and product recommendations for a person to approve.",
     detail:
       "FiberOptics.com is the product and shop division of Adtell Inc. The workflows use Outlook, Shopify, Teams, SharePoint, and QuickBooks.",
-    runningSince: "",
+    runningSince: "In use since November 2025",
     tools: [] as readonly string[],
     study: "/case-studies/fiberoptics-com-website-and-outreach",
   },
@@ -75,7 +75,7 @@ const implementations = [
     summary:
       "We built Trolley Barn Public Market an automation that drafts vendor replies, prepares event times, and drafts market announcements for a person to review.",
     detail: "",
-    runningSince: "",
+    runningSince: "In use since November 2025",
     tools: [] as readonly string[],
   },
   {
@@ -83,7 +83,7 @@ const implementations = [
     summary:
       "We built Ivers Property Management an automation that drafts maintenance follow-up, drafts answers to tenant questions from material the company already uses, and prepares lease-renewal notes for a person to send.",
     detail: "",
-    runningSince: "",
+    runningSince: "In use since November 2025",
     tools: [] as readonly string[],
   },
 ] as const;
@@ -149,22 +149,22 @@ export const site = {
   updated: "2026-10-21",
   /** Pages revised after `updated`. */
   pageUpdated: {
-    "/": "2026-12-13",
-    "/how-it-works": "2026-12-13",
-    "/about": "2026-12-13",
+    "/": "2026-12-19",
+    "/how-it-works": "2026-12-19",
+    "/about": "2026-12-19",
     "/case-studies": "2026-12-13",
-    "/blog": "2026-12-13",
+    "/blog": "2026-12-19",
     "/privacy": "2026-12-13",
     "/terms": "2026-12-13",
     "/who-we-help/manufacturing-and-furniture": "2026-12-13",
     "/who-we-help/training-schools": "2026-12-13",
     "/who-we-help/hospitality-and-events": "2026-12-13",
     "/case-studies/bcle-furniture-bespokequote": "2026-12-13",
-    "/case-studies/fiberoptics-com-website-and-outreach": "2026-12-13",
-    "/case-studies/the-fiber-school-student-communications": "2026-12-13",
-    "/services": "2026-12-13",
-    "/contact": "2026-12-13",
-    "/cfo-brief": "2026-12-13",
+    "/case-studies/fiberoptics-com-website-and-outreach": "2026-12-19",
+    "/case-studies/the-fiber-school-student-communications": "2026-12-19",
+    "/services": "2026-12-19",
+    "/contact": "2026-12-19",
+    "/cfo-brief": "2026-12-19",
     "/case-studies/doan-distillery-event-booking": "2026-12-13",
   },
   tagline: "Cut the cost of work that should not still be done by hand.",

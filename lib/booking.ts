@@ -7,6 +7,9 @@ import { site } from "@/content/site";
  */
 export const bookingLinkLabel = "Pick a time";
 
+/** Clean public booking page. The CFO brief prints this instead of a raw scheduler URL. */
+export const briefBookingUrl = "https://bookings.cloud.microsoft/book/Adtellai@adtell.com/";
+
 export function auditFormUrl(): string {
   return new URL(auditPath, site.url).toString();
 }
@@ -30,6 +33,14 @@ export function bookingUrl(): string | null {
   } catch {
     return null;
   }
+}
+
+/** Print and PDF line for the CFO brief. Uses the clean booking URL when scheduling is enabled. */
+export function briefContactLine(): string {
+  const audit = `Request a free AI audit: ${auditFormUrl()}`;
+  const base = `${site.name}. ${site.email}. ${audit}`;
+  if (!bookingUrl()) return `${base}.`;
+  return `${base}. ${bookingLinkLabel}: ${briefBookingUrl}`;
 }
 
 /** One line for the confirmation email. Null when the link is hidden. */

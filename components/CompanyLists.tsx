@@ -58,3 +58,10 @@ export function ImplementationHighlights() {
     </>
   );
 }
+
+/** County pages show the homepage highlights and the Trolley Barn Public Market card. */
+export function CountyBusinesses() {
+  const trolley = site.implementations.find((item) => item.name === "Trolley Barn Public Market");
+  if (!trolley) throw new Error("Missing Trolley Barn Public Market");
+  return <ImplementationItems items={[...highlightedImplementations(), trolley]} />;
+}

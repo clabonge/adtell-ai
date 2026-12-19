@@ -54,7 +54,7 @@ describe("case study links on business cards", () => {
     assert.match(studies, /CompanyLists/);
     assert.match(home, /Businesses we have helped/);
     assert.equal(home.includes("Five businesses we have helped"), false);
-    assert.match(about, /Doan Distillery and BCLE Furniture first/);
+    assert.match(about, /The businesses we have helped, and the work we implemented for each/);
     assert.equal(about.includes("Five of the businesses"), false);
     assert.equal(home.includes("Three businesses"), false);
     assert.equal(about.includes("Three of the businesses"), false);

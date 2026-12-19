@@ -54,6 +54,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href={cfoBrief.pdfPath} className="text-ivory hover:text-oxblood">
+                Download the CFO brief (PDF)
+              </Link>
+            </li>
+            <li>
               <Link href={auditPath} className="text-ivory hover:text-oxblood">
                 {auditCta}
               </Link>
@@ -94,7 +99,9 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-4 gap-y-2 px-5 py-4 text-xs text-quiet sm:px-8">
-          <span>© <CopyrightYear /> {site.name}</span>
+          <span>
+            © <CopyrightYear /> {site.name}
+          </span>
           <Link href="/privacy" className="underline underline-offset-4 hover:text-ivory">
             Privacy
           </Link>

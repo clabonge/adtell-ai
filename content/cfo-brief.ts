@@ -1,5 +1,5 @@
 import { savingsMeasurement } from "@/content/sample-baseline";
-import { cfoTerms, services } from "@/content/services";
+import { cfoTerms, services, starterOrRoadmap, typicalTimelines } from "@/content/services";
 import { bcleCaseStudy } from "@/content/bcle";
 
 /**
@@ -11,26 +11,40 @@ const toolPoints = cfoTerms.items.find((item) => item.title === "Tool subscripti
 export const cfoResults = {
   sentence:
     "Measured result. Before, a quote could take up to three days for review and quoting. Now the maximum turnaround is 24 hours.",
+  productivity:
+    "The measured productivity gain is 2.5 times previous efficiency across the combined work of FiberOptics.com and The Fiber School.",
+  doan: "Doan Distillery: In use since May 2026.",
   studies: [
     { name: "BCLE Furniture", path: bcleCaseStudy.path },
+    { name: "FiberOptics.com", path: "/case-studies/fiberoptics-com-website-and-outreach" },
+    { name: "The Fiber School", path: "/case-studies/the-fiber-school-student-communications" },
     { name: "Doan Distillery", path: "/case-studies/doan-distillery-event-booking" },
   ],
 } as const;
 
+/** Month and year come from the clock at render time, so the brief does not keep a fixed month. */
+export function cfoBriefLede(now: Date): string {
+  const month = now.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  return `Prices and terms current as of ${month} ${now.getUTCFullYear()}. The final terms are set in each client's written agreement.`;
+}
+
 export const cfoBrief = {
   path: "/cfo-brief",
   pdfPath: "/cfo-brief.pdf",
-  updated: "2026-12-13",
+  updated: "2026-12-19",
   title: "A one-page brief for the CFO",
   description:
     "Published prices, the payment schedule, acceptance criteria, and how savings are measured.",
-  lede: "Prices and terms current as of December 2026. The final terms are set in each client's written agreement.",
   prices: services.map((service) => ({
     name: service.name,
     price: service.priceLabel,
     aside: service.priceAside,
   })),
   sections: [
+    {
+      title: "Choosing a Starter or a Roadmap",
+      points: [starterOrRoadmap, typicalTimelines],
+    },
     {
       title: "Payment schedule",
       points: [...(cfoTerms.items.find((item) => item.title === "Payment schedule")?.points ?? [])],
@@ -59,7 +73,7 @@ export const cfoBrief = {
         "Illustration only, not a client result.",
         "The starter line uses the published starter range, $2,500–$7,500.",
         "The implementation line uses the published implementation price, from $10,000.",
-        "An optional retainer uses the published retainer price, from $1,500 a month.",
+        "An optional retainer uses the published retainer price, from $1,500 a month, and includes weekly improvement cycles.",
         "The tool subscription is a line you enter. Leave it blank, or enter a hypothetical monthly amount.",
         "Each first-year total adds that build, twelve months of the retainer when you include it, and twelve months of that tool line.",
         "Payback is the build price divided by the monthly saving minus the monthly retainer and the monthly tool cost.",
@@ -71,7 +85,7 @@ export const cfoBrief = {
     },
     {
       title: "Results so far",
-      points: [cfoResults.sentence],
+      points: [cfoResults.sentence, cfoResults.productivity, cfoResults.doan],
     },
   ],
 } as const;

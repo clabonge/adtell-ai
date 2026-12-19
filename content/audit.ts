@@ -11,7 +11,7 @@ export type CompanySize = (typeof companySizes)[number]["value"];
 export const auditOffer = {
   title: "What the free audit gives you",
   points: [
-    "A 30-minute conversation, on-site locally or by video.",
+    "A conversation, on-site locally or by video.",
     "A written one-page ranked list of what to automate first, and what to leave alone, within 48 hours of your call.",
     "Free, and the recommendation can be to wait.",
   ],
@@ -42,13 +42,17 @@ export const writtenListTurnaround: string = "within 48 hours of your call";
 export const auditNext = {
   title: "What happens next",
   reply: "We reply within one business day.",
-  conversation: "A 30-minute conversation.",
-  writtenList: "A written one-page list of where AI would help",
+  conversation: "A conversation, on-site locally or by video.",
+  writtenList:
+    "A written one-page ranked list of what to automate first, and what to leave alone",
+  wait: "The recommendation can be to wait.",
 } as const;
 
 export function writtenListStep(): string {
-  if (!writtenListTurnaround) return `${auditNext.writtenList}.`;
-  return `${auditNext.writtenList}, ${writtenListTurnaround}.`;
+  const list = writtenListTurnaround
+    ? `${auditNext.writtenList}, ${writtenListTurnaround}.`
+    : `${auditNext.writtenList}.`;
+  return `${list} ${auditNext.wait}`;
 }
 
 export const auditExpect = [

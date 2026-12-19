@@ -24,7 +24,7 @@ export const processSteps: ProcessStep[] = [
   {
     number: "03",
     title: "Scope paid work only if it earns it",
-    body: "An assessment is for a plan across functions. An implementation builds one defined workflow. Training is for the people who will use what gets built. A retainer continues the work after something is in production. Each has a published starting point. The quote follows the scope.",
+    body: "An assessment is for a plan across functions. A Starter builds one workflow. An Implementation connects several systems. Training is for the people who will use what gets built. A retainer continues the work after something is in production. Each has a published starting point. The quote follows the scope.",
   },
   {
     number: "04",

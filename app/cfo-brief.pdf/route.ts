@@ -1,7 +1,7 @@
 import { cfoBriefPdf } from "@/lib/cfo-brief-pdf";
 
 export function GET() {
-  const body = cfoBriefPdf();
+  const body = cfoBriefPdf(new Date());
   return new Response(Buffer.from(body), {
     headers: {
       "Content-Type": "application/pdf",

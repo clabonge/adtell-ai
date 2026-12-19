@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { WorkflowTry } from "@/components/WorkflowTry";
 import { AuditBand } from "@/components/AuditBand";
 import { Container, JsonLd, PageHero } from "@/components/ui";
-import { ImplementationHighlights } from "@/components/CompanyLists";
+import { CountyBusinesses } from "@/components/CompanyLists";
 import { counties, countyPath, getCounty } from "@/content/counties";
 import { cfoBrief } from "@/content/cfo-brief";
 import { auditCta, auditPath } from "@/content/nav";
@@ -50,8 +50,13 @@ export default async function CountyPage(props: PageProps<"/ai-consulting/[slug]
           <h2 className="mt-10 font-serif text-3xl tracking-tight">{county.workTitle}</h2>
           <p className="mt-4 text-lg leading-relaxed text-quiet">{county.work}</p>
           <h2 className="mt-12 font-serif text-3xl tracking-tight">Businesses we have helped</h2>
+          {county.slug === "bucks-county-pa" ? (
+            <p className="mt-4 text-lg leading-relaxed text-quiet">
+              We helped Doan Distillery and Trolley Barn Public Market in Quakertown.
+            </p>
+          ) : null}
           <div className="mt-8">
-            <ImplementationHighlights />
+            <CountyBusinesses />
           </div>
           <h2 className="mt-12 font-serif text-3xl tracking-tight">Published starting points</h2>
           <table className="mt-6 w-full text-left">
