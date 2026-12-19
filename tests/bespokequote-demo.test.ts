@@ -132,7 +132,7 @@ describe("BespokeQuote demo", () => {
       (item) => item.url === new URL(bespokeQuoteDemo.path, site.url).toString(),
     );
     assert.ok(entry);
-    assert.equal(entry.lastModified, "2026-12-13");
+    assert.equal(entry.lastModified, "2026-12-19");
     assert.equal(entry.videos?.[0]?.content_loc, data.contentUrl);
     assert.equal(entry.videos?.[0]?.thumbnail_loc, data.thumbnailUrl);
     assert.equal(entry.videos?.[0]?.publication_date, "2026-10-26");

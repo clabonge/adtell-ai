@@ -10,7 +10,7 @@ const furniture = getIndustry("manufacturing-and-furniture");
 
 export const bespokeQuoteDemo = {
   path: "/demo/bespokequote",
-  updated: "2026-12-13",
+  updated: "2026-12-19",
   title: "AI quoting for millwork shops, by video",
   description: "We build systems like this for shops anywhere, working by video.",
   kicker: "Screen recording",
