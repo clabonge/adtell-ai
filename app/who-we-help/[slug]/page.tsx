@@ -24,6 +24,7 @@ import { bespokeQuoteDemo } from "@/content/bespokequote-demo";
 import { industryWorkflows } from "@/content/workflows";
 import { HandoffList, WorkflowDiagram } from "@/components/WorkflowDiagram";
 import { pageMetadata } from "@/lib/seo";
+import { industryPageTopic } from "@/lib/share-titles";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
@@ -36,7 +37,7 @@ export async function generateMetadata(props: PageProps<"/who-we-help/[slug]">) 
   if (!industry) return { title: whoWeHelp.title };
   const furniture = industry.slug === "manufacturing-and-furniture";
   return pageMetadata({
-    title: furniture ? "AI quoting for millwork shops, by video" : industry.name,
+    title: industryPageTopic(industry),
     description: furniture
       ? "We build systems like this for shops anywhere, working by video."
       : industry.description,
