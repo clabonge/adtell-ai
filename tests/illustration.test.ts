@@ -26,6 +26,7 @@ describe("task illustration", () => {
     assert.ok(result);
     assert.equal(result.annualCost, 26_000);
     assert.equal(result.fee, 6_500);
+    assert.equal(result.monthlySaving, 2166.67);
     assert.equal(formatDollars(result.annualCost), "$26,000");
     assert.equal(formatDollars(result.fee), "$6,500");
     assert.equal(formatPayback(result.paybackMonths ?? 0), "4.6 months");
@@ -50,6 +51,7 @@ describe("task illustration", () => {
     assert.ok(result);
     assert.equal(result.annualCost, 26_000);
     assert.equal(result.fee, 0);
+    assert.equal(result.monthlySaving, 0);
     assert.equal(result.paybackMonths, null);
     assert.equal(result.starterPaybackMonths, null);
   });

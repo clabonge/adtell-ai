@@ -46,6 +46,9 @@ describe("audit form", () => {
     assert.equal((form.match(/We reply within one business day/g) ?? []).length, 1);
     assert.match(form, /Name, email, company, and the work that costs the most are required/);
     assert.match(form, /\(optional\)/);
+    assert.match(form, /Add optional details/);
+    assert.match(form, /aria-expanded=\{optionalOpen\}/);
+    assert.match(form, /aria-controls=\{optionalPanelId\}/);
     assert.match(form, /company_website/);
     assert.equal(form.includes("All fields are required"), false);
     assert.equal(form.includes("\u2014"), false);

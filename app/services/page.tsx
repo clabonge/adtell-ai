@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AuditBand } from "@/components/AuditBand";
 import { AuditOffer, AuditRequest } from "@/components/AuditConversion";
 import { FaqList } from "@/components/FaqList";
+import { ResultsStrip } from "@/components/ResultsStrip";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { SavingsShare } from "@/components/SavingsShare";
 import { Container, JsonLd, Kicker, PageHero } from "@/components/ui";
@@ -42,6 +43,7 @@ export default function ServicesPage() {
           <AuditRequest label={auditRequests.calculator} note={auditRequests.calculatorNote} />
         </Container>
       </section>
+      <ResultsStrip />
       <section>
         <Container className="py-4 sm:py-8">
           {services.map((service) => (

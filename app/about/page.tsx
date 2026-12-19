@@ -57,6 +57,16 @@ export default function AboutPage() {
                 {paragraph}
               </p>
             ))}
+            <p className="mt-4 text-lg leading-relaxed text-quiet">
+              <a
+                href={founderSection.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-oxblood underline underline-offset-4"
+              >
+                {founderSection.linkedinLabel}
+              </a>
+            </p>
           </div>
         </Container>
       </section>

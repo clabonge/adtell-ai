@@ -54,7 +54,8 @@ describe("BespokeQuote demo", () => {
     assert.equal(bespokeQuoteDemo.seeingHeading, "What you're seeing");
     assert.equal(bespokeQuoteDemo.seeing.length >= 4 && bespokeQuoteDemo.seeing.length <= 5, true);
     assert.match(text, /your shop's own materials, labor rates, and approval steps/);
-    assert.match(text, /free 30-minute audit/);
+    assert.match(text, /free AI savings audit, on-site locally or by video/);
+    assert.equal(text.includes("30-minute"), false);
     assert.equal(text.includes("\u2014"), false);
     assert.equal(/hubspot/i.test(text), false);
     assert.equal(text.includes("Adtell Integration"), false);

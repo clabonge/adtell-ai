@@ -22,6 +22,8 @@ export type PaybackRange = {
 export type TaskIllustration = {
   annualCost: number;
   fee: number;
+  /** Monthly saving from the annual cost and the share of task time removed. */
+  monthlySaving: number;
   /** Months to cover an implementation from the published start price. Null when the saving is zero. */
   paybackMonths: number | null;
   /** Months to cover the published starter range. Illustration only. Null when the saving is zero. */
@@ -49,10 +51,12 @@ export function illustrateTask(
   const annualCost = roundCents(hoursPerWeek * loadedHourlyCost * WEEKS_PER_YEAR);
   if (annualCost <= 0) return null;
   const saving = roundCents(annualCost * (removedShare == null ? 1 : removedShare));
+  const monthlySaving = roundCents(saving / 12);
   if (saving <= 0) {
     return {
       annualCost,
       fee: 0,
+      monthlySaving: 0,
       paybackMonths: null,
       starterPaybackMonths: null,
     };
@@ -60,6 +64,7 @@ export function illustrateTask(
   return {
     annualCost,
     fee: roundCents(saving * FEE_SHARE),
+    monthlySaving,
     paybackMonths: monthsToCover(IMPLEMENTATION_FROM, saving),
     starterPaybackMonths: {
       low: monthsToCover(STARTER_LOW, saving),
