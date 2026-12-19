@@ -1,5 +1,6 @@
 import { sampleAudit } from "@/content/sample-audit";
 import { site } from "@/content/site";
+import { clientAddress } from "@/lib/client-address";
 
 /** Small, fast model. Keep the preview cheap. */
 export const PREVIEW_MODEL = "gpt-4o-mini";
@@ -21,11 +22,17 @@ export function fullAuditHref(industry: string, weeklyTime: string): string {
   return query ? `/contact?${query}` : "/contact";
 }
 
-const HOUR_MS = 60 * 60 * 1000;
+const MINUTE_MS = 60 * 1000;
+const HOUR_MS = 60 * MINUTE_MS;
 const PREVIEW_LIMIT = 5;
+/** Paid previews per minute for the whole process, across all addresses. */
+const SERVICE_PREVIEW_LIMIT = 30;
+/** Upper bound on addresses held in memory. */
+const MAX_TRACKED_ADDRESSES = 5_000;
 const FIELD_MAX = 280;
 
 const hits = new Map<string, number[]>();
+let serviceHits: number[] = [];
 
 export type PreviewWorkflow = {
   name: string;
@@ -103,17 +110,44 @@ async function readOpenAiError(response: Response): Promise<{ code: string; type
 
 export function resetPreviewRateLimit(): void {
   hits.clear();
+  serviceHits = [];
 }
 
-/** Five previews an hour for one address, in this server process. */
+function makeRoomForAddress(now: number): void {
+  if (hits.size < MAX_TRACKED_ADDRESSES) return;
+  for (const [key, times] of hits) {
+    if (!times.some((time) => now - time < HOUR_MS)) hits.delete(key);
+  }
+  // Map iteration is insertion order, so this drops the longest-held address.
+  while (hits.size >= MAX_TRACKED_ADDRESSES) {
+    const oldest = hits.keys().next().value;
+    if (oldest === undefined) break;
+    hits.delete(oldest);
+  }
+}
+
+/**
+ * Five previews an hour for one address, and a per-minute cap for the whole
+ * service, in this server process.
+ */
 export function allowPreview(address: string, now = Date.now()): boolean {
-  const key = address.trim().slice(0, 200) || "unknown";
+  const key = address.trim().slice(0, 64) || "unknown";
   const recent = (hits.get(key) ?? []).filter((time) => now - time < HOUR_MS);
   if (recent.length >= PREVIEW_LIMIT) {
+    hits.delete(key);
     hits.set(key, recent);
     return false;
   }
+  serviceHits = serviceHits.filter((time) => now - time < MINUTE_MS);
+  if (serviceHits.length >= SERVICE_PREVIEW_LIMIT) {
+    if (recent.length > 0) hits.set(key, recent);
+    else hits.delete(key);
+    return false;
+  }
+  if (!hits.has(key)) makeRoomForAddress(now);
   recent.push(now);
+  serviceHits.push(now);
+  hits.delete(key);
   hits.set(key, recent);
   return true;
 }
@@ -338,13 +372,6 @@ export async function draftAuditPreview(
   }
 }
 
-function requestAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  if (first) return first.slice(0, 200);
-  return "unknown";
-}
-
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -390,7 +417,7 @@ export async function handleAuditPreview(
   const apiKey = env.OPENAI_API_KEY?.trim() ?? "";
   if (!apiKey) return json({ ok: false, message: PREVIEW_FALLBACK });
 
-  if (!allowPreview(requestAddress(request))) {
+  if (!allowPreview(clientAddress(request))) {
     return json({ ok: false, message: PREVIEW_FALLBACK }, 429);
   }
 

@@ -40,12 +40,7 @@ export function loginRateWindows(): RateWindow[] {
   return LOGIN;
 }
 
-export function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  if (first) return first.slice(0, 200);
-  return "unknown";
-}
+export { clientAddress } from "@/lib/client-address";
 
 function bucketKey(route: string, windowName: string, address: string): string {
   const salt = process.env.CRM_SESSION_SECRET?.trim() || "adtell-rate";
