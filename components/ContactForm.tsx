@@ -430,6 +430,9 @@ export function ContactForm({
       <p className="mt-3 text-sm leading-relaxed text-quiet-ink">
         <Link href={cfoBrief.path} className="font-semibold text-oxblood-ink underline underline-offset-4">
           Sending this to your CFO? Read the one-page brief.
+        </Link>{" "}
+        <Link href={cfoBrief.pdfPath} className="font-semibold text-oxblood-ink underline underline-offset-4">
+          Download the CFO brief (PDF)
         </Link>
       </p>
       <p className="mt-3 text-sm leading-relaxed text-quiet-ink">

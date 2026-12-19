@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { WhatHappensNext } from "@/components/WhatHappensNext";
+import Link from "next/link";
 import { Container, PageHero } from "@/components/ui";
 import { auditOffer } from "@/content/audit";
+import { sampleAudit } from "@/content/sample-audit";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,6 +32,16 @@ export default function ContactPage(props: {
         lede="Request your free AI audit."
         crumbs={[{ name: "Contact us", path: "/contact" }]}
         cta={{ href: "#audit-request", label: auditOffer.cta }}
+        after={
+          <p className="mt-4">
+            <Link
+              href={sampleAudit.path}
+              className="text-sm font-semibold text-oxblood underline underline-offset-4"
+            >
+              See an example one-page audit
+            </Link>
+          </p>
+        }
       />
       <section id="audit-request" className="scroll-mt-24">
         <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)]">

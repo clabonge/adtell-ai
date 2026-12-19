@@ -26,7 +26,7 @@ export default function SampleAuditPage() {
       <article>
         <Container className="max-w-3xl py-14 sm:py-20">
           <p className="border border-oxblood px-4 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-oxblood">
-            {sampleAudit.label}. {sampleAudit.business} is fictional.
+            {sampleAudit.label}, not a quote. {sampleAudit.business} is fictional.
           </p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">
             Ranked list for {sampleAudit.business}
@@ -34,7 +34,10 @@ export default function SampleAuditPage() {
           <ol className="mt-8 grid gap-8">
             {sampleAudit.items.map((item) => (
               <li key={item.rank} className="border-t border-line pt-6">
-                <h3 className="font-serif text-2xl tracking-tight">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-oxblood">
+                  {item.tier}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl tracking-tight">
                   {item.rank}. {item.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-quiet">{item.observation}</p>

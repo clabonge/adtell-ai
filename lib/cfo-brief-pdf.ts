@@ -1,14 +1,14 @@
-import { cfoBrief, cfoResults } from "@/content/cfo-brief";
-import { publicContactLine } from "@/lib/booking";
+import { cfoBrief, cfoBriefLede, cfoResults } from "@/content/cfo-brief";
+import { briefContactLine } from "@/lib/booking";
 import { site } from "@/content/site";
 import { type PdfBlock, renderPdf } from "@/lib/simple-pdf";
 
-export function cfoBriefBlocks(): PdfBlock[] {
+export function cfoBriefBlocks(now = new Date()): PdfBlock[] {
   const blocks: PdfBlock[] = [
     { kind: "title", text: cfoBrief.title },
-    { kind: "body", text: publicContactLine() },
+    { kind: "body", text: briefContactLine() },
     { kind: "gap" },
-    { kind: "body", text: cfoBrief.lede },
+    { kind: "body", text: cfoBriefLede(now) },
     { kind: "gap" },
     { kind: "heading", text: "Published prices" },
   ];
@@ -46,6 +46,6 @@ export function cfoBriefBlocks(): PdfBlock[] {
   return blocks;
 }
 
-export function cfoBriefPdf(): Uint8Array {
-  return renderPdf(cfoBriefBlocks());
+export function cfoBriefPdf(now = new Date()): Uint8Array {
+  return renderPdf(cfoBriefBlocks(now));
 }

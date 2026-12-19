@@ -2,6 +2,8 @@ import { sql } from "drizzle-orm";
 import type { CrmDb } from "@/lib/crm/db";
 import { sha256 } from "@/lib/crm/text";
 
+export { clientAddress } from "@/lib/client-address";
+
 export type RateWindow = { name: string; seconds: number; max: number };
 
 const DEFAULT_AUDIT: RateWindow[] = [
@@ -40,11 +42,17 @@ export function loginRateWindows(): RateWindow[] {
   return LOGIN;
 }
 
-export function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  if (first) return first.slice(0, 200);
-  return "unknown";
+/**
+ * Owner sign-in attempts across every source address. Per-address caps alone
+ * do not bound guesses from many addresses, and each attempt runs scrypt.
+ */
+const LOGIN_ACCOUNT: RateWindow[] = [
+  { name: "minute", seconds: 60, max: 20 },
+  { name: "hour", seconds: 3600, max: 100 },
+];
+
+export function loginAccountRateWindows(): RateWindow[] {
+  return LOGIN_ACCOUNT;
 }
 
 function bucketKey(route: string, windowName: string, address: string): string {
@@ -56,6 +64,7 @@ export async function enforceRateLimit(
   database: CrmDb,
   input: { route: string; address: string; windows: RateWindow[] },
 ): Promise<{ allowed: true } | { allowed: false }> {
+  await database.db.execute(sql`DELETE FROM rate_buckets WHERE expires_at <= now()`);
   for (const window of input.windows) {
     const key = bucketKey(input.route, window.name, input.address);
     const rows = await database.db.execute<{ hits: number }>(sql`

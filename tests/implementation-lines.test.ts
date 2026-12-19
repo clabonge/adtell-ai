@@ -13,19 +13,17 @@ describe("implementation lines", () => {
       "Doan Distillery": "In use since May 2026.",
       "The Fiber School": "In use since August 2026.",
       CapoVino: "In use since November 2026.",
+      "FiberOptics.com": "In use since November 2025.",
+      "Trolley Barn Public Market": "In use since November 2025.",
+      "Ivers Property Management": "In use since November 2025.",
     } as const;
     for (const business of site.implementations) {
       const line = implementationLine(business);
       assert.match(line, /^We built /);
       assert.equal(line.includes("with the goal of"), false);
       const facts = filled[business.name as keyof typeof filled];
-      if (facts) {
-        assert.equal(businessFacts(business), facts, business.name);
-      } else {
-        assert.equal(business.runningSince, "", business.name);
-        assert.deepEqual([...business.tools], [], business.name);
-        assert.equal(businessFacts(business), undefined, business.name);
-      }
+      assert.ok(facts, business.name);
+      assert.equal(businessFacts(business), facts, business.name);
       if (business.name !== "BCLE Furniture") {
         assert.equal(/hubspot/i.test(business.tools.join(" ")), false, business.name);
       }

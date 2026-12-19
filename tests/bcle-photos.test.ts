@@ -54,8 +54,9 @@ describe("BCLE Furniture photographs", () => {
     }
     for (const root of files) walk(root);
     assert.deepEqual(found, []);
-    assert.match(founderSection.paragraphs[1], /BCLE Furniture/);
-    assert.equal(founderSection.paragraphs[1].includes("own"), false);
+    assert.match(founderSection.paragraphs.join(" "), /Founder and President of Adtell\.ai/);
+    assert.equal(founderSection.paragraphs.join(" ").includes("That's where our practice started"), false);
+    assert.match(read("content/bcle.ts"), /We delivered BespokeQuote\.furniture for BCLE Furniture/);
     assert.equal(furnitureShop.heading, "What we delivered for BCLE Furniture: BespokeQuote.furniture");
     assert.equal(furnitureShop.href, "https://bespokequote.furniture");
     assert.equal(furnitureShop.lead, deliveredLead);

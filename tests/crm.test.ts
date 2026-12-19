@@ -9,6 +9,11 @@ import { handleAuditRequest } from "../lib/crm/audit-request";
 import { hashPassword, verifyPassword } from "../lib/crm/password";
 import { applyMigrations, openDatabase, resetCrmDatabaseForTests } from "../lib/crm/db";
 import { captureInquiry } from "../lib/crm/inquiry";
+import {
+  enforceRateLimit,
+  loginAccountRateWindows,
+  loginRateWindows,
+} from "../lib/crm/rate-limit";
 import { confirmImport, previewImport } from "../lib/crm/import";
 import { claimJobs, completeJob, runDueJobs } from "../lib/crm/notify";
 import { companies, contacts, inquiries, notificationJobs, opportunities } from "../lib/crm/schema";
@@ -184,6 +189,97 @@ describe("crm", () => {
     const jobs = await database.crm.db.select().from(notificationJobs);
     const firstJobs = jobs.filter((job) => first.ok && job.inquiryId === first.inquiryId);
     assert.deepEqual(firstJobs.map((job) => job.channel).sort(), ["email", "webhook"]);
+  });
+
+  it("deletes expired rate-limit rows on the next check", async () => {
+    await database.crm.sql`
+      insert into rate_buckets (bucket_key, hits, window_start, expires_at)
+      values ('expired-bucket', 9, now() - interval '2 hours', now() - interval '1 hour')
+    `;
+    const allowed = await enforceRateLimit(database.crm, {
+      route: "audit",
+      address: "203.0.113.90",
+      windows: [{ name: "minute", seconds: 60, max: 3 }],
+    });
+    assert.equal(allowed.allowed, true);
+    const expired = await database.crm.sql<{ count: number }[]>`
+      select count(*)::int as count from rate_buckets where bucket_key = 'expired-bucket'
+    `;
+    assert.equal(Number(expired[0]?.count ?? 0), 0);
+  });
+
+  it("caps owner sign-in at 20 attempts a minute and 100 an hour across addresses", async () => {
+    const windows = loginAccountRateWindows();
+    assert.deepEqual(
+      windows.map((window) => ({ name: window.name, max: window.max })),
+      [
+        { name: "minute", max: 20 },
+        { name: "hour", max: 100 },
+      ],
+    );
+    for (let index = 0; index < 20; index += 1) {
+      const perAddress = await enforceRateLimit(database.crm, {
+        route: "crm-login",
+        address: `198.51.100.${index}`,
+        windows: loginRateWindows(),
+      });
+      assert.equal(perAddress.allowed, true);
+      const account = await enforceRateLimit(database.crm, {
+        route: "crm-login-account",
+        address: "owner",
+        windows,
+      });
+      assert.equal(account.allowed, true);
+    }
+    const minuteBlocked = await enforceRateLimit(database.crm, {
+      route: "crm-login-account",
+      address: "owner",
+      windows,
+    });
+    assert.equal(minuteBlocked.allowed, false);
+
+    await database.crm.sql`delete from rate_buckets`;
+    const hourWindows = [{ name: "hour", seconds: 3600, max: 100 }];
+    for (let index = 0; index < 100; index += 1) {
+      const account = await enforceRateLimit(database.crm, {
+        route: "crm-login-account-hour",
+        address: "owner",
+        windows: hourWindows,
+      });
+      assert.equal(account.allowed, true);
+    }
+    const hourBlocked = await enforceRateLimit(database.crm, {
+      route: "crm-login-account-hour",
+      address: "owner",
+      windows: hourWindows,
+    });
+    assert.equal(hourBlocked.allowed, false);
+  });
+
+  it("rate limits login by the attested address rather than a spoofed first hop", async () => {
+    const passwordHash = await hashPassword("correct-horse-battery");
+    process.env.CRM_OWNER_PASSWORD_HASH = passwordHash;
+    const attempt = (spoof: string) =>
+      login(
+        new Request("http://127.0.0.1/admin/api/login", {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            origin: "http://127.0.0.1",
+            host: "127.0.0.1",
+            "content-type": "application/x-www-form-urlencoded",
+            "cf-connecting-ip": "203.0.113.120",
+            "x-forwarded-for": `${spoof}, 192.0.2.120`,
+          },
+          body: "email=owner@example.com&password=wrong-password-value",
+        }),
+      );
+    for (let index = 0; index < 5; index += 1) {
+      const response = await attempt(`198.51.100.${index}`);
+      assert.equal(response.status, 401);
+    }
+    const limited = await attempt("198.51.100.250");
+    assert.equal(limited.status, 429);
   });
 
   it("rate limits new submissions across calls", async () => {
