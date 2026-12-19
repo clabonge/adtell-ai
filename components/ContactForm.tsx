@@ -77,10 +77,14 @@ export function ContactForm({
   const [errors, setErrors] = useState<AuditErrors>({});
   const [pending, setPending] = useState(false);
   const [previewEnabled, setPreviewEnabled] = useState(false);
+  const [optionalOpen, setOptionalOpen] = useState(
+    Boolean(initialIndustry || initialInterest),
+  );
   const [result, setResult] = useState<{ submission: AuditSubmission; received: boolean } | null>(
     null,
   );
   const idempotencyKey = useRef<string | null>(null);
+  const optionalPanelId = `${baseId}-optional`;
 
   function fieldId(name: string) {
     return `${baseId}-${name}`;
@@ -114,6 +118,15 @@ export function ContactForm({
     const local = validateAudit(form);
     if (!local.ok) {
       setErrors(local.errors);
+      if (
+        local.errors.industry ||
+        local.errors.size ||
+        local.errors.phone ||
+        local.errors.interest ||
+        local.errors.referral
+      ) {
+        setOptionalOpen(true);
+      }
       return;
     }
 
@@ -236,6 +249,7 @@ export function ContactForm({
             idempotencyKey.current = null;
             setResult(null);
             setForm(emptyForm);
+            setOptionalOpen(false);
           }}
         >
           Start another request
@@ -291,41 +305,6 @@ export function ContactForm({
           value={form.company}
           onChange={(value) => update("company", value)}
         />
-        <Field
-          id={fieldId("industry")}
-          label="Industry"
-          optional
-          error={errors.industry}
-          value={form.industry}
-          onChange={(value) => update("industry", value)}
-          placeholder="Manufacturing, hospitality, professional services"
-        />
-        <div>
-          <label htmlFor={fieldId("size")} className="text-sm font-semibold text-ink">
-            Company size <span className="font-normal text-quiet-ink">(optional)</span>
-          </label>
-          <select
-            id={fieldId("size")}
-            name="size"
-            value={form.size}
-            onChange={(event) => update("size", event.target.value)}
-            aria-invalid={errors.size ? true : undefined}
-            aria-describedby={errors.size ? `${fieldId("size")}-error` : undefined}
-            className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
-          >
-            <option value="">Select a range</option>
-            {companySizes.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          {errors.size ? (
-            <p id={`${fieldId("size")}-error`} className="mt-2 text-sm text-oxblood-ink">
-              {errors.size}
-            </p>
-          ) : null}
-        </div>
         <div>
           <label htmlFor={fieldId("drains")} className="text-sm font-semibold text-ink">
             The work that costs the most time or money
@@ -349,42 +328,91 @@ export function ContactForm({
             </p>
           ) : null}
         </div>
-        <Field
-          id={fieldId("phone")}
-          label="Best phone number"
-          value={form.phone}
-          onChange={(value) => update("phone", value)}
-          error={errors.phone}
-          type="tel"
-          autoComplete="tel"
-          optional
-        />
-        <Field
-          id={fieldId("interest")}
-          label="What are you interested in?"
-          value={form.interest}
-          onChange={(value) => update("interest", value)}
-          error={errors.interest}
-          optional
-        />
         <div>
-          <label htmlFor={fieldId("referral")} className="text-sm font-semibold text-ink">
-            How did you hear about us? <span className="font-normal text-quiet-ink">(optional)</span>
-          </label>
-          <select
-            id={fieldId("referral")}
-            name="referral"
-            value={form.referral}
-            onChange={(event) => update("referral", event.target.value)}
-            className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-oxblood-ink underline underline-offset-4"
+            aria-expanded={optionalOpen}
+            aria-controls={optionalPanelId}
+            onClick={() => setOptionalOpen((open) => !open)}
           >
-            <option value="">Select if you want</option>
-            {hearAboutOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+            {optionalOpen ? "Hide optional details" : "Add optional details"}
+          </button>
+          <div id={optionalPanelId} hidden={!optionalOpen} className="mt-5 grid gap-5">
+            <Field
+              id={fieldId("industry")}
+              label="Industry"
+              optional
+              error={errors.industry}
+              value={form.industry}
+              onChange={(value) => update("industry", value)}
+              placeholder="Manufacturing, hospitality, professional services"
+            />
+            <div>
+              <label htmlFor={fieldId("size")} className="text-sm font-semibold text-ink">
+                Company size <span className="font-normal text-quiet-ink">(optional)</span>
+              </label>
+              <select
+                id={fieldId("size")}
+                name="size"
+                value={form.size}
+                onChange={(event) => update("size", event.target.value)}
+                aria-invalid={errors.size ? true : undefined}
+                aria-describedby={errors.size ? `${fieldId("size")}-error` : undefined}
+                className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
+              >
+                <option value="">Select a range</option>
+                {companySizes.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              {errors.size ? (
+                <p id={`${fieldId("size")}-error`} className="mt-2 text-sm text-oxblood-ink">
+                  {errors.size}
+                </p>
+              ) : null}
+            </div>
+            <Field
+              id={fieldId("phone")}
+              label="Best phone number"
+              value={form.phone}
+              onChange={(value) => update("phone", value)}
+              error={errors.phone}
+              type="tel"
+              autoComplete="tel"
+              optional
+            />
+            <Field
+              id={fieldId("interest")}
+              label="What are you interested in?"
+              value={form.interest}
+              onChange={(value) => update("interest", value)}
+              error={errors.interest}
+              optional
+            />
+            <div>
+              <label htmlFor={fieldId("referral")} className="text-sm font-semibold text-ink">
+                How did you hear about us?{" "}
+                <span className="font-normal text-quiet-ink">(optional)</span>
+              </label>
+              <select
+                id={fieldId("referral")}
+                name="referral"
+                value={form.referral}
+                onChange={(event) => update("referral", event.target.value)}
+                className="mt-2 min-h-11 w-full border border-line bg-ivory-deep px-3 text-base text-ink"
+              >
+                <option value="">Select if you want</option>
+                {hearAboutOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
         <AuditPreview
           enabled={previewEnabled}

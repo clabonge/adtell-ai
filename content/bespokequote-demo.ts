@@ -36,7 +36,7 @@ export const bespokeQuoteDemo = {
   sampleNote: "The names and projects in this footage are sample data.",
   shopHeading: "What this means for your shop",
   shopBody:
-    "Adtell.ai can build a version of this around your shop's own materials, labor rates, and approval steps, starting with a free 30-minute audit.",
+    "Adtell.ai can build a version of this around your shop's own materials, labor rates, and approval steps, starting with a free AI savings audit, on-site locally or by video.",
   liveHref: furnitureShop.href,
   liveLabel: furnitureShop.host,
   caseStudyPath: bcleCaseStudy.path,

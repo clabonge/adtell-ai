@@ -27,6 +27,8 @@ export const founderSection = {
     "Chris LaBonge is Founder and President of Adtell.ai. He has more than 25 years in IT and operations, and an accounting degree.",
     "We offer that same practice to other companies: name the repetitive work, implement it, and leave a person in charge.",
   ],
+  linkedin: "https://www.linkedin.com/in/christopher-labonge-730b695",
+  linkedinLabel: "Chris LaBonge on LinkedIn",
 };
 
 export const principles = [
