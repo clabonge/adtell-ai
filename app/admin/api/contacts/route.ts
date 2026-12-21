@@ -3,9 +3,9 @@ import { authorizeMutation, formValue, privateRedirect } from "@/lib/crm/http";
 import { logSafe } from "@/lib/crm/text";
 
 export async function POST(request: Request) {
-  const form = await request.formData();
-  const access = await authorizeMutation(request, formValue(form, "csrf"));
+  const access = await authorizeMutation(request);
   if (!access.ok) return access.response;
+  const form = access.form;
   try {
     const created = await createOwnerRecord(access.db, {
       company: formValue(form, "company"),

@@ -20,7 +20,7 @@ import {
   sha256,
 } from "@/lib/crm/text";
 
-const MAX_BYTES = 1_000_000;
+export const MAX_IMPORT_BYTES = 1_000_000;
 const MAX_ROWS = 500;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,7 +39,7 @@ export async function previewImport(
   database: CrmDb,
   input: { filename: string; csv: string },
 ): Promise<{ ok: true; batchId: string; rows: PlannedRow[] } | { ok: false; error: string }> {
-  if (Buffer.byteLength(input.csv) > MAX_BYTES) {
+  if (Buffer.byteLength(input.csv) > MAX_IMPORT_BYTES) {
     return { ok: false, error: "The file is larger than 1 MB." };
   }
   let table: string[][];

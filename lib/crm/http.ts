@@ -36,13 +36,66 @@ export type Authorized =
   | { ok: true; db: CrmDb; session: SessionRecord; token: string }
   | { ok: false; response: NextResponse };
 
-export async function authorizeMutation(request: Request, csrf: string | null): Promise<Authorized> {
+export const FORM_BODY_LIMIT = 256 * 1024;
+
+export type AuthorizedForm =
+  | { ok: true; db: CrmDb; session: SessionRecord; token: string; form: FormData }
+  | { ok: false; response: NextResponse };
+
+export async function authorizeMutation(request: Request, maxBytes = FORM_BODY_LIMIT): Promise<AuthorizedForm> {
   const access = await authorizeRequest(request);
   if (!access.ok) return access;
-  if (!sameOrigin(request) || !csrfMatches(csrf, access.session.csrfToken)) {
-    return { ok: false, response: privateJson({ ok: false, error: "The request was rejected." }, 403) };
+  if (!sameOrigin(request)) return { ok: false, response: rejected() };
+  const read = await readLimitedForm(request, maxBytes);
+  if (!read.ok) return read;
+  if (!csrfMatches(formValue(read.form, "csrf"), access.session.csrfToken)) {
+    return { ok: false, response: rejected() };
   }
-  return access;
+  return { ...access, form: read.form };
+}
+
+function rejected(): NextResponse {
+  return privateJson({ ok: false, error: "The request was rejected." }, 403);
+}
+
+export async function readLimitedForm(
+  request: Request,
+  maxBytes = FORM_BODY_LIMIT,
+): Promise<{ ok: true; form: FormData } | { ok: false; response: NextResponse }> {
+  const tooLarge = { ok: false as const, response: privateJson({ ok: false, error: "The form is too large." }, 413) };
+  const unreadable = { ok: false as const, response: privateJson({ ok: false, error: "The form could not be read." }, 400) };
+  const declared = request.headers.get("content-length");
+  if (declared !== null && !(Number(declared) <= maxBytes)) {
+    request.body?.cancel().catch(() => undefined);
+    return tooLarge;
+  }
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  if (reader) {
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > maxBytes) {
+          reader.cancel().catch(() => undefined);
+          return tooLarge;
+        }
+        chunks.push(value);
+      }
+    } catch {
+      return unreadable;
+    }
+  }
+  try {
+    const parsed = new Response(Buffer.concat(chunks), {
+      headers: { "content-type": request.headers.get("content-type") ?? "" },
+    });
+    return { ok: true, form: await parsed.formData() };
+  } catch {
+    return unreadable;
+  }
 }
 
 export async function authorizeRequest(request: Request): Promise<Authorized> {
