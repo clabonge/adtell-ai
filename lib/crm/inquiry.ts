@@ -239,8 +239,11 @@ async function insertInquiry(
     }
 
     const submission = input.submission;
-    const company = await attachCompany(tx, submission.company, submission.industry);
-    const contact = await attachContact(tx, {
+    // Anyone can submit the public form and nothing proves the sender controls the email
+    // or speaks for the company, so each submission gets its own company and contact and
+    // never updates an existing record.
+    const company = await insertCompany(tx, submission.company, submission.industry);
+    const contact = await insertContact(tx, {
       companyId: company.id,
       name: submission.name,
       email: submission.email,
@@ -333,32 +336,6 @@ async function insertInquiry(
   });
 }
 
-async function attachCompany(
-  tx: CrmTx,
-  companyName: string,
-  industry: string,
-): Promise<{ id: string }> {
-  const key = nameKey(companyName);
-  const matches = await tx
-    .select({ id: companies.id, industry: companies.industry })
-    .from(companies)
-    .where(eq(companies.nameKey, key));
-  if (matches.length > 1) {
-    return insertCompany(tx, companyName, industry);
-  }
-  if (matches.length === 1) {
-    const current = matches[0];
-    if (!current.industry && industry) {
-      await tx
-        .update(companies)
-        .set({ industry, updatedAt: new Date() })
-        .where(eq(companies.id, current.id));
-    }
-    return { id: current.id };
-  }
-  return insertCompany(tx, companyName, industry);
-}
-
 async function insertCompany(tx: CrmTx, companyName: string, industry: string) {
   const id = randomUUID();
   const now = new Date();
@@ -376,22 +353,12 @@ async function insertCompany(tx: CrmTx, companyName: string, industry: string) {
   return { id };
 }
 
-async function attachContact(
+async function insertContact(
   tx: CrmTx,
   input: { companyId: string; name: string; email: string; phone?: string },
 ): Promise<{ id: string }> {
   const key = emailKey(input.email);
   if (!key) throw new Error("email required");
-  const matches = await tx
-    .select({
-      id: contacts.id,
-      name: contacts.name,
-      verificationStatus: contacts.verificationStatus,
-    })
-    .from(contacts)
-    .where(eq(contacts.emailKey, key))
-    .limit(1);
-  if (matches[0]) return { id: matches[0].id };
   const id = randomUUID();
   const now = new Date();
   await tx.insert(contacts).values({
@@ -400,7 +367,9 @@ async function attachContact(
     name: input.name,
     role: null,
     email: key,
-    emailKey: key,
+    // email_key identifies a known contact for owner entry and CSV import. An unproven
+    // sender must not claim it, collide with it, or be matched to it later.
+    emailKey: null,
     phone: blankToNull(input.phone),
     origin: "inbound",
     verificationStatus: "unverified",

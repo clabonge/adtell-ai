@@ -142,7 +142,7 @@ export async function getOpportunity(database: CrmDb, id: string) {
   const history = await database.db
     .select()
     .from(inquiries)
-    .where(eq(inquiries.companyId, row.company.id))
+    .where(eq(inquiries.opportunityId, id))
     .orderBy(desc(inquiries.submittedAt));
   const timeline = await database.db
     .select()

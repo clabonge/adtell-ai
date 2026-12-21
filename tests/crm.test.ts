@@ -15,6 +15,7 @@ import {
   loginRateWindows,
 } from "../lib/crm/rate-limit";
 import { confirmImport, previewImport } from "../lib/crm/import";
+import { getOpportunity } from "../lib/crm/queries";
 import { claimJobs, completeJob, runDueJobs } from "../lib/crm/notify";
 import { companies, contacts, inquiries, notificationJobs, opportunities } from "../lib/crm/schema";
 import { csvCell, parseCsv } from "../lib/crm/csv";
@@ -183,9 +184,9 @@ describe("crm", () => {
     const contactRows = await database.crm.db
       .select()
       .from(contacts)
-      .where(eq(contacts.emailKey, submission.email.toLowerCase()));
-    assert.equal(contactRows.length, 1);
-    assert.equal(contactRows[0]?.marketingConsent, false);
+      .where(eq(contacts.email, submission.email.toLowerCase()));
+    assert.equal(contactRows.length, 2);
+    assert.equal(contactRows.every((row) => row.marketingConsent === false && row.emailKey === null), true);
     const jobs = await database.crm.db.select().from(notificationJobs);
     const firstJobs = jobs.filter((job) => first.ok && job.inquiryId === first.inquiryId);
     assert.deepEqual(firstJobs.map((job) => job.channel).sort(), ["email", "webhook"]);
@@ -693,6 +694,98 @@ describe("crm", () => {
     if (!ambiguousPreview.ok) return;
     assert.equal(ambiguousPreview.rows[0]?.status, "error");
     assert.match(ambiguousPreview.rows[0]?.message ?? "", /not merged/i);
+  });
+
+  it("saves a public audit that reuses a tracked company and email as its own records", async () => {
+    const companyId = randomUUID();
+    const contactId = randomUUID();
+    const opportunityId = randomUUID();
+    const now = new Date();
+    await database.crm.db.insert(companies).values({
+      id: companyId,
+      name: "Tracked Intake Goods",
+      nameKey: "tracked intake goods",
+      website: null,
+      domain: null,
+      industry: null,
+      location: "Camden",
+      createdAt: now,
+      updatedAt: now,
+    });
+    await database.crm.db.insert(contacts).values({
+      id: contactId,
+      companyId,
+      name: "Tia Tracked",
+      role: "Owner",
+      email: "tia@tracked-intake.example",
+      emailKey: "tia@tracked-intake.example",
+      phone: "215-555-0101",
+      origin: "owner",
+      verificationStatus: "verified",
+      sourceUrl: null,
+      sourceReference: "owner entry",
+      researchedOn: null,
+      marketingConsent: true,
+      consentEvidence: "Owner recorded consent.",
+      createdAt: now,
+      updatedAt: now,
+    });
+    await database.crm.db.insert(opportunities).values({
+      id: opportunityId,
+      companyId,
+      contactId,
+      origin: "owner",
+      stage: "qualified",
+      priority: "normal",
+      estimatedValueCents: null,
+      nextAction: null,
+      nextActionOn: null,
+      ownerNotes: null,
+      sourceUrl: null,
+      sourceReference: "owner entry",
+      researchedOn: null,
+      verificationStatus: "verified",
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    const drains = "Call 609-555-0198 about the new payment account.";
+    for (const email of ["TIA@tracked-intake.example", "tia@tracked-intake.example"]) {
+      const response = await handleAuditRequest(
+        auditRequest(randomUUID(), {
+          ...submission,
+          email,
+          company: " tracked intake GOODS ",
+          industry: "Cold storage",
+          drains,
+        }),
+      );
+      assert.equal(response.status, 200);
+    }
+
+    const company = await database.crm.db.select().from(companies).where(eq(companies.id, companyId));
+    assert.equal(company[0]?.industry, null);
+    const people = await database.crm.db.select().from(contacts).where(eq(contacts.companyId, companyId));
+    assert.deepEqual(people.map((row) => row.id), [contactId]);
+    const tracked = await database.crm.db
+      .select()
+      .from(contacts)
+      .where(eq(contacts.emailKey, "tia@tracked-intake.example"));
+    assert.deepEqual(tracked.map((row) => row.id), [contactId]);
+
+    const saved = (await database.crm.db.select().from(inquiries)).filter((row) => row.drains === drains);
+    assert.equal(saved.length, 2);
+    assert.equal(new Set(saved.map((row) => row.companyId)).size, 2);
+    assert.equal(new Set(saved.map((row) => row.contactId)).size, 2);
+    for (const row of saved) {
+      assert.notEqual(row.companyId, companyId);
+      assert.notEqual(row.contactId, contactId);
+      const view = await getOpportunity(database.crm, row.opportunityId);
+      assert.equal(view?.contact?.phone, null);
+      assert.deepEqual(view?.inquiries.map((inquiry) => inquiry.id), [row.id]);
+    }
+    const existing = await getOpportunity(database.crm, opportunityId);
+    assert.deepEqual(existing?.inquiries, []);
   });
 
   it("protects CSV exports from formula injection", async () => {
