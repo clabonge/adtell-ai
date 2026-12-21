@@ -3,10 +3,9 @@ import { authorizeMutation, formValue, privateRedirect } from "@/lib/crm/http";
 import { isUuid, logSafe } from "@/lib/crm/text";
 
 export async function POST(request: Request) {
-  const form = await request.formData();
-  const access = await authorizeMutation(request, formValue(form, "csrf"));
+  const access = await authorizeMutation(request);
   if (!access.ok) return access.response;
-  const batchId = formValue(form, "batch");
+  const batchId = formValue(access.form, "batch");
   if (!isUuid(batchId)) return privateRedirect(new URL("/admin/crm/import?error=invalid", request.url));
   try {
     const result = await confirmImport(access.db, batchId);

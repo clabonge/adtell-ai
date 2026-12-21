@@ -1,6 +1,6 @@
 import { crmAuthConfig, destroySession, readCookie, SESSION_COOKIE, sameOrigin, clearSessionCookie, csrfMatches, findSession } from "@/lib/crm/auth";
 import { getCrmDatabase } from "@/lib/crm/db";
-import { formValue, privateJson, privateRedirect } from "@/lib/crm/http";
+import { formValue, privateJson, privateRedirect, readLimitedForm } from "@/lib/crm/http";
 import { logSafe } from "@/lib/crm/text";
 
 export async function POST(request: Request) {
@@ -12,8 +12,10 @@ export async function POST(request: Request) {
     const database = getCrmDatabase();
     if (token) {
       const session = await findSession(database, token, config.sessionSecret);
-      const form = await request.formData();
-      if (!session || !csrfMatches(formValue(form, "csrf"), session.csrfToken)) {
+      if (!session) return privateJson({ ok: false, error: "The request was rejected." }, 403);
+      const read = await readLimitedForm(request);
+      if (!read.ok) return read.response;
+      if (!csrfMatches(formValue(read.form, "csrf"), session.csrfToken)) {
         return privateJson({ ok: false, error: "The request was rejected." }, 403);
       }
       await destroySession(database, token, config.sessionSecret);

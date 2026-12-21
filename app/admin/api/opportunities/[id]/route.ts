@@ -4,9 +4,9 @@ import { logSafe } from "@/lib/crm/text";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const form = await request.formData();
-  const access = await authorizeMutation(request, formValue(form, "csrf"));
+  const access = await authorizeMutation(request);
   if (!access.ok) return access.response;
+  const form = access.form;
   const intent = formValue(form, "intent");
   try {
     const result =
