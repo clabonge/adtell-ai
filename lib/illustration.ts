@@ -146,6 +146,11 @@ export function formatDollarRange(low: number, high: number): string {
   return `${formatDollars(low)}\u2013${formatDollars(high)}`;
 }
 
+/** Prompt when payback cannot be shown. A known saving with no net remainder is not a missing input. */
+export function paybackFallback(monthlySaving: number): string {
+  return monthlySaving > 0 ? "No payback at these assumptions" : "Enter a monthly saving";
+}
+
 /** Illustrative payback across the starter range. Not a client result. */
 export function formatPaybackRange(lowMonths: number, highMonths: number): string {
   const low = formatPayback(lowMonths);

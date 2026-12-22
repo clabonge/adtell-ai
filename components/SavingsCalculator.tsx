@@ -13,6 +13,7 @@ import {
   illustrateFirstYear,
   illustrateTask,
   illustrationOnlyLabel,
+  paybackFallback,
   RETAINER_MONTHLY,
   STARTER_HIGH,
   STARTER_LOW,
@@ -276,7 +277,7 @@ export function SavingsCalculator({
                   <dt className="text-sm font-semibold">Illustrative payback, starter workflow</dt>
                   <dd className="mt-1 font-serif text-3xl tracking-tight">
                     {firstYear.starterPaybackMonths === null
-                      ? "Enter a monthly saving"
+                      ? paybackFallback(monthlySaving)
                       : formatPaybackRange(
                           firstYear.starterPaybackMonths.low,
                           firstYear.starterPaybackMonths.high,
@@ -293,7 +294,7 @@ export function SavingsCalculator({
                   <dt className="text-sm font-semibold">Illustrative payback, implementation</dt>
                   <dd className="mt-1 font-serif text-3xl tracking-tight">
                     {firstYear.paybackMonths === null
-                      ? "Enter a monthly saving"
+                      ? paybackFallback(monthlySaving)
                       : formatPayback(firstYear.paybackMonths)}
                   </dd>
                 </div>

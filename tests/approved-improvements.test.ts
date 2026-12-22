@@ -42,6 +42,7 @@ describe("December approved website improvements", () => {
     assert.equal(/savings-share/i.test(pdf), false);
     assert.equal(read("app/cfo-brief/page.tsx").includes("FirstYearCost"), false);
     assert.match(read("app/cfo-brief/page.tsx"), /includeSavingsShare=\{false\}/);
+    assert.match(read("components/SavingsCalculator.tsx"), /paybackFallback\(monthlySaving\)/);
   });
 
   it("removes the try-it preview warning from the security page", () => {
