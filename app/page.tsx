@@ -5,17 +5,19 @@ import { BclePhoto } from "@/components/BclePhoto";
 import { BcleShopStrip } from "@/components/BcleSections";
 import { ImplementationHighlights } from "@/components/CompanyLists";
 import { FaqList } from "@/components/FaqList";
+import { ResultsStrip } from "@/components/ResultsStrip";
 import { SavingsShare } from "@/components/SavingsShare";
+import { ToolsStrip } from "@/components/ToolsStrip";
 import { WorkflowTry } from "@/components/WorkflowTry";
 import { ButtonLink, Container, JsonLd, Kicker } from "@/components/ui";
 import { auditRequests } from "@/content/audit";
 import { sampleAudit } from "@/content/sample-audit";
-import { bcleCaseStudy, bcleHero } from "@/content/bcle";
+import { bcleHero } from "@/content/bcle";
 import { faqs } from "@/content/faqs";
 import { costPatterns, departmentPitch, homeServicesIntro } from "@/content/home";
 import { auditCta, auditPath } from "@/content/nav";
 import { processSteps } from "@/content/process";
-import { cfoBrief, cfoResults } from "@/content/cfo-brief";
+import { cfoBrief } from "@/content/cfo-brief";
 import { services, starterImplementationSplit, starterOrRoadmap } from "@/content/services";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
@@ -136,6 +138,8 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <ResultsStrip />
+      <ToolsStrip />
       <BcleShopStrip />
       <AuditOffer />
       <DoanWorkflow />
@@ -289,37 +293,6 @@ export default function HomePage() {
             >
               The full sequence
             </Link>
-          </p>
-        </Container>
-      </section>
-
-      <section className="border-t border-line">
-        <Container className="py-16 sm:py-24">
-          <Kicker>BespokeQuote.furniture</Kicker>
-          <h2 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
-            <Link href={bcleCaseStudy.path} className="hover:text-oxblood">
-              BespokeQuote.furniture at BCLE Furniture
-            </Link>
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
-            In use since September 2026. Measured result. Before, a quote could take up to three days for review and quoting. Now the maximum turnaround is 24 hours.
-          </p>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">
-            {cfoResults.productivity}{" "}
-            <Link
-              href="/case-studies/fiberoptics-com-website-and-outreach"
-              className="font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
-            >
-              FiberOptics.com
-            </Link>
-            {" and "}
-            <Link
-              href="/case-studies/the-fiber-school-student-communications"
-              className="font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
-            >
-              The Fiber School
-            </Link>
-            .
           </p>
         </Container>
       </section>

@@ -1,12 +1,26 @@
 import { savingsMeasurement } from "@/content/sample-baseline";
 import { cfoTerms, services, starterOrRoadmap, typicalTimelines } from "@/content/services";
 import { bcleCaseStudy } from "@/content/bcle";
+import { site } from "@/content/site";
 
 /**
  * One-page brief for the person who signs. Prices and payment terms are
  * the published ones. Do not state how long the 25% fee runs.
+ * Do not mention a savings-share fee on this brief.
  */
 const toolPoints = cfoTerms.items.find((item) => item.title === "Tool subscriptions")?.points ?? [];
+
+/** Facts already published on the site, gathered for the person who signs. */
+export const cfoBeforeYouSign = {
+  title: "Before you sign, you get in writing",
+  points: [
+    "Written scope and acceptance criteria before work starts.",
+    "Estimated monthly tool costs with zero markup. You pay those costs directly to the providers.",
+    "Business-tier AI settings, with no model training on client data.",
+    `${site.holdingCompany} is the contracting counterparty.`,
+    "An audit now can be scoped into your 2027 budget.",
+  ],
+} as const;
 
 export const cfoResults = {
   sentence:
@@ -31,7 +45,7 @@ export function cfoBriefLede(now: Date): string {
 export const cfoBrief = {
   path: "/cfo-brief",
   pdfPath: "/cfo-brief.pdf",
-  updated: "2026-12-19",
+  updated: "2026-12-22",
   title: "A one-page brief for the CFO",
   description:
     "Published prices, the payment schedule, acceptance criteria, and how savings are measured.",
@@ -68,9 +82,10 @@ export const cfoBrief = {
       ),
     },
     {
-      title: "First-year cost illustration",
+      title: "Savings and payback",
       points: [
         "Illustration only, not a client result.",
+        "Enter the hours a task takes each week and the loaded hourly cost. The monthly saving from those figures flows into the first-year total and payback. You can also enter a monthly saving directly.",
         "The starter line uses the published starter range, $2,500–$7,500.",
         "The implementation line uses the published implementation price, from $10,000.",
         "An optional retainer uses the published retainer price, from $1,500 a month, and includes weekly improvement cycles.",
@@ -78,6 +93,10 @@ export const cfoBrief = {
         "Each first-year total adds that build, twelve months of the retainer when you include it, and twelve months of that tool line.",
         "Payback is the build price divided by the monthly saving minus the monthly retainer and the monthly tool cost.",
       ],
+    },
+    {
+      title: cfoBeforeYouSign.title,
+      points: [...cfoBeforeYouSign.points],
     },
     {
       title: "How savings are measured",

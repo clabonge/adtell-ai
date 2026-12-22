@@ -55,3 +55,25 @@ export const processBoundaries = [
   "Automate a process you have not described",
   "Publish your company as a client unless you ask us to",
 ];
+
+export const workingSessionNote =
+  "The free audit call is a working session with no slide deck.";
+
+export const fitChecklist = {
+  title: "Good fit, or wait for now",
+  lede: "A short check for owners deciding whether the free audit is useful right now.",
+  goodFitTitle: "Good fit",
+  waitTitle: "Wait for now",
+  goodFit: [
+    "You can name a task that still costs time or money.",
+    "Someone who knows the workflow can say what a good result looks like.",
+    "You can bring an example of the work, not a tour of every system.",
+    "Someone can decide what to do with the recommendation.",
+  ],
+  wait: [
+    "The process has not been described yet.",
+    "You want a platform sold first.",
+    "You want a savings dollar figure invented for the meeting.",
+    "The honest next step is to leave the work with a person.",
+  ],
+} as const;

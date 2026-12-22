@@ -26,7 +26,7 @@ export const counties: readonly CountyPage[] = [
     lede: "We are based in Bucks County, so the free AI audit can be at your building. A workshop can be there too, for a team about to live with a new workflow or already using AI tools. Video is the other option when a drive wastes the hour.",
     onSiteTitle: "The audit comes to you",
     onSite:
-      "In Bucks County the first session is at your office, your shop, or your plant. We do not publish a street address, and you do not come to an office of ours. We come to the room where the work happens, or we meet on video. A workshop can be on-site with the people who will use the system, including a team already using AI tools.",
+      "In Bucks County the first session is at your office, your shop, or your plant. We come to the room where the work happens, so you stay with the people and the task. You do not need to come to an office of ours. Video is there when a drive would waste the hour. A workshop can be on-site with the people who will use the system, including a team already using AI tools.",
     workTitle: "Bring the task a person still repeats",
     work: "Bring a reply, a schedule, a follow-up, or a note that gets retyped. We do not arrive with a software shortlist. If the honest recommendation is to wait, that is what you get. A workshop can also stand on its own for a team already using AI tools without a shared standard.",
   },

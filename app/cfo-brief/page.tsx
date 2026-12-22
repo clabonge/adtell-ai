@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { CfoBriefDate } from "@/components/CfoBriefDate";
-import { FirstYearCost } from "@/components/FirstYearCost";
 import { PrintBrief } from "@/components/PrintBrief";
+import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { Container, PageHero } from "@/components/ui";
-import { cfoBrief, cfoResults } from "@/content/cfo-brief";
+import { cfoBeforeYouSign, cfoBrief, cfoResults } from "@/content/cfo-brief";
 import { sampleBaseline } from "@/content/sample-baseline";
 import { auditCta, auditPath } from "@/content/nav";
 import { bookingLinkLabel, bookingUrl, briefBookingUrl, briefContactLine } from "@/lib/booking";
@@ -66,16 +66,26 @@ export default function CfoBriefPage() {
           {cfoBrief.sections.map((section) => (
             <section key={section.title} className="mt-10">
               <h2 className="font-serif text-3xl tracking-tight">{section.title}</h2>
-              {section.title === "First-year cost illustration" ? (
+              {section.title === "Savings and payback" ? (
                 <div className="print:hidden">
-                  <FirstYearCost />
+                  <SavingsCalculator includeSavingsShare={false} framed={false} />
                 </div>
               ) : null}
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
-                {section.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              {section.title === cfoBeforeYouSign.title ? (
+                <ul className="mt-4 grid gap-3">
+                  {section.points.map((point) => (
+                    <li key={point} className="border border-line p-4 text-base leading-relaxed text-quiet">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
+                  {section.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
               {section.title === "Results so far" ? (
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
                   {cfoResults.studies.map((study) => (

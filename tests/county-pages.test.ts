@@ -49,7 +49,7 @@ describe("county pages", () => {
       const entry = sitemap().find(
         (item) => item.url === new URL(countyPath(county), site.url).toString(),
       );
-      assert.equal(entry?.lastModified, "2026-12-19");
+      assert.equal(entry?.lastModified, "2026-12-22");
     }
 
     const bucks = counties.find((county) => county.slug === "bucks-county-pa");
@@ -64,6 +64,9 @@ describe("county pages", () => {
     assert.match(lehighCopy, /based in Bucks County, and we come to you/);
     assert.equal(lehighCopy.includes("valley office"), false);
     assert.equal(lehighCopy.includes("street address"), false);
+    const bucksCopy = [bucks.lede, bucks.onSite, bucks.work].join(" ");
+    assert.equal(bucksCopy.includes("street address"), false);
+    assert.match(bucksCopy, /We come to the room where the work happens/);
     assert.equal(lehighCopy.includes("person retypes"), false);
   });
 });

@@ -27,7 +27,13 @@ function optionalAmount(value: string): number | null {
   return amount;
 }
 
-export function SavingsCalculator() {
+export function SavingsCalculator({
+  includeSavingsShare = true,
+  framed = true,
+}: {
+  includeSavingsShare?: boolean;
+  framed?: boolean;
+}) {
   const hoursId = useId();
   const costId = useId();
   const shareId = useId();
@@ -64,21 +70,16 @@ export function SavingsCalculator() {
       ? null
       : illustrateFirstYear(includeRetainer, monthlyTools, monthlySaving);
 
-  return (
-    <section id="savings-calculator" className="scroll-mt-28 border-t border-line">
-      <Container className="py-16 sm:py-24">
-        <Kicker>Illustration</Kicker>
-        <h2 className="mt-4 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
-          Savings and payback.
-        </h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-quiet">
-          Enter the hours a task takes each week and the loaded hourly cost. The monthly saving
-          from those figures flows into the first-year total and payback. You can also enter a
-          monthly saving directly. The figures below are an illustration of the annual cost, a
-          25% savings-share fee, first-year cost, and months to pay back a starter workflow at{" "}
-          {formatDollarRange(STARTER_LOW, STARTER_HIGH)} or an implementation from $10,000. Not a
-          client result.
-        </p>
+  const lede = includeSavingsShare
+    ? `Enter the hours a task takes each week and the loaded hourly cost. The monthly saving from those figures flows into the first-year total and payback. You can also enter a monthly saving directly. The figures below are an illustration of the annual cost, a 25% savings-share fee, first-year cost, and months to pay back a starter workflow at ${formatDollarRange(STARTER_LOW, STARTER_HIGH)} or an implementation from $10,000. Not a client result.`
+    : `Enter the hours a task takes each week and the loaded hourly cost. The monthly saving from those figures flows into the first-year total and payback. You can also enter a monthly saving directly. The figures below are an illustration of the annual cost, first-year cost, and months to pay back a starter workflow at ${formatDollarRange(STARTER_LOW, STARTER_HIGH)} or an implementation from $10,000. Not a client result.`;
+  const close = includeSavingsShare
+    ? "This treats the annual cost of the task as the measured savings unless you enter a monthly saving. The fee is 25% of the illustrated annual saving. Payback is the build price divided by the monthly saving minus the monthly retainer and the monthly tool cost. Illustration only, not a client result. The baseline, the savings, and the price are set in writing after the audit."
+    : "This treats the annual cost of the task as the measured savings unless you enter a monthly saving. Payback is the build price divided by the monthly saving minus the monthly retainer and the monthly tool cost. Illustration only, not a client result. The baseline, the savings, and the price are set in writing after the audit.";
+
+  const worksheet = (
+    <>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-quiet">{lede}</p>
         <p id={noteId} className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-oxblood">
           Illustration, not a promise.
         </p>
@@ -231,10 +232,12 @@ export function SavingsCalculator() {
                     {formatDollars(task.annualCost)}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-sm font-semibold">Illustrative 25% savings-share fee</dt>
-                  <dd className="mt-1 font-serif text-3xl tracking-tight">{formatDollars(task.fee)}</dd>
-                </div>
+                {includeSavingsShare ? (
+                  <div>
+                    <dt className="text-sm font-semibold">Illustrative 25% savings-share fee</dt>
+                    <dd className="mt-1 font-serif text-3xl tracking-tight">{formatDollars(task.fee)}</dd>
+                  </div>
+                ) : null}
                 <div>
                   <dt className="text-sm font-semibold">Monthly saving from those hours</dt>
                   <dd className="mt-1 font-serif text-3xl tracking-tight">
@@ -299,11 +302,7 @@ export function SavingsCalculator() {
           </div>
         </form>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-quiet">
-          This treats the annual cost of the task as the measured savings unless you enter a
-          monthly saving. The fee is 25% of the illustrated annual saving. Payback is the build
-          price divided by the monthly saving minus the monthly retainer and the monthly tool
-          cost. Illustration only, not a client result. The baseline, the savings, and the price
-          are set in writing after the audit.{" "}
+          {close}{" "}
           <Link
             href={sampleBaseline.path}
             className="font-semibold text-oxblood underline underline-offset-4"
@@ -312,9 +311,24 @@ export function SavingsCalculator() {
           </Link>
           . {sampleBaseline.fictionalLabel}
         </p>
-        <p className="mt-8">
-          <ButtonLink href={auditPath}>{auditCta}</ButtonLink>
-        </p>
+        {framed ? (
+          <p className="mt-8">
+            <ButtonLink href={auditPath}>{auditCta}</ButtonLink>
+          </p>
+        ) : null}
+    </>
+  );
+
+  if (!framed) return worksheet;
+
+  return (
+    <section id="savings-calculator" className="scroll-mt-28 border-t border-line">
+      <Container className="py-16 sm:py-24">
+        <Kicker>Illustration</Kicker>
+        <h2 className="mt-4 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
+          Savings and payback.
+        </h2>
+        {worksheet}
       </Container>
     </section>
   );

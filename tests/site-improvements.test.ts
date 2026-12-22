@@ -32,7 +32,8 @@ describe("approved site improvements", () => {
     assert.equal(html.includes("From $10,000"), true);
     assert.equal(html.includes("From $1,500/mo"), true);
     assert.equal(/\bour own company\b|\bour own shop\b/i.test(html), false);
-    assert.equal(/hubspot/i.test(html), false);
+    assert.match(html, /HubSpot/);
+    assert.equal(/HubSpot[\s\S]{0,80}(Adtell|The Fiber School)/.test(html), false);
     assert.equal(/\btha\b/i.test(html), false);
     assert.equal(html.includes("\u2014"), false);
 
