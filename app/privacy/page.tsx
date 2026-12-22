@@ -1,6 +1,6 @@
 import { AuditBand } from "@/components/AuditBand";
 import { Container, PageHero } from "@/components/ui";
-import { legalReview, legalUpdated } from "@/content/legal";
+import { privacyReview, privacyUpdated } from "@/content/legal";
 import { auditCta, auditPath } from "@/content/nav";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -24,12 +24,13 @@ export default function PrivacyPage() {
       />
       <section>
         <Container className="max-w-3xl py-14 sm:py-20">
-          <p className="text-sm text-quiet">{legalReview}</p>
+          <p className="text-sm text-quiet">{privacyReview}</p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">What the form collects</h2>
           <p className="mt-4 text-lg leading-relaxed text-quiet">
-            The form asks for your name, email, company, and a description of the work. Industry
-            and company size are optional. If your browser sends them, we also store the page address, the referring
-            page, and the campaign parameters on the link you used.
+            The form asks for your name, email, company, and a description of the work that costs
+            the most time or money. Industry, company size, a phone number, what you are interested
+            in, and how you heard about us are optional. If your browser sends them, we also store
+            the page address, the referring page, and the campaign parameters on the link you used.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-quiet">
             A hidden field is there to catch automated submissions. If that field is filled in, we
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
-          <p className="mt-10 text-sm text-quiet">Last updated {legalUpdated}.</p>
+          <p className="mt-10 text-sm text-quiet">Last updated {privacyUpdated}.</p>
         </Container>
       </section>
       <AuditBand />

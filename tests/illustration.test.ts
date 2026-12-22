@@ -7,6 +7,7 @@ import {
   formatPayback,
   formatPaybackRange,
   illustrateFirstYear,
+  paybackFallback,
   illustrationOnlyLabel,
   RETAINER_MONTHLY,
   STARTER_HIGH,
@@ -83,6 +84,16 @@ describe("task illustration", () => {
       "6.3\u201318.8 months",
     );
     assert.equal(illustrateFirstYear(false, -1, 0), null);
+
+    const covered = illustrateTask(5, 40);
+    assert.ok(covered);
+    assert.equal(covered.monthlySaving, 866.67);
+    const noNet = illustrateFirstYear(true, 0, covered.monthlySaving);
+    assert.ok(noNet);
+    assert.equal(noNet.paybackMonths, null);
+    assert.equal(noNet.starterPaybackMonths, null);
+    assert.equal(paybackFallback(covered.monthlySaving), "No payback at these assumptions");
+    assert.equal(paybackFallback(0), "Enter a monthly saving");
   });
 
   it("labels a payback under one month without a zero", () => {

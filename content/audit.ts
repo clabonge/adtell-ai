@@ -8,6 +8,9 @@ export const companySizes = [
 
 export type CompanySize = (typeof companySizes)[number]["value"];
 
+export const founderCallNote =
+  "You'll speak directly with Chris LaBonge, Founder and President.";
+
 export const auditOffer = {
   title: "What the free audit gives you",
   points: [

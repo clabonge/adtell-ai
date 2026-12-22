@@ -45,7 +45,7 @@ export function ResultsStrip() {
                 href={fiberSchool.path}
                 className="font-semibold text-oxblood underline underline-offset-4"
               >
-                Read the {fiberSchool.name} case study
+                Read the Fiber School case study
               </Link>
             </p>
           </li>

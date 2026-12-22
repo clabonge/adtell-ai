@@ -92,6 +92,15 @@ export default async function IndustryPage(props: PageProps<"/who-we-help/[slug]
                       Read the case study
                     </Link>
                   </p>
+                ) : "page" in business && business.page && business.page !== path ? (
+                  <p className="mt-3">
+                    <Link
+                      href={business.page}
+                      className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
+                    >
+                      Hospitality and events
+                    </Link>
+                  </p>
                 ) : null}
               </li>
             ))}

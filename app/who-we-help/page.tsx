@@ -3,6 +3,8 @@ import { AuditBand } from "@/components/AuditBand";
 import { Container, PageHero } from "@/components/ui";
 import { industries, industryPath, whoWeHelp } from "@/content/industries";
 import { auditCta, auditPath } from "@/content/nav";
+import { sampleAudit } from "@/content/sample-audit";
+import { bespokeQuoteDemo } from "@/content/bespokequote-demo";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -42,6 +44,31 @@ export default function WhoWeHelpPage() {
                 </article>
               </li>
             ))}
+          </ul>
+          <h2 className="mt-14 font-serif text-3xl tracking-tight">See the work</h2>
+          <ul className="mt-6 grid gap-3 text-base leading-relaxed text-quiet">
+            <li>
+              <Link href="/case-studies" className="font-semibold text-oxblood underline underline-offset-4">
+                Case studies
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={sampleAudit.path}
+                className="font-semibold text-oxblood underline underline-offset-4"
+              >
+                Example one-page audit
+              </Link>
+              . {sampleAudit.label}. It uses a fictional business.
+            </li>
+            <li>
+              <Link
+                href={bespokeQuoteDemo.path}
+                className="font-semibold text-oxblood underline underline-offset-4"
+              >
+                BespokeQuote screen recording
+              </Link>
+            </li>
           </ul>
         </Container>
       </section>

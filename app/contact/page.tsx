@@ -3,7 +3,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { WhatHappensNext } from "@/components/WhatHappensNext";
 import Link from "next/link";
 import { Container, PageHero } from "@/components/ui";
-import { auditOffer } from "@/content/audit";
+import { auditOffer, founderCallNote } from "@/content/audit";
+import { workingSessionNote } from "@/content/process";
 import { sampleAudit } from "@/content/sample-audit";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -45,9 +46,15 @@ export default function ContactPage(props: {
       />
       <section id="audit-request" className="scroll-mt-24">
         <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)]">
-          <Suspense fallback={<ContactForm />}>
-            <PrefilledContactForm searchParams={props.searchParams} />
-          </Suspense>
+          <div>
+            <p className="text-lg leading-relaxed text-ivory">{founderCallNote}</p>
+            <p className="mt-3 text-base leading-relaxed text-quiet">{workingSessionNote}</p>
+            <div className="mt-6">
+              <Suspense fallback={<ContactForm />}>
+                <PrefilledContactForm searchParams={props.searchParams} />
+              </Suspense>
+            </div>
+          </div>
           <div>
             <WhatHappensNext />
             <h2 className="mt-12 font-serif text-3xl tracking-tight">Write directly</h2>

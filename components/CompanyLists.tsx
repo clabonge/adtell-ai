@@ -6,6 +6,10 @@ function caseStudyPath(business: (typeof site.implementations)[number]): string 
   return "study" in business ? business.study : undefined;
 }
 
+function relatedPath(business: (typeof site.implementations)[number]): string | undefined {
+  return "page" in business ? business.page : undefined;
+}
+
 function ImplementationItems({
   items,
 }: {
@@ -15,6 +19,7 @@ function ImplementationItems({
     <ul className="grid gap-10">
       {items.map((business) => {
         const study = caseStudyPath(business);
+        const related = relatedPath(business);
         return (
           <li key={business.name}>
             <h3 className="font-serif text-2xl tracking-tight text-ivory">{business.name}</h3>
@@ -29,6 +34,15 @@ function ImplementationItems({
                   className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
                 >
                   Read the case study
+                </Link>
+              </p>
+            ) : related ? (
+              <p className="mt-3">
+                <Link
+                  href={related}
+                  className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
+                >
+                  Hospitality and events
                 </Link>
               </p>
             ) : null}

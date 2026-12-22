@@ -10,7 +10,7 @@ function lastModifiedFor(path: string): string {
   if (path === sampleAudit.path) return sampleAudit.updated;
   if (path === sampleBaseline.path) return sampleBaseline.updated;
   if (path === bespokeQuoteDemo.path) return bespokeQuoteDemo.updated;
-  if (path === "/security") return "2026-10-23";
+  if (path === "/security") return "2026-12-22";
   const key = (path || "/") as keyof typeof site.pageUpdated;
   if (key in site.pageUpdated) return site.pageUpdated[key];
   return site.updated;
@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const countyPages: MetadataRoute.Sitemap = countyPaths.map((path) => ({
     url: new URL(path, site.url).toString(),
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-22",
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

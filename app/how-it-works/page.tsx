@@ -2,11 +2,13 @@ import Link from "next/link";
 import { AuditBand } from "@/components/AuditBand";
 import { Container, PageHero } from "@/components/ui";
 import {
+  fitChecklist,
   processBoundaries,
   dataHandling,
   processIntro,
   processNeeds,
   processSteps,
+  workingSessionNote,
 } from "@/content/process";
 import { auditCta, auditPath } from "@/content/nav";
 import { sampleAudit } from "@/content/sample-audit";
@@ -29,14 +31,17 @@ export default function HowItWorksPage() {
         crumbs={[{ name: "How it works", path: "/how-it-works" }]}
         cta={{ href: auditPath, label: auditCta }}
         after={
-          <p className="mt-4">
-            <Link
-              href={sampleAudit.path}
-              className="text-sm font-semibold text-oxblood underline underline-offset-4"
-            >
-              See an example one-page audit
-            </Link>
-          </p>
+          <>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">{workingSessionNote}</p>
+            <p className="mt-4">
+              <Link
+                href={sampleAudit.path}
+                className="text-sm font-semibold text-oxblood underline underline-offset-4"
+              >
+                See an example one-page audit
+              </Link>
+            </p>
+          </>
         }
       />
       <section>
@@ -62,6 +67,30 @@ export default function HowItWorksPage() {
               The savings share
             </Link>
           </p>
+        </Container>
+      </section>
+      <section className="border-t border-line">
+        <Container className="py-14 sm:py-20">
+          <h2 className="font-serif text-3xl tracking-tight">{fitChecklist.title}</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-quiet">{fitChecklist.lede}</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <article className="border border-line p-6">
+              <h3 className="font-serif text-2xl tracking-tight">{fitChecklist.goodFitTitle}</h3>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
+                {fitChecklist.goodFit.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article className="border border-line p-6">
+              <h3 className="font-serif text-2xl tracking-tight">{fitChecklist.waitTitle}</h3>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
+                {fitChecklist.wait.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
         </Container>
       </section>
       <section className="border-t border-line">

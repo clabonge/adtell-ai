@@ -13,8 +13,9 @@ describe("security page", () => {
     const joined = `${securityPage.lede} ${copy}`;
     assert.match(joined, /least access/);
     assert.match(joined, /Accounts stay yours/);
-    assert.match(joined, /OpenAI/);
     assert.match(joined, /named in the written agreement/);
+    assert.equal(/try-it preview/i.test(joined), false);
+    assert.equal(/OpenAI/.test(joined), false);
     assert.match(joined, /delete that material or return it/);
     assert.match(joined, /remove our access when the engagement ends/);
     assert.match(joined, /NDA is available on request/);

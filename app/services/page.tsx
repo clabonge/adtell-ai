@@ -4,6 +4,7 @@ import { AuditOffer, AuditRequest } from "@/components/AuditConversion";
 import { FaqList } from "@/components/FaqList";
 import { ResultsStrip } from "@/components/ResultsStrip";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
+import { ToolsStrip } from "@/components/ToolsStrip";
 import { SavingsShare } from "@/components/SavingsShare";
 import { Container, JsonLd, Kicker, PageHero } from "@/components/ui";
 import { auditRequests } from "@/content/audit";
@@ -44,6 +45,7 @@ export default function ServicesPage() {
         </Container>
       </section>
       <ResultsStrip />
+      <ToolsStrip />
       <section>
         <Container className="py-4 sm:py-8">
           {services.map((service) => (

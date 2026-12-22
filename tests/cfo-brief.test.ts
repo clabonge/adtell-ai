@@ -30,6 +30,16 @@ describe("cfo brief", () => {
     assert.match(copy, /We do not mark up tool costs/);
     assert.match(copy, /The audit writes the baseline down/);
     assert.match(copy, /Illustration only, not a client result/);
+    assert.match(copy, /Hours a task takes each week|hours a task takes each week/);
+    assert.match(copy, /Before you sign, you get in writing/);
+    assert.match(copy, /Written scope and acceptance criteria before work starts/);
+    assert.match(copy, /zero markup/);
+    assert.match(copy, /Business-tier AI settings/);
+    assert.match(copy, /Adtell Inc\. is the contracting counterparty/);
+    assert.match(copy, /scoped into your 2027 budget/);
+    assert.equal(/savings-share/i.test(copy), false);
+    assert.equal(/25% of the measured savings/i.test(copy), false);
+    assert.equal(/insurance/i.test(copy), false);
     assert.match(copy, /from \$10,000/);
     assert.match(copy, /from \$1,500 a month/);
     assert.match(copy, /owns the accounts/);
@@ -79,6 +89,9 @@ describe("cfo brief", () => {
     assert.match(pdf, /50% at signing/);
     assert.match(pdf, /baseline/);
     assert.match(pdf, /Illustration only, not a client result/);
+    assert.match(pdf, /Before you sign, you get in writing/);
+    assert.match(pdf, /Adtell Inc/);
+    assert.equal(/savings-share/i.test(pdf), false);
     assert.match(pdf, /owns the accounts/);
     assert.equal(pdf.toLowerCase().includes("cap of"), false);
   });

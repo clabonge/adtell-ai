@@ -4,7 +4,7 @@
  */
 export const securityPage = {
   path: "/security",
-  updated: "2026-10-23",
+  updated: "2026-12-22",
   title: "Security",
   description:
     "The access we ask for, which AI providers may process data, how long we keep it, and how we remove access at the end.",
@@ -20,8 +20,7 @@ export const securityPage = {
     {
       title: "AI providers that may process data",
       paragraphs: [
-        "The try-it preview on this site sends the industry and the description of the work you type to OpenAI. The preview is optional. Leave it unused and nothing is sent.",
-        "On a paid project, any other AI provider that may process your data is chosen for that project and named in the written agreement. We do not add a provider in silence.",
+        "On a paid project, any AI provider that may process your data is chosen for that project and named in the written agreement. We do not add a provider in silence.",
       ],
     },
     {
