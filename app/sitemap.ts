@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const countyPages: MetadataRoute.Sitemap = countyPaths.map((path) => ({
     url: new URL(path, site.url).toString(),
-    lastModified: "2026-12-22",
+    lastModified: path === "/ai-consulting/bucks-county-pa" ? "2026-12-23" : "2026-12-22",
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { BusinessFacts } from "@/components/BusinessFacts";
+import { industries, industryPath } from "@/content/industries";
 import { highlightedImplementations, implementationLine, site } from "@/content/site";
+
+function industryLinkLabel(path: string): string {
+  return industries.find((industry) => industryPath(industry) === path)?.name ?? path;
+}
 
 function caseStudyPath(business: (typeof site.implementations)[number]): string | undefined {
   return "study" in business ? business.study : undefined;
@@ -42,7 +47,7 @@ function ImplementationItems({
                   href={related}
                   className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
                 >
-                  Hospitality and events
+                  {industryLinkLabel(related)}
                 </Link>
               </p>
             ) : null}

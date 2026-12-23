@@ -4,11 +4,12 @@
  */
 export const sampleAudit = {
   path: "/sample-audit",
+  pdfPath: "/sample-audit.pdf",
   label: "Example only",
   title: "Example of the one-page audit list",
   description:
     "An example of the written one-page ranked list from the free AI savings audit. Linden Events is a fictional business. Example only. Not a client result.",
-  updated: "2026-12-19",
+  updated: "2026-12-23",
   kicker: "Example only",
   heading: "What the one-page list looks like.",
   lede: "This is an example of the written list a prospect gets after the free audit. Linden Events is fictional. This is not a client, not a quote, and not a result.",

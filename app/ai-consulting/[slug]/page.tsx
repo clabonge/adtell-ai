@@ -52,7 +52,7 @@ export default async function CountyPage(props: PageProps<"/ai-consulting/[slug]
           <h2 className="mt-12 font-serif text-3xl tracking-tight">Businesses we have helped</h2>
           {county.slug === "bucks-county-pa" ? (
             <p className="mt-4 text-lg leading-relaxed text-quiet">
-              We helped Doan Distillery and Trolley Barn Public Market in Quakertown.
+              We helped Doan Distillery, Trolley Barn Public Market, and BCLE Furniture in Quakertown.
             </p>
           ) : null}
           <div className="mt-8">

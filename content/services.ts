@@ -201,13 +201,15 @@ export const services: Service[] = [
     priceDetail:
       "Priced for the group and the work. There is no published flat rate.",
     summary:
-      "Practical workshops for the people who will use the systems. How to work with an agent, where it fails, and how a person stays in charge of the outcome.",
+      "Practical workshops for the people who will use the systems. How to work with an agent, where it fails, and how a person stays in charge of the outcome. A workshop is for a team about to live with a new workflow, or a team already using AI tools without a shared standard. It can follow a build, or stand on its own. Sessions can be on-site with the people who will use the system, across Bucks, Montgomery and the Lehigh Valley, or by video.",
     audience:
       "Teams that are about to live with a new workflow, or that are already using AI tools without a shared standard.",
     includes: [
       "Sessions built around your actual workflows, not a generic tour of features",
       "Exercises on the tools the team will use",
       "A short playbook managers can reuse after we leave",
+      "On-site with the people who will use the system, or by video",
+      "A session that can stand on its own for a team already using AI tools without a shared standard",
     ],
     delivery: {
       deliverables: [

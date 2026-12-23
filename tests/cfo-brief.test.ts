@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { cfoBrief, cfoBriefLede } from "../content/cfo-brief";
+import { cfoBrief, cfoBriefLede, withoutRetainer } from "../content/cfo-brief";
 import { services } from "../content/services";
 import { cfoBriefPdf } from "../lib/cfo-brief-pdf";
 import { pdfText } from "../lib/simple-pdf";
@@ -45,6 +45,9 @@ describe("cfo brief", () => {
     assert.match(copy, /owns the accounts/);
     assert.match(copy, /Tools are in your own name/);
     assert.match(copy, /We remove our access when the engagement ends/);
+    assert.match(copy, new RegExp(withoutRetainer.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(copy, /keep working without a retainer/);
+    assert.match(copy, /Occasional updates can be scoped as needed/);
     const now = new Date();
     const month = now.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
     assert.match(copy, new RegExp(`Prices and terms current as of ${month} ${now.getUTCFullYear()}`));
@@ -93,6 +96,8 @@ describe("cfo brief", () => {
     assert.match(pdf, /Adtell Inc/);
     assert.equal(/savings-share/i.test(pdf), false);
     assert.match(pdf, /owns the accounts/);
+    assert.match(pdf, /What happens without a retainer/);
+    assert.match(pdf, /keep working without a retainer/);
     assert.equal(pdf.toLowerCase().includes("cap of"), false);
   });
 });

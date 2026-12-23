@@ -16,9 +16,7 @@ export function normalizeShareTitle(raw: string): string {
 }
 
 export function industryPageTopic(industry: Industry): string {
-  return industry.slug === "manufacturing-and-furniture"
-    ? "AI quoting for millwork shops, by video"
-    : industry.name;
+  return industry.name;
 }
 
 /**

@@ -21,8 +21,8 @@ describe("sitemap dates", () => {
     assert.equal(modified("/"), "2026-12-22");
     assert.equal(modified("/how-it-works"), "2026-12-22");
     assert.equal(modified("/about"), "2026-12-22");
-    assert.equal(modified("/services"), "2026-12-22");
-    assert.equal(modified("/cfo-brief"), "2026-12-22");
+    assert.equal(modified("/services"), "2026-12-23");
+    assert.equal(modified("/cfo-brief"), "2026-12-23");
     assert.equal(modified("/contact"), site.pageUpdated["/contact"]);
     assert.equal(modified(sampleAudit.path), sampleAudit.updated);
     assert.equal(bespokeQuoteDemo.updated, "2026-12-19");
@@ -39,9 +39,10 @@ describe("sitemap dates", () => {
     assert.ok(doan);
     assert.equal(doan.date, "2026-10-21");
     assert.equal(modified(`/case-studies/${doan.slug}`), "2026-12-13");
-    assert.equal(modified("/case-studies"), "2026-12-22");
+    assert.equal(modified("/case-studies"), "2026-12-23");
     assert.equal(modified("/case-studies/bcle-furniture-bespokequote"), "2026-12-19");
-    assert.equal(modified("/who-we-help/manufacturing-and-furniture"), "2026-12-19");
+    assert.equal(modified("/who-we-help/manufacturing-and-furniture"), "2026-12-23");
+    assert.equal(modified("/terms"), "2026-12-23");
     assert.equal(
       entries.some((item) => item.url.includes("running-our-companies-on-ai-agents")),
       false,
