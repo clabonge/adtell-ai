@@ -24,6 +24,7 @@ import {
   sendAuditWebhook,
 } from "../lib/deliver-audit";
 import { getPosts } from "../lib/posts";
+import { sampleAuditPdf } from "../lib/sample-audit-pdf";
 import { sampleBaselinePdf } from "../lib/sample-baseline-pdf";
 import { pdfText } from "../lib/simple-pdf";
 import {
@@ -213,6 +214,7 @@ describe("personal phone number", () => {
     rendered.set("sitemap", JSON.stringify(sitemap()));
     rendered.set("robots", JSON.stringify(robots()));
     rendered.set("cfo pdf", pdfText(cfoBriefPdf()));
+    rendered.set("sample audit pdf", pdfText(sampleAuditPdf()));
     rendered.set("baseline pdf", pdfText(sampleBaselinePdf()));
     rendered.set("owner email", ownerAuditText(submission));
     rendered.set("confirmation email", prospectConfirmationText(submission));
@@ -225,6 +227,7 @@ describe("personal phone number", () => {
     rendered.set("confirmation email with booking", prospectConfirmationText(submission));
     rendered.set("owner email with booking", ownerAuditText(submission));
     rendered.set("cfo pdf with booking", pdfText(cfoBriefPdf()));
+    rendered.set("sample audit pdf with booking", pdfText(sampleAuditPdf()));
     rendered.set("baseline pdf with booking", pdfText(sampleBaselinePdf()));
     rendered.set("contact line with booking", publicContactLine());
     assert.match(prospectConfirmationText(submission), /Pick a time: https:\/\/cal\.example\/audit/);

@@ -49,7 +49,10 @@ describe("county pages", () => {
       const entry = sitemap().find(
         (item) => item.url === new URL(countyPath(county), site.url).toString(),
       );
-      assert.equal(entry?.lastModified, "2026-12-22");
+      assert.equal(
+        entry?.lastModified,
+        county.slug === "bucks-county-pa" ? "2026-12-23" : "2026-12-22",
+      );
     }
 
     const bucks = counties.find((county) => county.slug === "bucks-county-pa");

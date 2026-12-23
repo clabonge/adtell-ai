@@ -1,4 +1,4 @@
-import { cfoBrief, cfoBriefLede, cfoResults } from "@/content/cfo-brief";
+import { cfoBrief, cfoBriefLede, cfoResults, withoutRetainer } from "@/content/cfo-brief";
 import { briefContactLine } from "@/lib/booking";
 import { site } from "@/content/site";
 import { type PdfBlock, renderPdf } from "@/lib/simple-pdf";
@@ -20,8 +20,12 @@ export function cfoBriefBlocks(now = new Date()): PdfBlock[] {
   }
   for (const section of cfoBrief.sections) {
     blocks.push({ kind: "gap" }, { kind: "heading", text: section.title });
-    for (const point of section.points) {
-      blocks.push({ kind: "bullet", text: point });
+    if (section.title === withoutRetainer.title) {
+      blocks.push({ kind: "body", text: withoutRetainer.note });
+    } else {
+      for (const point of section.points) {
+        blocks.push({ kind: "bullet", text: point });
+      }
     }
     if (section.title === "Results so far") {
       for (const study of cfoResults.studies) {

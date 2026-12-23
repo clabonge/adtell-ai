@@ -35,12 +35,9 @@ export async function generateMetadata(props: PageProps<"/who-we-help/[slug]">) 
   const { slug } = await props.params;
   const industry = getIndustry(slug);
   if (!industry) return { title: whoWeHelp.title };
-  const furniture = industry.slug === "manufacturing-and-furniture";
   return pageMetadata({
     title: industryPageTopic(industry),
-    description: furniture
-      ? "We build systems like this for shops anywhere, working by video."
-      : industry.description,
+    description: industry.description,
     path: industryPath(industry),
   });
 }
@@ -98,7 +95,8 @@ export default async function IndustryPage(props: PageProps<"/who-we-help/[slug]
                       href={business.page}
                       className="text-sm font-semibold text-oxblood underline decoration-oxblood/40 underline-offset-4"
                     >
-                      Hospitality and events
+                      {industries.find((item) => industryPath(item) === business.page)?.name ??
+                        business.page}
                     </Link>
                   </p>
                 ) : null}

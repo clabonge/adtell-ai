@@ -10,7 +10,7 @@ import { Container, JsonLd, Kicker, PageHero } from "@/components/ui";
 import { auditRequests } from "@/content/audit";
 import { sampleAudit } from "@/content/sample-audit";
 import { servicesFaqs, servicesFaqJsonText } from "@/content/services-faq";
-import { cfoBrief } from "@/content/cfo-brief";
+import { cfoBrief, withoutRetainer } from "@/content/cfo-brief";
 import { cfoTerms, services, servicesIntro, starterImplementationSplit } from "@/content/services";
 import { auditCta, auditPath } from "@/content/nav";
 import { pageMetadata } from "@/lib/seo";
@@ -86,6 +86,12 @@ export default function ServicesPage() {
                       {service.delivery.timeline}
                     </p>
                   </>
+                ) : null}
+                {service.slug === "monthly-retainer" ? (
+                  <p className="mt-6 text-base leading-relaxed text-quiet">
+                    <span className="font-semibold text-ivory">{withoutRetainer.title} </span>
+                    {withoutRetainer.note}
+                  </p>
                 ) : null}
                 {service.slug === "free-ai-savings-audit" ? (
                   <p className="mt-6 text-base leading-relaxed text-quiet">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container, PageHero } from "@/components/ui";
 import { auditOffer, founderCallNote } from "@/content/audit";
 import { workingSessionNote } from "@/content/process";
+import { securityPage } from "@/content/security";
 import { sampleAudit } from "@/content/sample-audit";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -49,6 +50,12 @@ export default function ContactPage(props: {
           <div>
             <p className="text-lg leading-relaxed text-ivory">{founderCallNote}</p>
             <p className="mt-3 text-base leading-relaxed text-quiet">{workingSessionNote}</p>
+            <p className="mt-3 text-base leading-relaxed text-quiet">
+              {securityPage.sections.find((section) => section.title === "NDA")?.paragraphs[0]}{" "}
+              <Link href={securityPage.path} className="font-semibold text-oxblood underline underline-offset-4">
+                Security
+              </Link>
+            </p>
             <div className="mt-6">
               <Suspense fallback={<ContactForm />}>
                 <PrefilledContactForm searchParams={props.searchParams} />

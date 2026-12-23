@@ -472,6 +472,13 @@ export function ContactForm({
           Privacy
         </Link>
       </p>
+      <p className="mt-3 text-sm leading-relaxed text-quiet-ink">
+        An NDA is available on request. Email {site.email} and ask for one before the conversation
+        if you want it in place first.{" "}
+        <Link href="/security" className="font-semibold text-oxblood-ink underline underline-offset-4">
+          Security
+        </Link>
+      </p>
     </form>
   );
 }

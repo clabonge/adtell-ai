@@ -20,7 +20,7 @@ export function documentTitle(topic: string, path: string): string {
   if (path === "/" || path === "") {
     return "AI consulting in Bucks, Montgomery and the Lehigh Valley | Adtell.ai";
   }
-  if (path === "/demo/bespokequote" || path === "/who-we-help/manufacturing-and-furniture") {
+  if (path === "/demo/bespokequote") {
     return `${topic} | ${site.name}`;
   }
   if (path === "/who-we-help" || path.startsWith("/who-we-help/")) {

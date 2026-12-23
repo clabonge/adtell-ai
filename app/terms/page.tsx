@@ -27,9 +27,10 @@ export default function TermsPage() {
           <p className="text-sm text-quiet">{legalReview}</p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">The site</h2>
           <p className="mt-4 text-lg leading-relaxed text-quiet">
-            {site.name} publishes this site to describe the firm and to take audit requests. You
-            may read the pages and send a request. Please do not send secrets, customer lists, or
-            passwords through the form.
+            {site.holdingCompany} operates this site and the {site.name} firm. {site.name} publishes
+            this site to describe the firm and to take audit requests. You may read the pages and
+            send a request. Please do not send secrets, customer lists, or passwords through the
+            form.
           </p>
           <h2 className="mt-10 font-serif text-3xl tracking-tight">No engagement yet</h2>
           <p className="mt-4 text-lg leading-relaxed text-quiet">

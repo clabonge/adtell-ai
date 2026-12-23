@@ -15,6 +15,8 @@ const linked = [
 
 const unlinked = ["CapoVino", "Trolley Barn Public Market", "Ivers Property Management"] as const;
 const capoVinoPath = "/who-we-help/hospitality-and-events";
+const trolleyPath = "/who-we-help/public-markets-and-retail";
+const iversPath = "/who-we-help/property-management";
 
 function studyPath(name: string): string | undefined {
   const business = site.implementations.find((item) => item.name === name);
@@ -46,6 +48,10 @@ describe("case study links on business cards", () => {
     }
     assert.equal(highlights.includes(`href="${capoVinoPath}"`), true);
     assert.equal(index.includes(`href="${capoVinoPath}"`), true);
+    assert.equal(index.includes(`href="${trolleyPath}"`), true);
+    assert.equal(index.includes(`href="${iversPath}"`), true);
+    assert.match(index, /Public markets and retail/);
+    assert.match(index, /Property management/);
     assert.equal(highlights.includes("FiberOptics.com"), true);
     assert.equal(highlights.includes("The Fiber School"), true);
 

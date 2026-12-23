@@ -11,6 +11,12 @@ import { site } from "@/content/site";
 const toolPoints = cfoTerms.items.find((item) => item.title === "Tool subscriptions")?.points ?? [];
 
 /** Facts already published on the site, gathered for the person who signs. */
+/** Published facts about skipping or later ending the optional retainer. */
+export const withoutRetainer = {
+  title: "What happens without a retainer?",
+  note: "Workflows run in the client's own accounts and keep working without a retainer. You own the accounts and anything we build. A retainer is optional, and you can cancel with 30 days' notice. Occasional updates can be scoped as needed.",
+} as const;
+
 export const cfoBeforeYouSign = {
   title: "Before you sign, you get in writing",
   points: [
@@ -45,7 +51,7 @@ export function cfoBriefLede(now: Date): string {
 export const cfoBrief = {
   path: "/cfo-brief",
   pdfPath: "/cfo-brief.pdf",
-  updated: "2026-12-22",
+  updated: "2026-12-23",
   title: "A one-page brief for the CFO",
   description:
     "Published prices, the payment schedule, acceptance criteria, and how savings are measured.",
@@ -72,6 +78,10 @@ export const cfoBrief = {
       points: [
         "You do. The client owns the accounts and anything we build. Tools are in your own name. We remove our access when the engagement ends.",
       ],
+    },
+    {
+      title: withoutRetainer.title,
+      points: [withoutRetainer.note],
     },
     {
       title: "Tool subscriptions",

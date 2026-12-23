@@ -3,7 +3,7 @@ import { CfoBriefDate } from "@/components/CfoBriefDate";
 import { PrintBrief } from "@/components/PrintBrief";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { Container, PageHero } from "@/components/ui";
-import { cfoBeforeYouSign, cfoBrief, cfoResults } from "@/content/cfo-brief";
+import { cfoBeforeYouSign, cfoBrief, cfoResults, withoutRetainer } from "@/content/cfo-brief";
 import { sampleBaseline } from "@/content/sample-baseline";
 import { auditCta, auditPath } from "@/content/nav";
 import { bookingLinkLabel, bookingUrl, briefBookingUrl, briefContactLine } from "@/lib/booking";
@@ -79,6 +79,8 @@ export default function CfoBriefPage() {
                     </li>
                   ))}
                 </ul>
+              ) : section.title === withoutRetainer.title ? (
+                <p className="mt-4 text-base leading-relaxed text-quiet">{withoutRetainer.note}</p>
               ) : (
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-quiet">
                   {section.points.map((point) => (
